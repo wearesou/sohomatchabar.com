@@ -576,7 +576,7 @@
         <img id="hero-banner-img" src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=1400&q=80" alt="SOHO Matcha & Coffee">
         <button class="edit-image-pill" onclick="openImageModal('hero')">Cambiar Imagen de Portada</button>
         <div class="hero-banner-overlay">
-          <span class="tag tag-yellow" style="align-self: flex-start; margin-bottom: 8px;">EST. 2026 · CONDESA, CDMX</span>
+          <span class="tag tag-yellow" style="align-self: flex-start; margin-bottom: 8px;">EST. 2026 · SALTILLO, COAHUILA</span>
           <div style="font-family: var(--font-display); font-size: clamp(28px, 4vw, 42px); font-weight: 900; line-height: 1;">
             BUT FIRST, MATCHA.
           </div>
@@ -863,7 +863,7 @@
     <div class="container">
       <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
         <div>
-          <span class="tag tag-matcha">ESTACIÓN DE PREPARACIÓN · <span class="soho-word">SOHO</span> CONDESA</span>
+          <span class="tag tag-matcha">ESTACIÓN DE PREPARACIÓN · <span class="soho-word">SOHO</span> SALTILLO</span>
           <h1 style="font-family: var(--font-display); font-size: 36px; margin-top: 6px;">Barra en Vivo.</h1>
         </div>
 
@@ -1395,7 +1395,7 @@
       {
         id: 'e1',
         title: 'Matcha & Vinyl Listening Session',
-        badge: 'SÁBADO · 18:00 HRS · CONDESA',
+        badge: 'SÁBADO · 18:00 HRS · SALTILLO',
         desc: 'DJ set en vinilo en la terraza, degustación de cosecha privada de Uji y bebidas de autor.',
         spots: 14,
         rsvpDone: false,
@@ -1413,7 +1413,7 @@
       {
         id: 'e3',
         title: 'Sunday Morning Run Club 5K',
-        badge: 'DOMINGOS · 08:00 HRS · PARQUE MÉXICO',
+        badge: 'DOMINGOS · 08:00 HRS · SALTILLO, COAH.',
         desc: 'Trote social de 5 km saliendo de la barra y terminando con Iced Matcha e hidratación.',
         spots: 25,
         rsvpDone: false,
@@ -1421,10 +1421,10 @@
       }
     ];
 
-    let MENU_ITEMS = JSON.parse(localStorage.getItem('soho_menu_items_v3')) || DEFAULT_MENU_ITEMS;
-    let DEALS_ITEMS = JSON.parse(localStorage.getItem('soho_deals_v3')) || DEFAULT_DEALS;
-    let EVENTS_ITEMS = JSON.parse(localStorage.getItem('soho_events_v3')) || DEFAULT_EVENTS;
-    let HERO_IMAGE = localStorage.getItem('soho_hero_img_v3') || DEFAULT_HERO_IMG;
+    let MENU_ITEMS = JSON.parse(localStorage.getItem('soho_menu_items_v4')) || DEFAULT_MENU_ITEMS;
+    let DEALS_ITEMS = JSON.parse(localStorage.getItem('soho_deals_v4')) || DEFAULT_DEALS;
+    let EVENTS_ITEMS = JSON.parse(localStorage.getItem('soho_events_v4')) || DEFAULT_EVENTS;
+    let HERO_IMAGE = localStorage.getItem('soho_hero_img_v4') || DEFAULT_HERO_IMG;
 
     const state = {
       activeCategory: 'all',
@@ -1471,10 +1471,10 @@
 
     function saveCustomAssets() {
       try {
-        localStorage.setItem('soho_menu_items_v3', JSON.stringify(MENU_ITEMS));
-        localStorage.setItem('soho_deals_v3', JSON.stringify(DEALS_ITEMS));
-        localStorage.setItem('soho_events_v3', JSON.stringify(EVENTS_ITEMS));
-        localStorage.setItem('soho_hero_img_v3', HERO_IMAGE);
+        localStorage.setItem('soho_menu_items_v4', JSON.stringify(MENU_ITEMS));
+        localStorage.setItem('soho_deals_v4', JSON.stringify(DEALS_ITEMS));
+        localStorage.setItem('soho_events_v4', JSON.stringify(EVENTS_ITEMS));
+        localStorage.setItem('soho_hero_img_v4', HERO_IMAGE);
       } catch (e) {
         console.warn('No se pudo guardar en localStorage:', e);
       }
@@ -1956,7 +1956,7 @@
     function createNewEventOrDeal() {
       const type = document.getElementById('ne-type').value;
       const title = document.getElementById('ne-title').value.trim();
-      const badge = document.getElementById('ne-badge').value.trim() || 'PRÓXIMAMENTE · CONDESA';
+      const badge = document.getElementById('ne-badge').value.trim() || 'PRÓXIMAMENTE · SALTILLO, COAH.';
       const desc = document.getElementById('ne-desc').value.trim() || 'Experiencia exclusiva para miembros.';
       const image = state.newEventDataUrl || 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80';
 
