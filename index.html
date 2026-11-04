@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SOHO — Matcha & Coffee Bar</title>
-  <link rel="icon" type="image/png" href="logo.png">
-  <link rel="shortcut icon" type="image/png" href="logo.png">
-  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/logo.png?v=3">
+  <link rel="shortcut icon" href="/favicon.ico?v=3">
+  <link rel="apple-touch-icon" href="/logo.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@700&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
-  <link href="https://fonts.cdnfonts.com/css/gabriella" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@700&family=Syne:wght@800&family=Unbounded:wght@900&display=swap" rel="stylesheet">
   <style id="custom-soho-font-face">
     @font-face {
       font-family: 'Gabriella Heavy';
-      src: local('Gabriella Heavy'), local('Gabriella-Heavy'), local('Gabriella');
+      src: local('Gabriella Heavy'), local('Gabriella-Heavy');
       font-weight: 900;
       font-style: normal;
     }
@@ -44,19 +44,31 @@
       --radius-pill: 999px;
 
       /* GABRIELLA HEAVY EXCLUSIVE FOR EVERY "SOHO" WORDMARK */
-      --font-soho: 'Gabriella Heavy', 'Gabriella', 'Unbounded', sans-serif;
+      --font-soho: 'Gabriella Heavy', 'Unbounded', 'Syne', 'Arial Black', sans-serif;
       --font-display: 'Fraunces', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'Space Mono', monospace;
     }
 
-    /* REGLA GLOBAL: TODO LO QUE DIGA SOHO USA GABRIELLA HEAVY */
+    /* REGLA GLOBAL: TODO LO QUE DIGA SOHO USA GABRIELLA HEAVY (ULTRA-WIDE BLOCKY DISPLAY) */
     .soho-word {
       font-family: var(--font-soho);
       font-weight: 900;
-      letter-spacing: 0.04em;
+      font-style: normal;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      vertical-align: baseline;
+      line-height: 0.95;
+    }
+
+    .soho-word-svg {
       display: inline-block;
+      height: 0.78em;
+      width: auto;
+      vertical-align: -0.04em;
+      overflow: visible;
     }
 
     * {
@@ -572,7 +584,6 @@
       </div>
 
       <div style="text-align: center; margin-top: 8px;">
-        <img src="logo.png" alt="SOHO Logo" class="soho-logo-hero">
         <h1 class="hero-title">
           <span class="soho-word">SOHO</span><br>
           <span style="font-family: var(--font-display); font-style: italic; font-weight: 700; color: var(--matcha); font-size: 0.72em;">Matcha & Coffee.</span>
@@ -649,7 +660,6 @@
   <section id="screen-client" class="screen">
     <nav class="top-nav">
       <div class="brand-logo" onclick="goToScreen('gateway')">
-        <img src="logo.png" alt="SOHO" class="soho-logo-badge">
         <span class="soho-word">SOHO</span>
         <span class="tag tag-matcha">MEMBER CLUB</span>
       </div>
@@ -829,7 +839,6 @@
   <section id="screen-barista" class="screen">
     <nav class="top-nav" style="background: var(--matcha-pale);">
       <div class="brand-logo" onclick="goToScreen('gateway')">
-        <img src="logo.png" alt="SOHO" class="soho-logo-badge">
         <span class="soho-word">SOHO</span>
         <span class="tag tag-matcha">BARISTA CREW</span>
       </div>
@@ -920,7 +929,6 @@
   <section id="screen-admin" class="screen">
     <nav class="top-nav" style="background: var(--oat);">
       <div class="brand-logo" onclick="goToScreen('gateway')">
-        <img src="logo.png" alt="SOHO" class="soho-logo-badge">
         <span class="soho-word">SOHO</span>
         <span class="tag tag-yellow">HQ ADMIN</span>
       </div>
@@ -1221,12 +1229,9 @@
   <div id="modal-auth" class="modal-backdrop">
     <div class="modal-box">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <img src="logo.png" alt="SOHO" class="soho-logo-badge">
-          <div>
-            <span class="tag tag-yellow" id="auth-role-badge">PERFIL CLIENTE</span>
-            <h3 style="font-family: var(--font-display); font-size: 22px; margin-top: 3px;" id="auth-modal-title">Iniciar Sesión</h3>
-          </div>
+        <div>
+          <span class="tag tag-yellow" id="auth-role-badge">PERFIL CLIENTE</span>
+          <h3 style="font-family: var(--font-display); font-size: 22px; margin-top: 4px;" id="auth-modal-title">Iniciar Sesión</h3>
         </div>
         <button class="btn btn-sm" onclick="closeModals()">Cerrar</button>
       </div>
@@ -2480,6 +2485,16 @@
       window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3800);
     }
 
+    function renderGabriellaWordmarks() {
+      const svgMarkup = `<svg class="soho-word-svg" viewBox="0 0 436 90" fill="currentColor" aria-label="SOHO" role="img"><path fill-rule="evenodd" d="M 38 4 H 100 V 28 H 38 C 33 28 33 35 38 35 H 70 C 90 35 102 44 102 61 C 102 78 90 86 68 86 H 4 V 62 H 66 C 71 62 71 55 66 55 H 34 C 14 55 2 46 2 29 C 2 12 14 4 38 4 Z M 162 2 C 198 2 214 16 214 45 C 214 74 198 88 162 88 C 126 88 110 74 110 45 C 110 16 126 2 162 2 Z M 147 36 V 54 H 177 V 36 H 147 Z M 222 4 H 256 V 32 H 284 V 4 H 318 V 86 H 284 V 58 H 256 V 86 H 222 V 4 Z M 378 2 C 414 2 430 16 430 45 C 430 74 414 88 378 88 C 342 88 326 74 326 45 C 326 16 342 2 378 2 Z M 363 36 V 54 H 393 V 36 H 363 Z"/></svg>`;
+      document.querySelectorAll('.soho-word').forEach(el => {
+        if (!el.dataset.svgRendered) {
+          el.innerHTML = svgMarkup;
+          el.dataset.svgRendered = '1';
+        }
+      });
+    }
+
     function renderAll() {
       renderMenu();
       renderDealsAndEvents();
@@ -2487,6 +2502,7 @@
       renderClientCardAndHistory();
       renderBarista();
       renderAdmin();
+      renderGabriellaWordmarks();
     }
 
     renderAll();
