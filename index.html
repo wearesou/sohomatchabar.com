@@ -415,6 +415,94 @@
       display: inline-block;
     }
     .pulse-green { background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    /* ==========================================================================
+       ✨ MEMBERS WEEK STYLING & ANIMATIONS
+       ========================================================================== */
+    .members-week-hero {
+      background: linear-gradient(135deg, #0B1E13 0%, #173824 50%, #2A5A3B 100%);
+      border: 1.5px solid #D4A017;
+      border-radius: 18px;
+      padding: 16px;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(212, 160, 23, 0.2);
+    }
+    .members-week-hero::after {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 110px; height: 110px;
+      background: radial-gradient(circle, rgba(212, 160, 23, 0.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .promo-chip-gold {
+      background: linear-gradient(135deg, #D4A017, #F3C644);
+      color: #1A1A1A;
+      font-weight: 900;
+      font-size: 10px;
+      letter-spacing: 1px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+    .promo-card-item {
+      background: var(--white);
+      border: 1.5px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .promo-card-item:hover {
+      border-color: var(--red);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .promo-card-item.featured {
+      border-color: #D4A017;
+      background: #FFFDF5;
+    }
+
+    /* iOS-STYLE PUSH NOTIFICATION TOAST */
+    .push-toast-container {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(26, 26, 26, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.15);
+      z-index: 3000;
+      display: none;
+      transform: translateY(-120%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    .push-toast-container.show {
+      display: flex;
+      transform: translateY(0);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.02); }
+    }
+    .glow-pulse {
+      animation: pulseGlow 2.5s infinite ease-in-out;
+    }
   </style>
 </head>
 <body>
@@ -425,18 +513,18 @@
   <header class="master-portal-bar">
     <div class="master-brand">
       <span style="font-size: 18px;">🍵</span>
-      <span>SOHO MATCHA BAR</span>
+      <span>SOHO MATCHA & COFFEE BAR</span>
     </div>
 
     <div class="master-switcher-pills">
-      <button id="pill-admin" class="portal-pill-btn active admin-pill" onclick="switchPortal('admin')">
-        <span>👑</span> <span>SOHO HQ</span>
+      <button id="pill-client" class="portal-pill-btn active client-pill" onclick="switchPortal('client')">
+        <span>💚</span> <span>PERFIL CLIENTE (Comprar & Puntos)</span>
+      </button>
+      <button id="pill-admin" class="portal-pill-btn admin-pill" onclick="switchPortal('admin')">
+        <span>👑</span> <span>PERFIL ADMIN (SOHO HQ)</span>
       </button>
       <button id="pill-barista" class="portal-pill-btn barista-pill" onclick="switchPortal('barista')">
-        <span>🧑‍🍳</span> <span>SOHO CREW</span>
-      </button>
-      <button id="pill-client" class="portal-pill-btn client-pill" onclick="switchPortal('client')">
-        <span>💚</span> <span>SOHO MEMBERS</span>
+        <span>🧑‍🍳</span> <span>BARISTA (Barra)</span>
       </button>
     </div>
   </header>
@@ -444,20 +532,21 @@
   <!-- ==========================================================================
        👑 01. ADMIN PORTAL (SOHO HQ — CONTROLA EL NEGOCIO)
        ========================================================================== -->
-  <main id="portal-admin" class="portal-view active">
+  <main id="portal-admin" class="portal-view">
     <div class="hq-desktop-frame">
       
       <!-- HQ Top Header -->
-      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--grayBorder); padding-bottom: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--grayBorder); padding-bottom: 16px; flex-wrap: wrap; gap: 12px;">
         <div>
-          <div style="font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--red);">SOHO HEADQUARTERS · PRIVATE ACCESS</div>
-          <h1 style="font-size: 32px; font-weight: 900; color: var(--charcoal); margin-top: 2px;">GOOD MORNING, SOHO.</h1>
+          <div style="font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--red);">👑 PERFIL DE ADMINISTRADOR · CENTRO DE CONTROL SOHO</div>
+          <h1 style="font-size: 30px; font-weight: 900; color: var(--charcoal); margin-top: 2px;">GOOD MORNING, SOHO ADMIN.</h1>
         </div>
-        <div style="display: flex; gap: 10px; align-items: center;">
-          <button class="btn-action" onclick="openHqMarketingModal()">📣 Broadcast Wallet Alert</button>
-          <button class="btn-action btn-outline" onclick="openHqAddInventoryModal()">+ Add Inventory</button>
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <button class="btn-action btn-matcha" onclick="openAdminQuickSaleModal()">☕ + Registrar Venta / Dar Puntos</button>
+          <button class="btn-action" onclick="openHqMarketingModal()">📣 Enviar Promo a Clientes</button>
+          <button class="btn-action btn-outline" onclick="openHqAddInventoryModal()">+ Inventario</button>
           <div style="background: var(--redPale); border: 1px solid var(--redMid); border-radius: 30px; padding: 6px 14px; font-size: 12px; font-weight: 800; color: var(--red);">
-            👑 Socio / Admin
+            👑 Admin Activo
           </div>
         </div>
       </div>
@@ -465,145 +554,229 @@
       <!-- HQ Navigation Subtabs -->
       <div style="display: flex; gap: 6px; border-bottom: 1px solid var(--grayBorder); padding-bottom: 8px; overflow-x: auto;">
         <button id="hq-tab-btn-dashboard" class="portal-pill-btn active admin-pill" onclick="switchHqTab('dashboard')">🏠 Dashboard</button>
-        <button id="hq-tab-btn-sales" class="portal-pill-btn" style="color: var(--charcoal);" onclick="switchHqTab('sales')">💰 Sales & Analytics</button>
-        <button id="hq-tab-btn-inventory" class="portal-pill-btn" style="color: var(--charcoal);" onclick="switchHqTab('inventory')">📦 Inventory</button>
-        <button id="hq-tab-btn-baristas" class="portal-pill-btn" style="color: var(--charcoal);" onclick="switchHqTab('baristas')">🧑‍🍳 Baristas & Staff</button>
-        <button id="hq-tab-btn-shifts" class="portal-pill-btn" style="color: var(--charcoal);" onclick="switchHqTab('shifts')">🕐 Shifts</button>
-        <button id="hq-tab-btn-customers" class="portal-pill-btn" style="color: var(--charcoal);" onclick="switchHqTab('customers')">👥 Customers & Cards</button>
-        <button id="hq-tab-btn-loyalty" class="portal-pill-btn" style="color: var(--charcoal);" onclick="switchHqTab('loyalty')">🎁 Loyalty & Rewards</button>
+        <button id="hq-tab-btn-sales" class="portal-pill-btn" style="color: var(--charcoal);" onclick="switchHqTab('sales')">💰 Ventas & Pedidos (<span id="hq-orders-tab-count">146</span>)</button>
+        <button id="hq-tab-btn-customers" class="portal-pill-btn" style="color: var(--charcoal);" onclick="switchHqTab('customers')">👥 Clientes & Puntos</button>
+        <button id="hq-tab-btn-inventory" class="portal-pill-btn" style="color: var(--charcoal);" onclick="switchHqTab('inventory')">📦 Inventario Café & Matcha</button>
+        <button id="hq-tab-btn-loyalty" class="portal-pill-btn" style="color: var(--charcoal);" onclick="switchHqTab('loyalty')">🎁 Programa de Puntos</button>
+        <button id="hq-tab-btn-baristas" class="portal-pill-btn" style="color: var(--charcoal);" onclick="switchHqTab('baristas')">🧑‍🍳 Baristas & Turnos</button>
       </div>
 
       <!-- HQ TAB 1: DASHBOARD -->
       <div id="hq-tab-dashboard" class="hq-subview">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px;">
           <div class="card-box" style="background: linear-gradient(135deg, var(--redDeep), var(--red)); color: white;">
-            <div style="font-size: 11px; font-weight: 800; opacity: 0.8; letter-spacing: 1px;">TODAY'S SALES</div>
-            <div style="font-size: 32px; font-weight: 900; margin-top: 4px;">$18,420</div>
-            <div style="font-size: 11px; color: var(--redMid); margin-top: 4px; font-weight: 700;">↑ +14.2% vs ayer</div>
+            <div style="font-size: 11px; font-weight: 800; opacity: 0.8; letter-spacing: 1px;">VENTAS DE HOY</div>
+            <div style="font-size: 32px; font-weight: 900; margin-top: 4px;" id="hq-kpi-sales">$18,420</div>
+            <div style="font-size: 11px; color: var(--redMid); margin-top: 4px; font-weight: 700;">↑ Actualizado en tiempo real</div>
           </div>
 
           <div class="card-box">
-            <div style="font-size: 11px; font-weight: 800; color: var(--gray); letter-spacing: 1px;">ORDERS TODAY</div>
-            <div style="font-size: 32px; font-weight: 900; color: var(--charcoal); margin-top: 4px;">146</div>
-            <div style="font-size: 11px; color: var(--green); margin-top: 4px; font-weight: 700;">⚡ 12 en preparación</div>
+            <div style="font-size: 11px; font-weight: 800; color: var(--gray); letter-spacing: 1px;">ÓRDENES HOY</div>
+            <div style="font-size: 32px; font-weight: 900; color: var(--charcoal); margin-top: 4px;" id="hq-kpi-orders">146</div>
+            <div style="font-size: 11px; color: var(--green); margin-top: 4px; font-weight: 700;">⚡ Sincronizado con Perfil Cliente</div>
           </div>
 
           <div class="card-box">
-            <div style="font-size: 11px; font-weight: 800; color: var(--gray); letter-spacing: 1px;">SOHO CARDS</div>
+            <div style="font-size: 11px; font-weight: 800; color: var(--gray); letter-spacing: 1px;">PUNTOS EMITIDOS HOY</div>
+            <div style="font-size: 32px; font-weight: 900; color: var(--gold); margin-top: 4px;" id="hq-kpi-points-issued">18,420 <span style="font-size:14px;">pts</span></div>
+            <div style="font-size: 11px; color: var(--charcoal); margin-top: 4px; font-weight: 700;">Regla: $1 MXN = 1 Punto</div>
+          </div>
+
+          <div class="card-box">
+            <div style="font-size: 11px; font-weight: 800; color: var(--gray); letter-spacing: 1px;">MIEMBROS SOHO CARD</div>
             <div style="font-size: 32px; font-weight: 900; color: var(--charcoal); margin-top: 4px;" id="hq-cardholders-count">1,284</div>
             <div style="font-size: 11px; color: var(--gold); margin-top: 4px; font-weight: 700;">★ 84% Apple/Google Wallet</div>
           </div>
 
-          <div class="card-box">
-            <div style="font-size: 11px; font-weight: 800; color: var(--gray); letter-spacing: 1px;">ACTIVE BARISTAS</div>
-            <div style="font-size: 32px; font-weight: 900; color: var(--charcoal); margin-top: 4px;">8</div>
-            <div style="font-size: 11px; color: var(--green); margin-top: 4px; font-weight: 700;">🟢 2 en turno ahora</div>
-          </div>
-
-          <div class="card-box" style="border: 1.5px solid #F87171; background: #FEF2F2;">
-            <div style="font-size: 11px; font-weight: 800; color: var(--danger); letter-spacing: 1px;">LOW STOCK</div>
-            <div style="font-size: 32px; font-weight: 900; color: var(--danger); margin-top: 4px;">3 items</div>
-            <div style="font-size: 11px; color: var(--danger); margin-top: 4px; font-weight: 700;">⚠️ Reorden urgente</div>
-          </div>
-
-          <div class="card-box">
-            <div style="font-size: 11px; font-weight: 800; color: var(--gray); letter-spacing: 1px;">LOYALTY</div>
-            <div style="font-size: 32px; font-weight: 900; color: var(--charcoal); margin-top: 4px;">+42</div>
-            <div style="font-size: 11px; color: var(--green); margin-top: 4px; font-weight: 700;">new members hoy</div>
+          <div class="card-box" style="border: 1.5px solid #F87171; background: #FEF2F2; cursor: pointer;" onclick="switchHqTab('inventory')">
+            <div style="font-size: 11px; font-weight: 800; color: var(--danger); letter-spacing: 1px;">STOCK BAJO</div>
+            <div style="font-size: 32px; font-weight: 900; color: var(--danger); margin-top: 4px;">3 insumos</div>
+            <div style="font-size: 11px; color: var(--danger); margin-top: 4px; font-weight: 700;">⚠️ Ver inventario →</div>
           </div>
         </div>
 
-        <!-- 2 Column Analytics -->
-        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+        <!-- 2 Column Analytics + Live Orders Feed -->
+        <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px;">
           <div class="card-box">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-              <h3 style="font-size: 16px; font-weight: 900;">🏆 TOP PRODUCTS</h3>
-              <span class="badge badge-gold">Matcha Bar Analytics</span>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+              <h3 style="font-size: 16px; font-weight: 900;">🧾 ÚLTIMAS COMPRAS & PUNTOS RECOLECTADOS</h3>
+              <span class="badge badge-green">EN VIVO</span>
             </div>
-            
-            <div style="display: flex; flex-direction: column; gap: 12px;">
-              <div style="display: flex; align-items: center; gap: 12px;">
-                <div style="font-size: 24px; width: 32px;">🥇</div>
-                <div style="flex: 1;">
-                  <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 13px;">
-                    <span>Strawberry Matcha 🍓</span>
-                    <span style="color: var(--red);">$7,480 (68 ordenes)</span>
-                  </div>
-                  <div style="height: 6px; background: var(--grayLight); border-radius: 4px; margin-top: 6px;">
-                    <div style="height: 100%; width: 85%; background: var(--red); border-radius: 4px;"></div>
-                  </div>
-                </div>
-              </div>
-
-              <div style="display: flex; align-items: center; gap: 12px;">
-                <div style="font-size: 24px; width: 32px;">🥈</div>
-                <div style="flex: 1;">
-                  <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 13px;">
-                    <span>Classic Matcha 🍵</span>
-                    <span style="color: var(--charcoal);">$4,420 (52 ordenes)</span>
-                  </div>
-                  <div style="height: 6px; background: var(--grayLight); border-radius: 4px; margin-top: 6px;">
-                    <div style="height: 100%; width: 60%; background: var(--matchaDeep); border-radius: 4px;"></div>
-                  </div>
-                </div>
-              </div>
-
-              <div style="display: flex; align-items: center; gap: 12px;">
-                <div style="font-size: 24px; width: 32px;">🥉</div>
-                <div style="flex: 1;">
-                  <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 13px;">
-                    <span>Mango Matcha 🥭</span>
-                    <span style="color: var(--charcoal);">$2,860 (26 ordenes)</span>
-                  </div>
-                  <div style="height: 6px; background: var(--grayLight); border-radius: 4px; margin-top: 6px;">
-                    <div style="height: 100%; width: 40%; background: var(--gold); border-radius: 4px;"></div>
-                  </div>
-                </div>
-              </div>
+            <div id="hq-live-orders-feed" style="display: flex; flex-direction: column; gap: 10px;">
+              <!-- Populated dynamically via renderAdminUI() -->
             </div>
           </div>
 
           <div style="display: flex; flex-direction: column; gap: 14px;">
             <div class="card-box">
-              <h3 style="font-size: 15px; font-weight: 900; margin-bottom: 12px;">🧑‍🍳 BARISTAS EN TURNO</h3>
-              <div style="display: flex; flex-direction: column; gap: 10px;">
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                  <div style="display: flex; align-items: center; gap: 8px;">
-                    <span class="pulse-dot pulse-green"></span>
-                    <strong>Daniel M.</strong>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <h3 style="font-size: 15px; font-weight: 900;">🏆 TOP CAFÉ & MATCHA</h3>
+                <span class="badge badge-gold">Hoy</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 13px;">
+                    <span>🥇 Strawberry Matcha Latte 🍓</span>
+                    <span style="color: var(--red);">$7,480 (68)</span>
                   </div>
-                  <span class="badge badge-green">9:00 AM – 3:00 PM</span>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                  <div style="display: flex; align-items: center; gap: 8px;">
-                    <span class="pulse-dot pulse-green"></span>
-                    <strong>Sofía R.</strong>
+                  <div style="height: 6px; background: var(--grayLight); border-radius: 4px; margin-top: 4px;">
+                    <div style="height: 100%; width: 85%; background: var(--red); border-radius: 4px;"></div>
                   </div>
-                  <span class="badge badge-green">3:00 PM – 9:00 PM</span>
                 </div>
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 13px;">
+                    <span>🥈 Dirty Matcha + Espresso Shot ☕</span>
+                    <span style="color: var(--charcoal);">$5,200 (45)</span>
+                  </div>
+                  <div style="height: 6px; background: var(--grayLight); border-radius: 4px; margin-top: 4px;">
+                    <div style="height: 100%; width: 68%; background: var(--matchaDeep); border-radius: 4px;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 13px;">
+                    <span>🥉 Iced Oat Latte Especialidad 🥛</span>
+                    <span style="color: var(--charcoal);">$3,150 (35)</span>
+                  </div>
+                  <div style="height: 6px; background: var(--grayLight); border-radius: 4px; margin-top: 4px;">
+                    <div style="height: 100%; width: 50%; background: var(--gold); border-radius: 4px;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-box" style="background: var(--cream);">
+              <h3 style="font-size: 14px; font-weight: 900; margin-bottom: 8px;">⚡ ACCIÓN RÁPIDA DE ADMIN</h3>
+              <p style="font-size: 12px; color: var(--gray); margin-bottom: 12px;">¿Quieres probar cómo el cliente compra un café y suma puntos? Cambia al Perfil Cliente o registra una venta aquí:</p>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn-action" style="flex: 1; font-size: 12px;" onclick="switchPortal('client'); switchMemberTab('menu');">Ir a Perfil Cliente ☕</button>
+                <button class="btn-action btn-matcha" style="flex: 1; font-size: 12px;" onclick="openAdminQuickSaleModal()">+ Venta en Caja</button>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- HQ TAB 5: CUSTOMERS & CARDS -->
+      <!-- HQ TAB 2: SALES & LIVE ORDERS -->
+      <div id="hq-tab-sales" class="hq-subview" style="display:none;">
+        <div class="card-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <div>
+              <h3 style="font-size: 18px; font-weight: 900;">💰 HISTORIAL DE VENTAS Y PUNTOS GENERADOS</h3>
+              <p style="font-size: 12px; color: var(--gray);">Cada compra realizada por un cliente en la app o en caja aparece aquí en tiempo real.</p>
+            </div>
+            <button class="btn-action btn-matcha" onclick="openAdminQuickSaleModal()">+ Nueva Venta en Barra</button>
+          </div>
+          <div id="hq-sales-full-table" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+      </div>
+
+      <!-- HQ TAB 3: CUSTOMERS & POINTS CRM -->
       <div id="hq-tab-customers" class="hq-subview" style="display:none;">
-        <div class="card-box" id="hq-customers-roster-container">
-          <!-- Member 1 -->
-          <div style="display: flex; gap: 20px; align-items: center; background: var(--cream); padding: 16px; border-radius: 12px; margin-bottom: 12px;">
-            <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--matchaDeep); color: white; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900;">AG</div>
-            <div style="flex: 1;">
+        <div class="card-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <h3 style="font-size: 18px; font-weight: 900;">👥 BASE DE CLIENTES & PUNTOS ACUMULADOS</h3>
+              <p style="font-size: 12px; color: var(--gray);">Consulta cuántas compras lleva cada cliente, sus puntos acumulados y regálales puntos o registra compras.</p>
+            </div>
+            <button class="btn-action" onclick="openRegistrationModal()">+ Nuevo Cliente SOHO</button>
+          </div>
+          <div id="hq-customers-roster-container" style="display: flex; flex-direction: column; gap: 12px;"></div>
+        </div>
+      </div>
+
+      <!-- HQ TAB 4: INVENTORY -->
+      <div id="hq-tab-inventory" class="hq-subview" style="display:none;">
+        <div class="card-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <div>
+              <h3 style="font-size: 18px; font-weight: 900;">📦 INVENTARIO DE CAFÉ ESPECIALIDAD & MATCHA BAR</h3>
+              <p style="font-size: 12px; color: var(--gray);">Control de stock en tiempo real para granos de café, matcha ceremonial, leches y vasos.</p>
+            </div>
+            <button class="btn-action" onclick="openHqAddInventoryModal()">+ Agregar Stock</button>
+          </div>
+          <div id="hq-inventory-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;"></div>
+        </div>
+      </div>
+
+      <!-- HQ TAB 5: LOYALTY & REWARDS CONFIG -->
+      <div id="hq-tab-loyalty" class="hq-subview" style="display:none;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div class="card-box">
+            <h3 style="font-size: 17px; font-weight: 900; margin-bottom: 12px;">🎁 REGLAS DE ACUMULACIÓN DE PUNTOS</h3>
+            <div style="background: var(--cream); padding: 14px; border-radius: 12px; margin-bottom: 12px; border-left: 4px solid var(--gold);">
+              <div style="font-size: 12px; font-weight: 800; color: var(--gray);">REGLA BASE DE COMPRA</div>
+              <div style="font-size: 22px; font-weight: 900; color: var(--charcoal); margin-top: 2px;">$1 MXN gastado = 1 Punto SOHO</div>
+              <div style="font-size: 12px; color: var(--green); font-weight: 700; margin-top: 4px;">✓ Activo en todas las compras de Café, Matcha y Bakery</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+              <div style="display: flex; justify-content: space-between; padding: 10px; background: var(--grayLight); border-radius: 10px;">
+                <span>🌱 <strong>SOHO MEMBER</strong> (Nivel Inicial)</span>
+                <strong>0 – 999 pts</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 10px; background: var(--grayLight); border-radius: 10px;">
+                <span>🍵 <strong>SOHO REGULAR</strong> (+Bebida Cumpleaños)</span>
+                <strong>1,000 – 2,499 pts</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 10px; background: var(--goldLight); border: 1px solid var(--gold); border-radius: 10px;">
+                <span>⭐ <strong>SOHO INSIDER</strong> (+Leche Vegetal Gratis)</span>
+                <strong>2,500 – 4,999 pts</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 10px; background: #181C19; color: white; border-radius: 10px;">
+                <span>👑 <strong>SOHO ICON</strong> (VIP Acceso Total)</span>
+                <strong style="color: var(--gold);">5,000+ pts</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <h3 style="font-size: 17px; font-weight: 900; margin-bottom: 12px;">🏆 CATÁLOGO DE RECOMPENSAS CANJEABLES</h3>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid var(--grayBorder); border-radius: 12px;">
+                <div>
+                  <strong>☕ Café o Matcha Gratis (Cualquier tamaño)</strong>
+                  <div style="font-size: 11px; color: var(--gray);">Recompensa estrella más canjeada</div>
+                </div>
+                <span class="badge badge-gold">500 PTS</span>
+              </div>
+              <div style="display: flex; justify-content: justify-between; align-items: center; padding: 12px; border: 1px solid var(--grayBorder); border-radius: 12px;">
+                <div>
+                  <strong>🥐 Croissant o Pan Dulce Artesanal</strong>
+                  <div style="font-size: 11px; color: var(--gray);">Horneado del día</div>
+                </div>
+                <span class="badge badge-gold">350 PTS</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid var(--grayBorder); border-radius: 12px;">
+                <div>
+                  <strong>🥛 Upgrade Leche de Avena / Shot Espresso</strong>
+                  <div style="font-size: 11px; color: var(--gray);">Personalización sin costo</div>
+                </div>
+                <span class="badge badge-gold">150 PTS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HQ TAB 6: BARISTAS & SHIFTS -->
+      <div id="hq-tab-baristas" class="hq-subview" style="display:none;">
+        <div class="card-box">
+          <h3 style="font-size: 18px; font-weight: 900; margin-bottom: 14px;">🧑‍🍳 EQUIPO DE BARISTAS & TURNOS ACTIVOS</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;">
+            <div class="card-box" style="background: var(--cream);">
               <div style="display: flex; justify-content: space-between;">
-                <h3 style="font-size: 18px; font-weight: 900;">Ana García</h3>
-                <span class="badge badge-gold">SOHO INSIDER #004821</span>
+                <strong>Daniel Morales</strong>
+                <span class="badge badge-green">🟢 Active</span>
               </div>
-              <div style="display: flex; gap: 16px; font-size: 12px; margin-top: 6px; flex-wrap: wrap;">
-                <span>Visits: <strong>34</strong></span>
-                <span>Points: <strong style="color: var(--gold);">2,840 pts</strong></span>
-                <span>Streak: <strong style="color: var(--red);">🔥 7 Days</strong></span>
-                <span>Apple Wallet: <strong>🟢 Conectado</strong></span>
+              <div style="font-size: 12px; color: var(--gray); margin-top: 4px;">Head Barista · Turno: 9:00 AM – 3:00 PM</div>
+              <div style="font-size: 12px; font-weight: 800; margin-top: 8px; color: var(--matchaDeep);">Bebidas preparadas hoy: 84 · Rating: ⭐ 4.95</div>
+            </div>
+            <div class="card-box" style="background: var(--cream);">
+              <div style="display: flex; justify-content: space-between;">
+                <strong>Sofía Ramírez</strong>
+                <span class="badge badge-green">🟢 Active</span>
               </div>
+              <div style="font-size: 12px; color: var(--gray); margin-top: 4px;">Especialista Latte Art & Matcha · Turno: 3:00 PM – 9:00 PM</div>
+              <div style="font-size: 12px; font-weight: 800; margin-top: 8px; color: var(--matchaDeep);">Bebidas preparadas hoy: 62 · Rating: ⭐ 4.98</div>
             </div>
           </div>
         </div>
@@ -674,52 +847,81 @@
   </main>
 
   <!-- ==========================================================================
-       💚 03. CLIENTE PORTAL (SOHO MEMBERS — TU MATCHA CLUB & REGISTRO)
+       💚 03. CLIENTE PORTAL (SOHO MEMBERS — PERFIL DE CLIENTE, COMPRAR CAFÉ & PUNTOS)
        ========================================================================== -->
-  <main id="portal-client" class="portal-view">
+  <main id="portal-client" class="portal-view active">
     <div class="phone-shell-container">
-      <div class="mobile-phone-frame">
+      <div class="mobile-phone-frame" id="client-phone-wrapper">
         
-        <!-- Client Top Bar -->
-        <div style="background: linear-gradient(150deg, var(--redDeep) 0%, var(--red) 100%); padding: 20px 18px 16px; color: white;">
+        <!-- PUSH NOTIFICATION TOAST (INTERACTIVE SIMULATOR) -->
+        <div id="push-toast-banner" class="push-toast-container" onclick="dismissPushToast()">
+          <div style="font-size: 24px; margin-right: 10px;" id="push-toast-icon">✨</div>
+          <div style="flex: 1;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 10px; font-weight: 800; color: #D4A017; letter-spacing: 1px;">SOHO MATCHA & COFFEE · AHORA</span>
+              <span style="font-size: 10px; color: rgba(255,255,255,0.5);">Toca para cerrar</span>
+            </div>
+            <strong style="font-size: 12px; color: #FFF; display: block; margin-top: 1px;" id="push-toast-title">¡COMPRA CONFIRMADA! ☕</strong>
+            <p style="font-size: 11px; color: rgba(255,255,255,0.85); line-height: 1.3; margin-top: 2px;" id="push-toast-body">Tus puntos se han sumado a tu perfil.</p>
+          </div>
+        </div>
+
+        <!-- Client Top Bar (Perfil de Cliente Header + Live Points Collector) -->
+        <div style="background: linear-gradient(150deg, var(--redDeep) 0%, var(--red) 100%); padding: 18px 18px 14px; color: white;">
           <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-size: 11px; font-weight: 800; letter-spacing: 2px; opacity: 0.85;">SOHO MATCHA CLUB</span>
+            <span style="font-size: 10px; font-weight: 800; letter-spacing: 1.5px; opacity: 0.9;">💚 PERFIL DE CLIENTE · SOHO CLUB</span>
             <span class="badge badge-gold" style="background: var(--white); color: var(--red); font-size: 10px;" id="client-tier-badge">⭐ SOHO INSIDER</span>
           </div>
 
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
             <div>
-              <h1 style="font-size: 24px; font-weight: 900; line-height: 1.1;" id="client-greeting-name">HEY, ANA 👋</h1>
-              <div style="font-size: 11px; opacity: 0.85; margin-top: 2px;">📍 SOHO Condesa · Abierto hasta 9:00 PM</div>
+              <h1 style="font-size: 22px; font-weight: 900; line-height: 1.1;" id="client-greeting-name">HEY, ANA 👋</h1>
+              <div style="font-size: 11px; opacity: 0.85; margin-top: 2px;">ID: <span id="header-member-id" style="font-family: var(--font-mono);">SOHO-004821</span> · <span id="header-visits-count">34 compras</span></div>
             </div>
-            <!-- Create / Switch Account Button -->
             <button onclick="openRegistrationModal()" style="background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.4); border-radius: 20px; padding: 6px 12px; color: var(--white); font-size: 11px; font-weight: 700; cursor: pointer;">
-              + Nueva Cuenta
+              👤 Cambiar / Crear
             </button>
+          </div>
+
+          <!-- LIVE POINTS COLLECTOR BAR IN HEADER -->
+          <div style="background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; padding: 10px 12px; margin-top: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-size: 9px; font-weight: 800; letter-spacing: 1px; color: #F3C644;">🌟 TUS PUNTOS RECOLECTADOS</div>
+                <div style="font-size: 22px; font-weight: 900; color: #FFF; line-height: 1.1; margin-top: 2px;" id="header-live-points">2,840 <span style="font-size: 12px; font-weight: 600;">pts</span></div>
+              </div>
+              <div style="text-align: right;">
+                <span class="promo-chip-gold" id="header-free-drinks-badge">🎁 5 Bebidas Gratis listas</span>
+                <div style="font-size: 10px; color: rgba(255,255,255,0.85); margin-top: 3px;" id="header-next-reward-countdown">Faltan 160 pts para la siguiente (500 pts)</div>
+              </div>
+            </div>
+            <div style="height: 6px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; margin-top: 8px;">
+              <div id="header-reward-progress-bar" style="height: 100%; width: 68%; background: linear-gradient(90deg, #F3C644, #27AE60); border-radius: 4px; transition: width 0.3s ease;"></div>
+            </div>
           </div>
         </div>
 
         <!-- Client Sub Navigation Tabs -->
         <div style="background: var(--white); display: flex; border-bottom: 1px solid var(--grayBorder);">
-          <button id="member-tab-card" class="portal-pill-btn active client-pill" style="flex: 1; border-radius: 0; justify-content: center; padding: 10px 0; font-size: 11px;" onclick="switchMemberTab('card')">🪪 SOHO Card</button>
-          <button id="member-tab-home" class="portal-pill-btn" style="flex: 1; border-radius: 0; justify-content: center; color: var(--gray); padding: 10px 0; font-size: 11px;" onclick="switchMemberTab('home')">🏠 Ritual</button>
-          <button id="member-tab-menu" class="portal-pill-btn" style="flex: 1; border-radius: 0; justify-content: center; color: var(--gray); padding: 10px 0; font-size: 11px;" onclick="switchMemberTab('menu')">🍵 Menú</button>
-          <button id="member-tab-rewards" class="portal-pill-btn" style="flex: 1; border-radius: 0; justify-content: center; color: var(--gray); padding: 10px 0; font-size: 11px;" onclick="switchMemberTab('rewards')">🎁 Rewards</button>
-          <button id="member-tab-wallet" class="portal-pill-btn" style="flex: 1; border-radius: 0; justify-content: center; color: var(--gray); padding: 10px 0; font-size: 11px;" onclick="switchMemberTab('wallet')">💳 Saldo</button>
+          <button id="member-tab-menu" class="portal-pill-btn active client-pill" style="flex: 1.2; border-radius: 0; justify-content: center; padding: 10px 0; font-size: 11px;" onclick="switchMemberTab('menu')">☕ Comprar Café</button>
+          <button id="member-tab-card" class="portal-pill-btn" style="flex: 1; border-radius: 0; justify-content: center; color: var(--gray); padding: 10px 0; font-size: 11px;" onclick="switchMemberTab('card')">🪪 Mi Perfil & QR</button>
+          <button id="member-tab-rewards" class="portal-pill-btn" style="flex: 1; border-radius: 0; justify-content: center; color: var(--gray); padding: 10px 0; font-size: 11px;" onclick="switchMemberTab('rewards')">🎁 Premios</button>
+          <button id="member-tab-home" class="portal-pill-btn" style="flex: 0.9; border-radius: 0; justify-content: center; color: var(--gray); padding: 10px 0; font-size: 11px;" onclick="switchMemberTab('home')">⚡ 1-Tap</button>
+          <button id="member-tab-wallet" class="portal-pill-btn" style="flex: 0.9; border-radius: 0; justify-content: center; color: var(--gray); padding: 10px 0; font-size: 11px;" onclick="switchMemberTab('wallet')">💳 Saldo</button>
         </div>
 
         <!-- Content Area -->
         <div style="padding: 14px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;">
           
           <!-- ================================================================
-               MEMBER TAB 1: 🪪 SOHO CARD (DYNAMIC MEMBERSHIP PASS)
+               MEMBER TAB 1: 🪪 MI PERFIL & SOHO CARD (PUNTOS + HISTORIAL DE COMPRAS)
                ================================================================ -->
-          <div id="member-subview-card">
+          <div id="member-subview-card" style="display:none;">
             
             <!-- THE SOHO DIGITAL PASS -->
             <div class="soho-card-pass tier-insider" id="client-digital-pass">
               <div class="pass-header">
-                <span class="pass-brand-title">🍵 SOHO MATCHA BAR</span>
+                <span class="pass-brand-title">🍵 SOHO COFFEE & MATCHA</span>
                 <span class="pass-tier-chip" id="pass-tier-label">SOHO INSIDER</span>
               </div>
 
@@ -728,11 +930,11 @@
 
               <div class="pass-stats-grid">
                 <div>
-                  <div class="pass-stat-lbl">POINTS BALANCE</div>
+                  <div class="pass-stat-lbl">PUNTOS ACUMULADOS</div>
                   <div class="pass-stat-val" id="pass-points-val">2,840 <span style="font-size: 12px; font-weight: 600; opacity: 0.7;">pts</span></div>
                 </div>
                 <div>
-                  <div class="pass-stat-lbl">MATCHA STREAK</div>
+                  <div class="pass-stat-lbl">RACHA DE VISITAS</div>
                   <div class="pass-stat-val" style="color: #FF7675;" id="pass-streak-val">🔥 7 DAYS</div>
                 </div>
               </div>
@@ -740,17 +942,17 @@
               <!-- Next Reward Bar -->
               <div style="margin-top: 14px;">
                 <div style="display: flex; justify-content: space-between; font-size: 11px; opacity: 0.85; margin-bottom: 4px;">
-                  <span>NIVEL SOHO VIP (+3,500 pts)</span>
-                  <span id="pass-next-reward-label">660 pts para subir</span>
+                  <span>PRÓXIMA BEBIDA GRATIS (Cada 500 pts)</span>
+                  <span id="pass-next-reward-label">160 pts restantes</span>
                 </div>
                 <div style="height: 6px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden;">
-                  <div id="pass-progress-bar-fill" style="height: 100%; width: 81%; background: #F3C644; border-radius: 4px;"></div>
+                  <div id="pass-progress-bar-fill" style="height: 100%; width: 68%; background: #F3C644; border-radius: 4px;"></div>
                 </div>
               </div>
 
               <!-- QR & Barcode Section -->
               <div class="pass-qr-container">
-                <div style="font-size: 10px; font-weight: 800; color: var(--gray); margin-bottom: 6px; letter-spacing: 1px;">MUESTRA EN BARRA PARA PUNTOS Y PAGO</div>
+                <div style="font-size: 10px; font-weight: 800; color: var(--gray); margin-bottom: 6px; letter-spacing: 1px;">ESCANEA EN BARRA PARA SUMAR PUNTOS</div>
                 <div class="fake-qr-code" id="client-pass-qr-icon">
                   🍵
                 </div>
@@ -764,15 +966,22 @@
             <!-- Apple & Google Wallet Actions -->
             <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
               <button class="btn-wallet-apple" onclick="openAppleWalletPassModal()">
-                <span></span> <span>Add to Apple Wallet</span>
+                <span></span> <span>Agregar a Apple Wallet</span>
               </button>
               <button class="btn-wallet-google" onclick="openGoogleWalletPassModal()">
-                <span>G</span> <span>Add to Google Wallet</span>
+                <span>G</span> <span>Agregar a Google Wallet</span>
               </button>
             </div>
 
-            <div style="text-align: center; font-size: 11px; color: var(--gray); margin-top: 10px;">
-              ⚡ Tu pase se actualiza automáticamente con tus compras y rachas.
+            <!-- CLIENT PROFILE PURCHASE & POINTS HISTORY -->
+            <div class="card-box" style="margin-top: 14px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <strong style="font-size: 13px; font-weight: 900; color: var(--charcoal);">🧾 MIS COMPRAS Y PUNTOS RECOLECTADOS</strong>
+                <span class="badge badge-green">$1 = 1 pto</span>
+              </div>
+              <div id="client-profile-orders-list" style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- Populated dynamically via updateAllUI() -->
+              </div>
             </div>
           </div>
 
@@ -785,7 +994,7 @@
             <div class="card-box" style="background: linear-gradient(135deg, #18201B, #27382E); color: white; border: none;">
               <div style="display: flex; justify-content: space-between; align-items: center;">
                 <div>
-                  <div style="font-size: 10px; font-weight: 800; opacity: 0.75; letter-spacing: 1.5px;">SOHO CASH WALLET</div>
+                  <div style="font-size: 10px; font-weight: 800; opacity: 0.75; letter-spacing: 1.5px;">SALDO SOHO CASH</div>
                   <div style="font-size: 26px; font-weight: 900; margin-top: 2px;" id="home-soho-balance-display">$450.00 <span style="font-size: 13px; font-weight: 600; opacity: 0.8;">MXN</span></div>
                 </div>
                 <button class="btn-action" style="background: var(--gold); color: #111; padding: 6px 14px; font-size: 11px; font-weight: 800;" onclick="openRechargeModal()">
@@ -794,26 +1003,12 @@
               </div>
             </div>
 
-            <!-- ACTIVE ORDER TRACKER (DYNAMIC) -->
-            <div id="home-active-order-card" class="card-box" style="border-left: 4px solid var(--green); display: none; background: #F0FDF4;">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <div style="display: flex; align-items: center; gap: 6px;">
-                  <span class="pulse-dot pulse-green"></span>
-                  <strong style="font-size: 13px; color: #065F46;" id="home-tracker-status-title">PEDIDO EN PREPARACIÓN</strong>
-                </div>
-                <span class="badge badge-green" id="home-tracker-order-id">#1025</span>
-              </div>
-              <div style="font-size: 13px; font-weight: 800; margin-top: 6px;" id="home-tracker-drink-title">🍓 Strawberry Matcha 16oz</div>
-              <div style="font-size: 11px; color: var(--gray);" id="home-tracker-drink-sub">Leche de Avena · 50% Dulce · Poco Hielo · Pick-up en Barra</div>
-              <div style="margin-top: 8px; font-size: 11px; font-weight: 700; color: #047857;" id="home-tracker-eta">⏱️ Listo en aprox. 3 minutos</div>
-            </div>
-
             <!-- DEFAULT DRINK WIDGET (THE DAILY RITUAL) -->
             <div class="card-box" style="border-left: 4px solid var(--red); background: var(--white);">
               <div style="display: flex; justify-content: space-between; align-items: center;">
-                <div style="font-size: 10px; font-weight: 900; color: var(--red); letter-spacing: 1.5px;">⭐ TU DAILY RITUAL (BEBIDA FAVORITA)</div>
+                <div style="font-size: 10px; font-weight: 900; color: var(--red); letter-spacing: 1.5px;">⭐ TU BEBIDA FAVORITA (1-TAP)</div>
                 <button onclick="openEditFavoriteModal()" style="background: none; border: none; color: var(--gray); font-size: 11px; font-weight: 700; cursor: pointer; text-decoration: underline;">
-                  ✏️ Personalizar
+                  ✏️ Cambiar bebida
                 </button>
               </div>
 
@@ -828,112 +1023,220 @@
                 </div>
               </div>
 
-              <!-- 1-TAP INSTANT REORDER BUTTON -->
               <button class="btn-action" style="width: 100%; margin-top: 14px; font-size: 13px; padding: 12px;" onclick="placeDefaultDrinkOrder()">
-                ⚡ PEDIR FAVORITO EN 1-TAP (PAGAR Y RECOGER)
+                ⚡ COMPRAR EN 1-TAP Y SUMAR PUNTOS
               </button>
               
               <div style="display: flex; justify-content: space-between; font-size: 10px; color: var(--gray); margin-top: 8px; font-weight: 700;">
-                <span>💳 Paga automático con SOHO Cash</span>
-                <span style="color: var(--green);">+135 pts de lealtad</span>
+                <span>💳 Paga con tu saldo SOHO Cash</span>
+                <span style="color: var(--green); font-weight: 900;">🌟 Suma puntos al instante</span>
               </div>
-            </div>
-
-            <!-- PROMOS & STREAK BONUS -->
-            <div class="card-box" style="background: var(--goldLight); border: 1px solid #FCD34D;">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <strong style="font-size: 12px; color: #92400E;">🔥 MATCHA STREAK ACTIVA</strong>
-                <span class="badge badge-yellow">7 DÍAS SEGUIDOS</span>
-              </div>
-              <p style="font-size: 11px; color: #78350F; margin-top: 4px;">
-                ¡Estás a 1 visita de tu <strong>Matcha Boost gratis</strong> del fin de semana!
-              </p>
             </div>
 
           </div>
 
           <!-- ================================================================
-               MEMBER TAB 3: 🍵 MENÚ COMPLETO
+               MEMBER TAB 3: ☕ MENÚ DE CAFÉ DE ESPECIALIDAD & MATCHA BAR
                ================================================================ -->
-          <div id="member-subview-menu" style="display:none; flex-direction: column; gap: 10px;">
+          <div id="member-subview-menu" style="display:flex; flex-direction: column; gap: 10px;">
             
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
-              <strong style="font-size: 14px; font-weight: 900;">MENÚ SOHO MATCHA BAR</strong>
-              <span class="badge badge-matcha">Ceremonial Grade</span>
+            <!-- ACTIVE ORDER TRACKER (DYNAMIC) -->
+            <div id="home-active-order-card" class="card-box" style="border-left: 4px solid var(--green); display: none; background: #F0FDF4;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <span class="pulse-dot pulse-green"></span>
+                  <strong style="font-size: 12px; color: #065F46;" id="home-tracker-status-title">PEDIDO EN PREPARACIÓN EN BARRA</strong>
+                </div>
+                <span class="badge badge-green" id="home-tracker-order-id">#1025</span>
+              </div>
+              <div style="font-size: 13px; font-weight: 800; margin-top: 4px;" id="home-tracker-drink-title">☕ Iced Oat Latte</div>
+              <div style="font-size: 11px; color: var(--gray);" id="home-tracker-drink-sub">Leche de Avena · 50% Dulce · Poco Hielo</div>
+              <div style="margin-top: 6px; font-size: 11px; font-weight: 800; color: #047857;" id="home-tracker-eta">✅ Puntos sumados a tu cuenta · Listo en ~3 min</div>
             </div>
 
-            <!-- Menu Item 1 -->
-            <div class="card-box" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;" onclick="openOrderModal('Strawberry Matcha', 110, '🍓', 'Coulis de fresa natural artesanal con matcha ceremonial de Uji.')">
-              <div style="display: flex; gap: 10px; align-items: center;">
-                <span style="font-size: 28px;">🍓</span>
-                <div>
-                  <strong style="font-size: 14px;">Strawberry Matcha</strong>
-                  <div style="font-size: 11px; color: var(--gray);">Coulis de fresa artesanal + matcha</div>
-                </div>
+            <!-- Banner Explicativo de Puntos -->
+            <div style="background: linear-gradient(135deg, #1B382B, #2E5A44); color: white; border-radius: 14px; padding: 12px; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-size: 10px; font-weight: 800; color: #F3C644; letter-spacing: 1px;">☕ COMPRA Y RECOLECTA PUNTOS</div>
+                <div style="font-size: 12px; font-weight: 700; margin-top: 2px;">Cada $1 MXN = +1 Punto SOHO</div>
               </div>
-              <div style="text-align: right;">
-                <strong style="color: var(--red); font-size: 14px;">$110</strong>
-                <button class="btn-action" style="padding: 4px 10px; font-size: 10px; margin-top: 4px;">+ Pedir</button>
-              </div>
+              <span class="badge badge-gold">500 pts = 1 Gratis</span>
             </div>
 
-            <!-- Menu Item 2 -->
-            <div class="card-box" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;" onclick="openOrderModal('Classic Ceremonial', 95, '🍵', 'Matcha ceremonial puro batido tradicionalmente con leche o agua.')">
-              <div style="display: flex; gap: 10px; align-items: center;">
-                <span style="font-size: 28px;">🍵</span>
-                <div>
-                  <strong style="font-size: 14px;">Classic Ceremonial</strong>
-                  <div style="font-size: 11px; color: var(--gray);">Matcha puro ceremonial grado A</div>
-                </div>
-              </div>
-              <div style="text-align: right;">
-                <strong style="color: var(--charcoal); font-size: 14px;">$95</strong>
-                <button class="btn-action" style="padding: 4px 10px; font-size: 10px; margin-top: 4px;">+ Pedir</button>
-              </div>
+            <!-- SECCIÓN 1: CAFÉ DE ESPECIALIDAD -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
+              <strong style="font-size: 13px; font-weight: 900; color: var(--charcoal); letter-spacing: 0.5px;">☕ BARRA DE CAFÉ DE ESPECIALIDAD</strong>
+              <span class="badge badge-red">Grano Tostado Local</span>
             </div>
 
-            <!-- Menu Item 3 -->
-            <div class="card-box" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;" onclick="openOrderModal('Mango Matcha Tropical', 115, '🥭', 'Puré de mango manila fresco, leche de avena y doble shot ceremonial.')">
-              <div style="display: flex; gap: 10px; align-items: center;">
-                <span style="font-size: 28px;">🥭</span>
-                <div>
-                  <strong style="font-size: 14px;">Mango Matcha Tropical</strong>
-                  <div style="font-size: 11px; color: var(--gray);">Mango fresco + cold foam</div>
+            <!-- Coffee 1: Dirty Matcha Latte -->
+            <div class="card-box promo-card-item featured" style="cursor: pointer;" onclick="openOrderModal('Dirty Matcha + Espresso Shot', 115, '☕', 'Doble carga: Matcha ceremonial de Uji + shot de espresso de especialidad sobre leche cremosa.')">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; gap: 10px; align-items: center;">
+                  <span style="font-size: 30px;">☕</span>
+                  <div>
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                      <strong style="font-size: 14px; color: var(--charcoal);">Dirty Matcha + Espresso</strong>
+                      <span class="promo-chip-gold">BESTSELLER</span>
+                    </div>
+                    <div style="font-size: 11px; color: var(--gray);">Matcha ceremonial + shot de espresso</div>
+                    <div style="font-size: 10px; color: var(--green); font-weight: 800; margin-top: 2px;">🌟 Recolectas +115 puntos</div>
+                  </div>
                 </div>
-              </div>
-              <div style="text-align: right;">
-                <strong style="color: var(--gold); font-size: 14px;">$115</strong>
-                <button class="btn-action" style="padding: 4px 10px; font-size: 10px; margin-top: 4px;">+ Pedir</button>
-              </div>
-            </div>
-
-            <!-- Menu Item 4 -->
-            <div class="card-box" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;" onclick="openOrderModal('Vanilla Oat Cloud', 105, '☁️', 'Vainilla natural de Papantla con espuma cremosa de avena.')">
-              <div style="display: flex; gap: 10px; align-items: center;">
-                <span style="font-size: 28px;">☁️</span>
-                <div>
-                  <strong style="font-size: 14px;">Vanilla Oat Cloud</strong>
-                  <div style="font-size: 11px; color: var(--gray);">Espuma de nube de vainilla natural</div>
+                <div style="text-align: right;">
+                  <strong style="color: var(--red); font-size: 15px;">$115</strong>
+                  <button class="btn-action" style="padding: 5px 12px; font-size: 10px; margin-top: 4px;">Comprar</button>
                 </div>
-              </div>
-              <div style="text-align: right;">
-                <strong style="color: var(--charcoal); font-size: 14px;">$105</strong>
-                <button class="btn-action" style="padding: 4px 10px; font-size: 10px; margin-top: 4px;">+ Pedir</button>
               </div>
             </div>
 
-            <!-- Menu Item 5 -->
-            <div class="card-box" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;" onclick="openOrderModal('Matcha Almond Croissant', 75, '🥐', 'Croissant de mantequilla con frangipane de matcha y almendras tostadas.')">
-              <div style="display: flex; gap: 10px; align-items: center;">
-                <span style="font-size: 28px;">🥐</span>
-                <div>
-                  <strong style="font-size: 14px;">Matcha Almond Croissant</strong>
-                  <div style="font-size: 11px; color: var(--gray);">Bakery artesanal horneado hoy</div>
+            <!-- Coffee 2: Iced Oat Latte -->
+            <div class="card-box promo-card-item" style="cursor: pointer;" onclick="openOrderModal('Iced Oat Latte Especialidad', 90, '🥛', 'Doble shot de espresso orgánico con leche de avena barista sobre hielo cristalino.')">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; gap: 10px; align-items: center;">
+                  <span style="font-size: 30px;">🥛</span>
+                  <div>
+                    <strong style="font-size: 14px; color: var(--charcoal);">Iced Oat Latte</strong>
+                    <div style="font-size: 11px; color: var(--gray);">Doble espresso + leche de avena barista</div>
+                    <div style="font-size: 10px; color: var(--green); font-weight: 800; margin-top: 2px;">🌟 Recolectas +90 puntos</div>
+                  </div>
+                </div>
+                <div style="text-align: right;">
+                  <strong style="color: var(--charcoal); font-size: 15px;">$90</strong>
+                  <button class="btn-action" style="padding: 5px 12px; font-size: 10px; margin-top: 4px;">Comprar</button>
                 </div>
               </div>
-              <div style="text-align: right;">
-                <strong style="color: var(--charcoal); font-size: 14px;">$75</strong>
-                <button class="btn-action" style="padding: 4px 10px; font-size: 10px; margin-top: 4px;">+ Pedir</button>
+            </div>
+
+            <!-- Coffee 3: Cold Brew Vanilla Cloud -->
+            <div class="card-box promo-card-item" style="cursor: pointer;" onclick="openOrderModal('Cold Brew Vanilla Cloud', 95, '🧊', 'Cold brew infusionado 18 horas en frío con espuma cremosa de vainilla natural de Papantla.')">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; gap: 10px; align-items: center;">
+                  <span style="font-size: 30px;">🧊</span>
+                  <div>
+                    <strong style="font-size: 14px; color: var(--charcoal);">Cold Brew Vanilla Cloud</strong>
+                    <div style="font-size: 11px; color: var(--gray);">Infusión 18h + cold foam de vainilla</div>
+                    <div style="font-size: 10px; color: var(--green); font-weight: 800; margin-top: 2px;">🌟 Recolectas +95 puntos</div>
+                  </div>
+                </div>
+                <div style="text-align: right;">
+                  <strong style="color: var(--charcoal); font-size: 15px;">$95</strong>
+                  <button class="btn-action" style="padding: 5px 12px; font-size: 10px; margin-top: 4px;">Comprar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Coffee 4: Flat White / Cappuccino -->
+            <div class="card-box promo-card-item" style="cursor: pointer;" onclick="openOrderModal('Flat White Artesanal', 80, '☕', 'Doble ristretto de origen Veracruz con microespuma sedosa.')">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; gap: 10px; align-items: center;">
+                  <span style="font-size: 30px;">☕</span>
+                  <div>
+                    <strong style="font-size: 14px; color: var(--charcoal);">Flat White / Cappuccino</strong>
+                    <div style="font-size: 11px; color: var(--gray);">Doble ristretto + microespuma sedosa</div>
+                    <div style="font-size: 10px; color: var(--green); font-weight: 800; margin-top: 2px;">🌟 Recolectas +80 puntos</div>
+                  </div>
+                </div>
+                <div style="text-align: right;">
+                  <strong style="color: var(--charcoal); font-size: 15px;">$80</strong>
+                  <button class="btn-action" style="padding: 5px 12px; font-size: 10px; margin-top: 4px;">Comprar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Coffee 5: Espresso / Americano -->
+            <div class="card-box promo-card-item" style="cursor: pointer;" onclick="openOrderModal('Americano Especialidad', 65, '🖤', 'Doble carga de café de especialidad recién molido (Caliente o en las rocas).')">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; gap: 10px; align-items: center;">
+                  <span style="font-size: 30px;">🖤</span>
+                  <div>
+                    <strong style="font-size: 14px; color: var(--charcoal);">Americano / Doble Espresso</strong>
+                    <div style="font-size: 11px; color: var(--gray);">Grano de altura recién molido</div>
+                    <div style="font-size: 10px; color: var(--green); font-weight: 800; margin-top: 2px;">🌟 Recolectas +65 puntos</div>
+                  </div>
+                </div>
+                <div style="text-align: right;">
+                  <strong style="color: var(--charcoal); font-size: 15px;">$65</strong>
+                  <button class="btn-action" style="padding: 5px 12px; font-size: 10px; margin-top: 4px;">Comprar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECCIÓN 2: MATCHA CEREMONIAL BAR -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+              <strong style="font-size: 13px; font-weight: 900; color: var(--charcoal); letter-spacing: 0.5px;">🍵 SIGNATURE MATCHA BAR (UJI, JAPÓN)</strong>
+              <span class="badge badge-matcha">Grado Ceremonial</span>
+            </div>
+
+            <!-- Matcha 1: Strawberry Matcha -->
+            <div class="card-box promo-card-item" style="cursor: pointer;" onclick="openOrderModal('Strawberry Matcha', 110, '🍓', 'Coulis de fresa natural artesanal con matcha ceremonial de Uji.')">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; gap: 10px; align-items: center;">
+                  <span style="font-size: 28px;">🍓</span>
+                  <div>
+                    <strong style="font-size: 14px;">Strawberry Matcha Latte</strong>
+                    <div style="font-size: 11px; color: var(--gray);">Coulis de fresa artesanal + matcha Uji</div>
+                    <div style="font-size: 10px; color: var(--green); font-weight: 800; margin-top: 2px;">🌟 Recolectas +110 puntos</div>
+                  </div>
+                </div>
+                <div style="text-align: right;">
+                  <strong style="color: var(--red); font-size: 15px;">$110</strong>
+                  <button class="btn-action" style="padding: 5px 12px; font-size: 10px; margin-top: 4px;">Comprar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Matcha 2: Classic Ceremonial -->
+            <div class="card-box promo-card-item" style="cursor: pointer;" onclick="openOrderModal('Classic Ceremonial Matcha', 95, '🍵', 'Matcha ceremonial puro batido tradicionalmente con chasen de bambú.')">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; gap: 10px; align-items: center;">
+                  <span style="font-size: 28px;">🍵</span>
+                  <div>
+                    <strong style="font-size: 14px;">Classic Ceremonial Matcha</strong>
+                    <div style="font-size: 11px; color: var(--gray);">Matcha puro ceremonial grado A</div>
+                    <div style="font-size: 10px; color: var(--green); font-weight: 800; margin-top: 2px;">🌟 Recolectas +95 puntos</div>
+                  </div>
+                </div>
+                <div style="text-align: right;">
+                  <strong style="color: var(--charcoal); font-size: 15px;">$95</strong>
+                  <button class="btn-action" style="padding: 5px 12px; font-size: 10px; margin-top: 4px;">Comprar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Matcha 3: Mango Matcha -->
+            <div class="card-box promo-card-item" style="cursor: pointer;" onclick="openOrderModal('Mango Matcha Tropical', 115, '🥭', 'Puré de mango manila fresco, leche de avena y doble shot ceremonial.')">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; gap: 10px; align-items: center;">
+                  <span style="font-size: 28px;">🥭</span>
+                  <div>
+                    <strong style="font-size: 14px;">Mango Matcha Tropical</strong>
+                    <div style="font-size: 11px; color: var(--gray);">Mango fresco + cold foam</div>
+                    <div style="font-size: 10px; color: var(--green); font-weight: 800; margin-top: 2px;">🌟 Recolectas +115 puntos</div>
+                  </div>
+                </div>
+                <div style="text-align: right;">
+                  <strong style="color: var(--gold); font-size: 15px;">$115</strong>
+                  <button class="btn-action" style="padding: 5px 12px; font-size: 10px; margin-top: 4px;">Comprar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bakery 1: Croissant -->
+            <div class="card-box promo-card-item" style="cursor: pointer;" onclick="openOrderModal('Matcha Almond Croissant', 75, '🥐', 'Croissant de mantequilla con frangipane de matcha y almendras tostadas.')">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; gap: 10px; align-items: center;">
+                  <span style="font-size: 28px;">🥐</span>
+                  <div>
+                    <strong style="font-size: 14px;">Matcha Almond Croissant</strong>
+                    <div style="font-size: 11px; color: var(--gray);">Panadería artesanal horneada hoy</div>
+                    <div style="font-size: 10px; color: var(--green); font-weight: 800; margin-top: 2px;">🌟 Recolectas +75 puntos</div>
+                  </div>
+                </div>
+                <div style="text-align: right;">
+                  <strong style="color: var(--charcoal); font-size: 15px;">$75</strong>
+                  <button class="btn-action" style="padding: 5px 12px; font-size: 10px; margin-top: 4px;">Comprar</button>
+                </div>
               </div>
             </div>
 
@@ -1204,39 +1507,50 @@
     <div class="modal-card">
       <div style="text-align: center; margin-bottom: 16px;">
         <div style="font-size: 36px; margin-bottom: 4px;">💳</div>
+        <div class="promo-chip-gold" style="margin-bottom: 6px;">✨ PROMO MEMBERS WEEK</div>
         <h3 style="font-size: 20px; font-weight: 900; color: var(--charcoal);">RECARGAR SOHO CASH</h3>
         <p style="font-size: 12px; color: var(--gray); margin-top: 2px;">
-          Paga en 1 toque en la app y barra física, y gana saldo extra.
+          Paga en 1 toque en la app y barra física, y aprovecha los <strong>bonos especiales de Members Week</strong>.
         </p>
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
-        <button onclick="executeRecharge(300, 300, 50)" style="background: var(--cream); border: 2px solid var(--grayBorder); border-radius: 14px; padding: 14px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+        <!-- Special Members Week Tier -->
+        <button onclick="executeRecharge(500, 600, 200)" style="background: linear-gradient(135deg, #FFFBEB, #FEF3C7); border: 2px solid #D4A017; border-radius: 14px; padding: 14px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
           <div>
-            <strong style="font-size: 15px; color: var(--charcoal);">$300 MXN</strong>
-            <div style="font-size: 11px; color: var(--green); font-weight: 700;">+50 pts bonus de regalo</div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <strong style="font-size: 15px; color: #92400E;">$500 MXN ➔ Recibes $600</strong>
+              <span class="promo-chip-gold">+$100 GRATIS</span>
+            </div>
+            <div style="font-size: 11px; color: #78350F; font-weight: 700; margin-top: 2px;">+$100 de saldo libre + 200 pts bonus</div>
           </div>
-          <span class="badge badge-green">Popular</span>
+          <span class="badge badge-gold">⭐ Mejor Valor</span>
         </button>
 
-        <button onclick="executeRecharge(500, 550, 100)" style="background: var(--goldLight); border: 2px solid var(--gold); border-radius: 14px; padding: 14px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+        <button onclick="executeRecharge(1000, 1250, 500)" style="background: linear-gradient(135deg, #18201B, #27382E); border: 2px solid #D4A017; color: white; border-radius: 14px; padding: 14px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
           <div>
-            <strong style="font-size: 15px; color: #92400E;">$500 MXN ➔ Recibes $550</strong>
-            <div style="font-size: 11px; color: #92400E; font-weight: 700;">+$50 de saldo GRATIS + 100 pts</div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <strong style="font-size: 15px; color: #F3C644;">$1,000 MXN ➔ Recibes $1,250</strong>
+              <span class="badge badge-gold">👑 VIP</span>
+            </div>
+            <div style="font-size: 11px; color: rgba(255,255,255,0.8); font-weight: 700; margin-top: 2px;">+$250 GRATIS + 500 pts lealtad</div>
           </div>
-          <span class="badge badge-gold">⭐ Mejor Valor (+10%)</span>
+          <span style="font-size: 18px;">⚡</span>
         </button>
 
-        <button onclick="executeRecharge(200, 200, 0)" style="background: var(--white); border: 1.5px solid var(--grayBorder); border-radius: 14px; padding: 12px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
-          <strong style="font-size: 14px; color: var(--charcoal);">$200 MXN</strong>
-          <span style="font-size: 11px; color: var(--gray);">Saldo estándar</span>
+        <button onclick="executeRecharge(300, 300, 50)" style="background: var(--cream); border: 2px solid var(--grayBorder); border-radius: 14px; padding: 12px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <strong style="font-size: 14px; color: var(--charcoal);">$300 MXN</strong>
+            <div style="font-size: 11px; color: var(--green); font-weight: 700;">+50 pts bonus estándar</div>
+          </div>
+          <span class="badge badge-green">Estándar</span>
         </button>
       </div>
 
       <div style="display: flex; gap: 10px;">
         <button class="btn-action btn-outline" style="flex: 1;" onclick="closeModals()">Cancelar</button>
-        <button class="btn-action" style="flex: 1; background: #000; color: #fff;" onclick="executeRecharge(500, 550, 100)">
-          <span> Pay $500</span>
+        <button class="btn-action" style="flex: 1; background: #000; color: #fff;" onclick="executeRecharge(500, 600, 200)">
+          <span> Pay $500 (Recibe $600)</span>
         </button>
       </div>
     </div>
@@ -1323,15 +1637,205 @@
     </div>
   </div>
 
-  <!-- Marketing Broadcast Modal (HQ) -->
+  <!-- ==========================================================================
+       HQ MARKETING & BROADCAST CENTER (OCTUBRE & MEMBERS WEEK)
+       ========================================================================== -->
   <div id="modal-marketing" class="modal-backdrop">
+    <div class="modal-card" style="max-width: 540px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <div>
+          <span class="promo-chip-gold">OCTUBRE CAMPAIGNS</span>
+          <h3 style="font-size: 20px; font-weight: 900; color: var(--charcoal); margin-top: 4px;">📣 BROADCAST & NOTIFICACIONES</h3>
+        </div>
+        <button onclick="closeModals()" style="background:none; border:none; font-size:18px; cursor:pointer;">✕</button>
+      </div>
+
+      <p style="font-size: 12px; color: var(--gray); margin-bottom: 14px;">
+        Envía notificaciones push a todos los registrados en la app y pases de Wallet, o copia el formato de WhatsApp.
+      </p>
+
+      <!-- Campaign Selector -->
+      <label style="font-size: 11px; font-weight: 800; color: var(--gray);">1. SELECCIONA LA CAMPAÑA DE OCTUBRE</label>
+      <select id="broadcast-campaign-select" class="input-box" style="margin: 4px 0 12px; font-weight: 700;" onchange="loadCampaignTemplate(this.value)">
+        <option value="0">✨ 1. Kickoff Members Week (¡Arranca la semana!)</option>
+        <option value="1">⚡ 2. Doble Puntos (2X PTS en toda la barra)</option>
+        <option value="2">🍓 3. Happy Hour 2x1 Strawberry Matcha (12-5 PM)</option>
+        <option value="3">💳 4. Super Bonus SOHO Cash (+20% Gratis en recargas)</option>
+        <option value="4">☁️ 5. Viernes Free Upgrade (Leche vegetal / Cold foam)</option>
+        <option value="5">🚨 6. Últimas 24 Horas de Members Week</option>
+        <option value="6">🎃 7. Spooky Season Matcha (Pumpkin Spice Ceremonial)</option>
+      </select>
+
+      <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+        <button id="bcast-type-push" class="portal-pill-btn active client-pill" style="flex: 1; justify-content: center; background: #0B1E13; color: white;" onclick="switchBroadcastType('push')">📱 Push / Wallet</button>
+        <button id="bcast-type-wa" class="portal-pill-btn" style="flex: 1; justify-content: center; background: var(--grayLight); color: var(--charcoal);" onclick="switchBroadcastType('whatsapp')">💬 WhatsApp Broadcast</button>
+      </div>
+
+      <!-- Live Notification Preview Box -->
+      <div id="broadcast-preview-card" style="background: #181C19; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 14px; color: white; margin-bottom: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <span style="font-size: 10px; font-weight: 800; color: #D4A017; letter-spacing: 1px;" id="bcast-preview-tag">PUSH NOTIFICATION PREVIEW</span>
+          <span style="font-size: 10px; opacity: 0.5;">Ahora · 1,284 Miembros</span>
+        </div>
+        <strong style="font-size: 13px; color: #FFF; display: block;" id="bcast-preview-title">✨ ¡MEMBERS WEEK EN SOHO! 🍵</strong>
+        <p style="font-size: 11px; color: rgba(255,255,255,0.85); line-height: 1.4; margin-top: 4px; white-space: pre-wrap;" id="bcast-preview-body">¡Llegó la semana más esperada de octubre! Tienes 2X PUNTOS en toda la barra y 2x1 en Strawberry Matcha. ¡Muestra tu SOHO Card!</p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <button class="btn-action" style="width: 100%; background: #27AE60;" onclick="executeBroadcastPush()">
+          <span>🚀 ENVIAR NOTIFICACIÓN PUSH AHORA</span>
+        </button>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn-action btn-outline" style="flex: 1; font-size: 12px;" onclick="copyBroadcastToClipboard()">
+            📋 Copiar Texto WhatsApp
+          </button>
+          <button class="btn-action btn-outline" style="flex: 1; font-size: 12px;" onclick="closeModals()">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL NUEVO: COMPRAR CAFÉ / MATCHA Y RECOLECTAR PUNTOS (CLIENTE)
+       ========================================================================== -->
+  <div id="modal-buy-drink" class="modal-backdrop">
     <div class="modal-card">
-      <h3 style="font-size: 18px; font-weight: 900; margin-bottom: 8px;">📣 BROADCAST WALLET ALERT</h3>
-      <p style="font-size: 12px; color: var(--gray); margin-bottom: 12px;">Envía una actualización dinámica a los pases de Apple & Google Wallet.</p>
-      <input type="text" value="TODAY ONLY: 2X POINTS ON STRAWBERRY MATCHA 🍓" class="input-box" style="margin-bottom: 12px;">
-      <div style="display: flex; gap: 10px;">
-        <button class="btn-action btn-outline" style="flex: 1;" onclick="closeModals()">Cerrar</button>
-        <button class="btn-action" style="flex: 1;" onclick="alert('🚀 Notificación de Wallet enviada a los clientes.'); closeModals();">ENVIAR A WALLET</button>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 36px;" id="buy-modal-icon">☕</span>
+          <div>
+            <span class="badge badge-green">ACUMULA PUNTOS</span>
+            <h3 style="font-size: 18px; font-weight: 900; color: var(--charcoal); margin-top: 2px;" id="buy-modal-name">Dirty Matcha + Espresso</h3>
+          </div>
+        </div>
+        <button onclick="closeModals()" style="background:none; border:none; font-size:20px; cursor:pointer;">✕</button>
+      </div>
+
+      <p style="font-size: 12px; color: var(--gray); margin-bottom: 12px;" id="buy-modal-desc">
+        Personaliza tu bebida y acumula puntos automáticamente en tu perfil.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div>
+          <label style="font-size: 11px; font-weight: 800; color: var(--gray);">1. TIPO DE LECHE</label>
+          <select id="buy-opt-milk" class="input-box" style="margin-top: 3px; padding: 10px;" onchange="recalcBuyModalPrice()">
+            <option value="Leche de Avena|0">🥛 Leche de Avena Barista (Incluida)</option>
+            <option value="Leche Entera Orgánica|0">🥛 Leche Entera Orgánica</option>
+            <option value="Leche Deslactosada|0">🥛 Leche Deslactosada</option>
+            <option value="Leche de Almendra|0">🌰 Leche de Almendra</option>
+            <option value="Leche de Coco|0">🥥 Leche de Coco</option>
+            <option value="Sin Leche (Agua)|0">💧 Sin Leche (Agua / Negro)</option>
+          </select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <div>
+            <label style="font-size: 11px; font-weight: 800; color: var(--gray);">2. TEMPERATURA</label>
+            <select id="buy-opt-temp" class="input-box" style="margin-top: 3px; padding: 10px;">
+              <option value="Frío (Iced)">🧊 Frío (Iced)</option>
+              <option value="Poco Hielo">🧊 Poco Hielo</option>
+              <option value="Caliente (65°C)">🔥 Caliente (65°C)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 11px; font-weight: 800; color: var(--gray);">3. DULZOR</label>
+            <select id="buy-opt-sweet" class="input-box" style="margin-top: 3px; padding: 10px;">
+              <option value="50% Balanceado">🍯 50% Balanceado</option>
+              <option value="Sin Azúcar">🌿 0% Sin Azúcar</option>
+              <option value="100% Normal">🍬 100% Normal</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label style="font-size: 11px; font-weight: 800; color: var(--gray);">4. EXTRA BOOST (SUMA MÁS PUNTOS)</label>
+          <select id="buy-opt-extra" class="input-box" style="margin-top: 3px; padding: 10px;" onchange="recalcBuyModalPrice()">
+            <option value="Sin Extra|0">Sin Extra ($0)</option>
+            <option value="+ Shot Espresso Especialidad|25">☕ + Shot Extra Espresso (+$25 ➔ +25 pts)</option>
+            <option value="+ Cold Foam Vainilla|20">☁️ + Cold Foam Vainilla (+$20 ➔ +20 pts)</option>
+            <option value="+ Colágeno Marino|25">✨ + Colágeno Marino (+$25 ➔ +25 pts)</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-size: 11px; font-weight: 800; color: var(--gray);">5. MÉTODO DE PAGO</label>
+          <select id="buy-opt-payment" class="input-box" style="margin-top: 3px; padding: 10px;">
+            <option value="SOHO Cash">💳 Saldo SOHO Cash</option>
+            <option value="Apple Pay"> Apple Pay (Pago directo)</option>
+            <option value="Tarjeta Visa •••• 4092">💳 Tarjeta Visa •••• 4092</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Points & Price Summary Box -->
+      <div style="background: linear-gradient(135deg, #0B1E13, #1D3E2A); color: white; border-radius: 14px; padding: 12px 14px; margin-top: 14px; border: 1px solid #D4A017; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div style="font-size: 10px; font-weight: 800; color: #F3C644; letter-spacing: 1px;">🌟 PUNTOS A RECOLECTAR</div>
+          <div style="font-size: 18px; font-weight: 900; color: #FFF;" id="buy-modal-points-preview">+115 PUNTOS SOHO</div>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-size: 10px; opacity: 0.8;">TOTAL A PAGAR</div>
+          <div style="font-size: 20px; font-weight: 900; color: #F3C644;" id="buy-modal-price-preview">$115 MXN</div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; margin-top: 14px;">
+        <button class="btn-action btn-outline" style="flex: 0.8;" onclick="closeModals()">Cancelar</button>
+        <button class="btn-action" style="flex: 1.5; background: var(--green);" onclick="confirmClientDrinkPurchase()">
+          ☕ COMPRAR Y SUMAR PUNTOS ✓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL ADMIN: REGISTRAR VENTA EN CAJA / DAR PUNTOS A CLIENTE
+       ========================================================================== -->
+  <div id="modal-admin-quick-sale" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <div>
+          <span class="badge badge-red">👑 MODO ADMIN POS</span>
+          <h3 style="font-size: 18px; font-weight: 900; margin-top: 4px;">☕ REGISTRAR COMPRA Y SUMAR PUNTOS</h3>
+        </div>
+        <button onclick="closeModals()" style="background:none; border:none; font-size:20px; cursor:pointer;">✕</button>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div>
+          <label style="font-size: 11px; font-weight: 800; color: var(--gray);">1. CLIENTE QUE COMPRA</label>
+          <select id="admin-sale-customer" class="input-box" style="margin-top: 4px;">
+            <option value="0">Ana García (SOHO-004821) — Perfil Cliente Activo</option>
+            <option value="1">Carlos Mendoza (SOHO-003910)</option>
+            <option value="2">Valeria Torres (SOHO-005102)</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-size: 11px; font-weight: 800; color: var(--gray);">2. PRODUCTO (CAFÉ O MATCHA)</label>
+          <select id="admin-sale-product" class="input-box" style="margin-top: 4px;">
+            <option value="Dirty Matcha + Espresso|115|☕">☕ Dirty Matcha + Espresso ($115 ➔ +115 pts)</option>
+            <option value="Iced Oat Latte Especialidad|90|🥛">🥛 Iced Oat Latte Especialidad ($90 ➔ +90 pts)</option>
+            <option value="Cold Brew Vanilla Cloud|95|🧊">🧊 Cold Brew Vanilla Cloud ($95 ➔ +95 pts)</option>
+            <option value="Flat White Artesanal|80|☕">☕ Flat White Artesanal ($80 ➔ +80 pts)</option>
+            <option value="Strawberry Matcha Latte|110|🍓">🍓 Strawberry Matcha Latte ($110 ➔ +110 pts)</option>
+            <option value="Classic Ceremonial Matcha|95|🍵">🍵 Classic Ceremonial Matcha ($95 ➔ +95 pts)</option>
+            <option value="Combo Café + Matcha Croissant|155|🥐">🥐 Combo Café + Matcha Croissant ($155 ➔ +155 pts)</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-size: 11px; font-weight: 800; color: var(--gray);">3. PUNTOS EXTRA DE CORTESÍA (OPCIONAL)</label>
+          <input type="number" id="admin-sale-bonus-pts" value="0" min="0" class="input-box" style="margin-top: 4px;">
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; margin-top: 16px;">
+        <button class="btn-action btn-outline" style="flex: 1;" onclick="closeModals()">Cancelar</button>
+        <button class="btn-action btn-matcha" style="flex: 1.4;" onclick="executeAdminQuickSale()">REGISTRAR VENTA Y ACREDITAR PUNTOS ✓</button>
       </div>
     </div>
   </div>
@@ -1340,16 +1844,46 @@
        JAVASCRIPT APP LOGIC & STATE
        ========================================================================== -->
   <script>
-    // ── APP GLOBAL STATE ───────────────────────────────────────────────────
+    // ── APP GLOBAL STATE (SYNCED ACROSS CLIENT, ADMIN & BARISTA) ───────────
     const appState = {
+      salesToday: 18420,
+      ordersToday: 146,
+      pointsIssuedToday: 18420,
+      orderCounter: 1025,
+      pendingDrinkSelection: {
+        name: "Dirty Matcha + Espresso Shot",
+        basePrice: 115,
+        icon: "☕",
+        desc: ""
+      },
       user: {
         name: "Ana García",
         id: "SOHO-004821",
         points: 2840,
         streak: 7,
+        visits: 34,
+        spent: 8420,
         tier: "SOHO INSIDER",
-        balance: 450.00
+        balance: 450.00,
+        history: [
+          { orderId: 1024, item: "🍓 Strawberry Matcha 16oz", custom: "Leche de Avena · Poco Hielo", price: 110, pts: 110, time: "Hoy, 10:15 AM", method: "SOHO Cash" },
+          { orderId: 1018, item: "☕ Iced Oat Latte Especialidad", custom: "Doble Espresso · Frío", price: 90, pts: 90, time: "Ayer, 4:30 PM", method: "Apple Pay" },
+          { orderId: 1009, item: "☕ Dirty Matcha + Espresso", custom: "Leche de Almendra · 50% Dulce", price: 115, pts: 115, time: "Hace 2 días", method: "SOHO Cash" }
+        ]
       },
+      customers: [
+        { name: "Ana García", id: "SOHO-004821", points: 2840, streak: 7, visits: 34, spent: 8420, tier: "SOHO INSIDER", fav: "Dirty Matcha & Strawberry Matcha" },
+        { name: "Carlos Mendoza", id: "SOHO-003910", points: 1420, streak: 4, visits: 18, spent: 3190, tier: "SOHO REGULAR", fav: "Iced Oat Latte Especialidad" },
+        { name: "Valeria Torres", id: "SOHO-005102", points: 5340, streak: 12, visits: 64, spent: 14200, tier: "SOHO ICON", fav: "Cold Brew Vanilla Cloud" }
+      ],
+      inventory: [
+        { name: "Café Especialidad Grano (Veracruz/Oaxaca)", qty: "14.5 kg", status: "Good", badge: "badge-green" },
+        { name: "Matcha Ceremonial Uji Grado A", qty: "12.0 kg", status: "Good", badge: "badge-green" },
+        { name: "Leche de Avena Barista", qty: "24 L", status: "Good", badge: "badge-green" },
+        { name: "Coulis de Fresa Natural", qty: "3.0 L", status: "Low Stock", badge: "badge-yellow" },
+        { name: "Vasos Compostables 16oz", qty: "120 pzas", status: "Critical", badge: "badge-danger" },
+        { name: "Jarabe Vainilla de Papantla", qty: "2.5 L", status: "Low Stock", badge: "badge-yellow" }
+      ],
       favoriteDrink: {
         baseName: "Strawberry Matcha",
         price: 135,
@@ -1358,9 +1892,154 @@
         sweetness: "50% Balanceado",
         ice: "Poco Hielo",
         boost: "Colágeno Marino (+25)"
-      },
-      orderCounter: 1025
+      }
     };
+
+    function computeTier(pts) {
+      if (pts >= 5000) return "SOHO ICON";
+      if (pts >= 2500) return "SOHO INSIDER";
+      if (pts >= 1000) return "SOHO REGULAR";
+      return "SOHO MEMBER";
+    }
+
+    // ── OCTOBER CAMPAIGNS DATA (MEMBERS WEEK & SPOOKY SEASON) ───────────────
+    const octoberCampaigns = [
+      {
+        id: 0,
+        name: "Kickoff Members Week",
+        pushTitle: "✨ ¡Arranca MEMBERS WEEK en SOHO! 🍵",
+        pushBody: "¡Tu semana más esperada de octubre está aquí! Tienes 2X PUNTOS en toda la barra, 2x1 en Matcha y $100 extra en tus recargas. Pasa hoy.",
+        pushIcon: "✨",
+        waText: "🍵 *¡ARRANCA MEMBERS WEEK EN SOHO MATCHA BAR!* ✨\n\nHola {{nombre}}, ¡esta semana celebramos contigo! Desde hoy hasta el domingo tienes beneficios exclusivos en tu app y en barra física:\n\n⭐ *2X PUNTOS* en todas tus bebidas ceremoniales.\n🍓 *2x1 Happy Hour* en Strawberry Matcha (12 a 5 PM).\n💳 *+$100 MXN GRATIS* al recargar $500 en tu SOHO Cash.\n☁️ *Upgrade de Leche Vegetal o Cold Foam* sin costo.\n\n📲 Abre tu SOHO Card digital en tu app y presenta tu QR en barra:\n👉 https://sohomatchabar.com\n\n📍 SOHO Condesa · Abierto todos los días hasta 9:00 PM."
+      },
+      {
+        id: 1,
+        name: "2X Puntos Toda la Barra",
+        pushTitle: "⚡ 2X PUNTOS ACTIVADOS 🍵",
+        pushBody: "Duplica tus puntos en cada orden de Members Week. Tu próximo Matcha gratis está a solo 1 visita de distancia.",
+        pushIcon: "⚡",
+        waText: "⚡ *2X PUNTOS EN TODO TU MATCHA HOY* 🍵\n\nHola {{nombre}} 👋 Durante Members Week, cada peso gastado en SOHO Matcha Bar te da el *DOBLE de puntos de lealtad*.\n\n🟢 *Strawberry Matcha 16oz* = +270 pts (en vez de 135 pts)\n🟢 *Classic Ceremonial* = +190 pts\n🟢 *Matcha Croissant* = +150 pts\n\nCon solo 2 visitas desbloqueas tu próxima bebida gratis 🎁. ¡Te esperamos hoy en SOHO!"
+      },
+      {
+        id: 2,
+        name: "Happy Hour 2x1",
+        pushTitle: "🍓 2x1 HAPPY HOUR (12:00 – 5:00 PM) ⏱️",
+        pushBody: "Trae a tu matcha partner: 2 Strawberry Matchas o Classic Ceremonial por solo $110. Muestra tu SOHO Card en caja.",
+        pushIcon: "🍓",
+        waText: "🍓 *2x1 HAPPY HOUR: INVITA A TU MATCHA PARTNER* 🍵\n\n{{nombre}}, ¡hoy de 12:00 PM a 5:00 PM tenemos 2x1 exclusivo para miembros!\n\n✨ Pide 1 *Strawberry Matcha* o *Classic Ceremonial* y el segundo va por nuestra cuenta.\n\nSolo muestra tu SOHO Card digital desde la app al ordenar en barra 🪪.\n\n📍 SOHO Matcha Bar Condesa · ¡Corre antes de las 5 PM!"
+      },
+      {
+        id: 3,
+        name: "Super Bonus SOHO Cash",
+        pushTitle: "💳 +$100 MXN GRATIS en tu SOHO Cash 🎁",
+        pushBody: "Recarga $500 y recibe $600 MXN de saldo + 200 pts bonus. Paga en 1 segundo en barra y app sin comisiones.",
+        pushIcon: "💳",
+        waText: "💳 *BONUS EXCLUSIVO: +$100 MXN GRATIS EN TU WALLET* 🎁\n\nHola {{nombre}}, solo por Members Week de Octubre:\n\n🔥 *Recarga $500 MXN* y recibe *$600 MXN* de saldo disponible (+200 pts bonus).\n👑 *Recarga $1,000 MXN* y recibe *$1,250 MXN* (+500 pts bonus).\n\nPaga al instante con Apple Pay, Google Wallet o tarjeta sin hacer fila.\n\n📲 Recarga en 1 toque aquí: https://sohomatchabar.com"
+      },
+      {
+        id: 4,
+        name: "Free Upgrade Viernes",
+        pushTitle: "☁️ Viernes de Free Upgrade 🥛",
+        pushBody: "Cold Foam de vainilla o leche de avena/almendra sin costo en cualquier bebida ceremonial. ¡Tu matcha más cremoso!",
+        pushIcon: "☁️",
+        waText: "☁️ *VIERNES DE GLOW-UP: UPGRADE GRATIS* ✨\n\n{{nombre}}, hoy viernes de Members Week todos tus upgrades van por la casa:\n\n🥛 *Leche de Avena o Almendra* sin costo extra.\n☁️ *Cold Foam artesanal de vainilla* gratis.\n⚡ *50% OFF en Colágeno Marino y Melena de León*.\n\nPasa por tu Daily Ritual y comienza tu fin de semana con la mejor energía 🍵."
+      },
+      {
+        id: 5,
+        name: "Últimas 24 Horas",
+        pushTitle: "🚨 ÚLTIMAS 24 HORAS: Members Week termina hoy 😱",
+        pushBody: "No te quedes sin tu 2x1 y 2X Puntos de octubre. Tu promo expira a las 9:00 PM. ¡Pasa por tu matcha!",
+        pushIcon: "🚨",
+        waText: "🚨 *ÚLTIMAS HORAS DE MEMBERS WEEK* ⏳\n\nHola {{nombre}}, hoy es el último día para aprovechar:\n\n❌ 2X Puntos en todas tus compras.\n❌ 2x1 en Strawberry Matcha.\n❌ Bono de +$100 en recargas SOHO Cash.\n\nLa promo termina hoy a las 9:00 PM en SOHO Condesa. ¡Te esperamos para tu dosis ceremonial del domingo!"
+      },
+      {
+        id: 6,
+        name: "Spooky Season Pumpkin Spice",
+        pushTitle: "🎃 NUEVO: Pumpkin Spice Ceremonial Matcha 🍵",
+        pushBody: "Edición limitada de Octubre: Puré de calabaza, canela de Ceylán y matcha puro por $99 (Reg. $125). Pruébalo hoy.",
+        pushIcon: "🎃",
+        waText: "🎃 *IT'S SPOOKY SEASON: PUMPKIN SPICE MATCHA* 🍵🍂\n\n{{nombre}}, ¡llegó nuestra bebida de temporada más pedida de Octubre!\n\n✨ *Pumpkin Spice Ceremonial Matcha*:\nPuré de calabaza natural especiada, canela de Ceylán, leche vaporizada y doble shot de matcha ceremonial de Uji.\n\n🏷️ *Precio especial Members*: *$99 MXN* (Precio regular: $125 MXN)\n⚡ Acumula *2X Puntos* en tu SOHO Card.\n\n¡Disponible por tiempo limitado en barra y app!"
+      }
+    ];
+
+    let currentBroadcastType = 'push';
+    let selectedCampaignIdx = 0;
+
+    function switchBroadcastType(type) {
+      currentBroadcastType = type;
+      const bPush = document.getElementById("bcast-type-push");
+      const bWa = document.getElementById("bcast-type-wa");
+      const tag = document.getElementById("bcast-preview-tag");
+
+      if (type === 'push') {
+        bPush.style.background = "#0B1E13";
+        bPush.style.color = "white";
+        bWa.style.background = "var(--grayLight)";
+        bWa.style.color = "var(--charcoal)";
+        tag.textContent = "PUSH NOTIFICATION PREVIEW";
+      } else {
+        bWa.style.background = "#27AE60";
+        bWa.style.color = "white";
+        bPush.style.background = "var(--grayLight)";
+        bPush.style.color = "var(--charcoal)";
+        tag.textContent = "WHATSAPP BROADCAST PREVIEW";
+      }
+      loadCampaignTemplate(selectedCampaignIdx);
+    }
+
+    function loadCampaignTemplate(idx) {
+      selectedCampaignIdx = parseInt(idx);
+      const camp = octoberCampaigns[selectedCampaignIdx];
+      if (!camp) return;
+
+      if (currentBroadcastType === 'push') {
+        document.getElementById("bcast-preview-title").textContent = camp.pushTitle;
+        document.getElementById("bcast-preview-body").textContent = camp.pushBody;
+      } else {
+        document.getElementById("bcast-preview-title").textContent = `💬 WhatsApp a todos los Miembros (${camp.name})`;
+        document.getElementById("bcast-preview-body").textContent = camp.waText.replace("{{nombre}}", "Ana");
+      }
+    }
+
+    function copyBroadcastToClipboard() {
+      const camp = octoberCampaigns[selectedCampaignIdx];
+      const textToCopy = camp.waText.replace("{{nombre}}", "Mariana");
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        alert("📋 ¡Copia de WhatsApp guardada en tu portapapeles! Lista para pegar en WhatsApp Business / Broadcast.");
+      }).catch(() => {
+        alert("Texto listo:\n\n" + textToCopy);
+      });
+    }
+
+    function executeBroadcastPush() {
+      const camp = octoberCampaigns[selectedCampaignIdx];
+      closeModals();
+      switchPortal('client');
+      triggerPushNotification(camp.pushTitle, camp.pushBody, camp.pushIcon);
+    }
+
+    function triggerPushNotification(title, body, icon) {
+      const toast = document.getElementById("push-toast-banner");
+      if (!toast) return;
+
+      document.getElementById("push-toast-title").textContent = title || "¡MEMBERS WEEK ACTIVA! 🍵";
+      document.getElementById("push-toast-body").textContent = body || "Aprovecha 2X Puntos y 2x1 en barra hoy.";
+      document.getElementById("push-toast-icon").textContent = icon || "✨";
+
+      toast.classList.add("show");
+      
+      // Auto dismiss after 7 seconds
+      clearTimeout(window._pushToastTimer);
+      window._pushToastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 7000);
+    }
+
+    function dismissPushToast() {
+      const toast = document.getElementById("push-toast-banner");
+      if (toast) toast.classList.remove("show");
+      switchMemberTab('home');
+    }
 
     // ── MASTER ROUTING: 3 PORTALES ─────────────────────────────────────────
     function switchPortal(portalId) {
@@ -1439,18 +2118,31 @@
       appState.user.id = randomId;
       appState.user.points = 100;
       appState.user.streak = 1;
+      appState.user.visits = 1;
+      appState.user.spent = 0;
       appState.user.tier = "SOHO MEMBER";
-      appState.user.balance = 200.00;
+      appState.user.balance = 300.00;
+      appState.user.history = [
+        { orderId: appState.orderCounter++, item: "🎁 Bono de Bienvenida SOHO Club", custom: "Cuenta creada", price: 0, pts: 100, time: "Justo ahora", method: "Regalo SOHO" }
+      ];
 
-      updateAllUI();
+      appState.customers.unshift({
+        name: name,
+        id: randomId,
+        points: 100,
+        streak: 1,
+        visits: 1,
+        spent: 0,
+        tier: "SOHO MEMBER",
+        fav: "Nuevo Miembro"
+      });
 
-      // Update HQ count
       const curCount = parseInt(document.getElementById("hq-cardholders-count").textContent.replace(",","")) || 1284;
       document.getElementById("hq-cardholders-count").textContent = (curCount + 1).toLocaleString();
 
+      updateAllUI();
       closeModals();
-      alert(`🎉 ¡Bienvenid@ a SOHO Club, ${name}! Se generó tu ID: ${randomId} y recibiste +100 pts de bienvenida y $200 de saldo inicial.`);
-      openAppleWalletPassModal();
+      triggerPushNotification(`🎉 ¡Bienvenid@, ${name.split(' ')[0]}!`, `Tu cuenta ${randomId} tiene +100 pts de regalo y $300 en SOHO Cash para comprar café.`, "🍵");
     }
 
     function registerWithSocial(provider) {
@@ -1459,6 +2151,195 @@
       document.getElementById("reg-input-name").value = chosen;
       document.getElementById("reg-input-phone").value = "55 9876 5432";
       completeAccountCreation();
+    }
+
+    // ── CORE PURCHASE ENGINE (CLIENT & ADMIN SYNC) ─────────────────────────
+    function recordPurchaseTransaction(customerObj, drinkName, drinkIcon, customizationText, totalPrice, bonusPts, paymentMethod) {
+      const earnedPoints = totalPrice + (bonusPts || 0);
+      const orderNum = appState.orderCounter++;
+
+      // 1. Update Active User if it matches
+      if (customerObj.id === appState.user.id) {
+        if (paymentMethod === "SOHO Cash") {
+          appState.user.balance -= totalPrice;
+        }
+        appState.user.points += earnedPoints;
+        appState.user.streak += 1;
+        appState.user.visits = (appState.user.visits || 0) + 1;
+        appState.user.spent = (appState.user.spent || 0) + totalPrice;
+        appState.user.tier = computeTier(appState.user.points);
+
+        appState.user.history.unshift({
+          orderId: orderNum,
+          item: `${drinkIcon} ${drinkName}`,
+          custom: customizationText,
+          price: totalPrice,
+          pts: earnedPoints,
+          time: "Hace unos segundos",
+          method: paymentMethod
+        });
+      }
+
+      // 2. Sync in Admin Customers CRM list
+      const crmRecord = appState.customers.find(c => c.id === customerObj.id);
+      if (crmRecord) {
+        crmRecord.points += earnedPoints;
+        crmRecord.streak += 1;
+        crmRecord.visits += 1;
+        crmRecord.spent += totalPrice;
+        crmRecord.tier = computeTier(crmRecord.points);
+      }
+
+      // 3. Update Admin Global KPIs
+      appState.salesToday += totalPrice;
+      appState.ordersToday += 1;
+      appState.pointsIssuedToday += earnedPoints;
+
+      // 4. Show Active Order Tracker in Client Profile
+      const tracker = document.getElementById("home-active-order-card");
+      if (tracker) {
+        tracker.style.display = "block";
+        document.getElementById("home-tracker-order-id").textContent = `#${orderNum}`;
+        document.getElementById("home-tracker-drink-title").textContent = `${drinkIcon} ${drinkName}`;
+        document.getElementById("home-tracker-drink-sub").textContent = `${customizationText} · Pagado con ${paymentMethod}`;
+        document.getElementById("home-tracker-status-title").textContent = `¡COMPRA #${orderNum} EN PREPARACIÓN!`;
+        document.getElementById("home-tracker-eta").textContent = `🌟 +${earnedPoints} Puntos sumados a tu perfil · Listo en ~3 min`;
+      }
+
+      // 5. Add to Barista Queue
+      const baristaContainer = document.getElementById("barista-orders-container");
+      if (baristaContainer) {
+        const orderDiv = document.createElement("div");
+        orderDiv.className = "card-box";
+        orderDiv.id = `crew-order-${orderNum}`;
+        orderDiv.style.borderLeft = "4px solid var(--red)";
+        orderDiv.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: 900; font-size: 15px;">ORDER #${orderNum}</span>
+            <span class="badge badge-yellow">PREPARING</span>
+          </div>
+          <div style="margin-top: 6px; font-size: 14px; font-weight: 800;">${drinkIcon} ${drinkName}</div>
+          <div style="font-size: 12px; color: var(--gray); margin-top: 2px;">${customizationText} · ${customerObj.name}</div>
+          <div style="font-size: 11px; color: var(--green); font-weight: 800; margin-top: 4px;">💳 ${paymentMethod} ($${totalPrice}) · 🌟 +${earnedPoints} pts acreditados</div>
+          <button class="btn-action btn-matcha" style="width: 100%; margin-top: 10px; padding: 8px; font-size: 12px;" onclick="markOrderReady('${orderNum}', this)">
+            MARCAR LISTO EN BARRA ✓
+          </button>
+        `;
+        baristaContainer.prepend(orderDiv);
+      }
+
+      updateAllUI();
+      return { orderNum, earnedPoints };
+    }
+
+    // ── INTERACTIVE CLIENT BUY MODAL ───────────────────────────────────────
+    function openOrderModal(name, price, icon, desc) {
+      appState.pendingDrinkSelection = {
+        name: name,
+        basePrice: price,
+        icon: icon || "☕",
+        desc: desc || "Bebida preparada al momento en barra."
+      };
+
+      document.getElementById("buy-modal-icon").textContent = icon || "☕";
+      document.getElementById("buy-modal-name").textContent = name;
+      document.getElementById("buy-modal-desc").textContent = desc || "";
+      document.getElementById("buy-opt-extra").selectedIndex = 0;
+
+      recalcBuyModalPrice();
+      document.getElementById("modal-buy-drink").classList.add("open");
+    }
+
+    function recalcBuyModalPrice() {
+      const base = appState.pendingDrinkSelection.basePrice || 95;
+      const extraRaw = document.getElementById("buy-opt-extra").value.split("|");
+      const extraPrice = parseInt(extraRaw[1]) || 0;
+      const total = base + extraPrice;
+
+      document.getElementById("buy-modal-price-preview").textContent = `$${total} MXN`;
+      document.getElementById("buy-modal-points-preview").textContent = `+${total} PUNTOS SOHO`;
+    }
+
+    function confirmClientDrinkPurchase() {
+      const base = appState.pendingDrinkSelection.basePrice || 95;
+      const milk = document.getElementById("buy-opt-milk").value.split("|")[0];
+      const temp = document.getElementById("buy-opt-temp").value;
+      const sweet = document.getElementById("buy-opt-sweet").value;
+      const extraParts = document.getElementById("buy-opt-extra").value.split("|");
+      const extraName = extraParts[0];
+      const extraPrice = parseInt(extraParts[1]) || 0;
+      const paymentMethod = document.getElementById("buy-opt-payment").value;
+
+      const totalPrice = base + extraPrice;
+
+      if (paymentMethod === "SOHO Cash" && appState.user.balance < totalPrice) {
+        closeModals();
+        if (confirm(`Tu saldo SOHO Cash ($${appState.user.balance.toFixed(2)}) es menor a $${totalPrice}.00. ¿Deseas recargar saldo ahora o pagar con Apple Pay?`)) {
+          openRechargeModal();
+        }
+        return;
+      }
+
+      const customStr = `${milk} · ${temp} · ${sweet}${extraPrice > 0 ? ' · ' + extraName : ''}`;
+      const res = recordPurchaseTransaction(
+        appState.user,
+        appState.pendingDrinkSelection.name,
+        appState.pendingDrinkSelection.icon,
+        customStr,
+        totalPrice,
+        0,
+        paymentMethod
+      );
+
+      closeModals();
+      triggerPushNotification(
+        `🎉 ¡Compra #${res.orderNum} +${res.earnedPoints} Puntos!`,
+        `Compraste ${appState.pendingDrinkSelection.icon} ${appState.pendingDrinkSelection.name}. Ahora tienes ${appState.user.points.toLocaleString()} pts acumulados.`,
+        appState.pendingDrinkSelection.icon
+      );
+    }
+
+    // ── ADMIN QUICK SALE / POINTS CREDITING ────────────────────────────────
+    function openAdminQuickSaleModal() {
+      document.getElementById("modal-admin-quick-sale").classList.add("open");
+    }
+
+    function executeAdminQuickSale() {
+      const custIdx = parseInt(document.getElementById("admin-sale-customer").value) || 0;
+      const prodParts = document.getElementById("admin-sale-product").value.split("|");
+      const prodName = prodParts[0];
+      const prodPrice = parseInt(prodParts[1]) || 100;
+      const prodIcon = prodParts[2] || "☕";
+      const bonusPts = parseInt(document.getElementById("admin-sale-bonus-pts").value) || 0;
+
+      const targetCustomer = appState.customers[custIdx] || appState.customers[0];
+
+      const res = recordPurchaseTransaction(
+        targetCustomer,
+        prodName,
+        prodIcon,
+        "Orden en Barra (POS Admin)",
+        prodPrice,
+        bonusPts,
+        "Caja POS"
+      );
+
+      closeModals();
+      alert(`✅ Venta #${res.orderNum} registrada en Admin para ${targetCustomer.name}.\n💰 Monto: $${prodPrice} MXN\n🌟 Puntos sumados: +${res.earnedPoints} pts.`);
+    }
+
+    function giveBonusPointsFromAdmin(custId, ptsAmount) {
+      const c = appState.customers.find(x => x.id === custId);
+      if (!c) return;
+      c.points += ptsAmount;
+      c.tier = computeTier(c.points);
+      if (appState.user.id === custId) {
+        appState.user.points += ptsAmount;
+        appState.user.tier = computeTier(appState.user.points);
+      }
+      appState.pointsIssuedToday += ptsAmount;
+      updateAllUI();
+      alert(`🎁 Se acreditaron +${ptsAmount} puntos a ${c.name} (${c.id}). Nuevo saldo: ${c.points.toLocaleString()} pts.`);
     }
 
     // ── DEFAULT DRINK (EL RITUAL DIARIO) & 1-TAP ORDER ──────────────────────
@@ -1492,63 +2373,35 @@
 
       updateAllUI();
       closeModals();
-      alert("⭐ ¡Tu Daily Ritual ha sido guardado exitosamente!");
+      alert("⭐ ¡Tu bebida favorita 1-Tap ha sido actualizada!");
     }
 
     function placeDefaultDrinkOrder() {
       const price = appState.favoriteDrink.price;
-      
       if (appState.user.balance < price) {
-        if (confirm(`Tu saldo SOHO Cash ($${appState.user.balance.toFixed(2)}) es insuficiente para esta orden ($${price}.00). ¿Deseas recargar saldo con Apple Pay ahora?`)) {
+        if (confirm(`Tu saldo SOHO Cash ($${appState.user.balance.toFixed(2)}) es insuficiente para esta orden ($${price}.00). ¿Deseas recargar saldo ahora?`)) {
           openRechargeModal();
         }
         return;
       }
 
-      // Deduct balance
-      appState.user.balance -= price;
-      // Award points
-      appState.user.points += price;
-      // Advance streak
-      appState.user.streak += 1;
+      const customStr = `${appState.favoriteDrink.milk} · ${appState.favoriteDrink.sweetness} · ${appState.favoriteDrink.ice} · ${appState.favoriteDrink.boost}`;
+      const res = recordPurchaseTransaction(
+        appState.user,
+        appState.favoriteDrink.baseName,
+        appState.favoriteDrink.icon,
+        customStr,
+        price,
+        0,
+        "SOHO Cash"
+      );
 
-      const orderNum = appState.orderCounter++;
-
-      // Create live order tracker
-      const tracker = document.getElementById("home-active-order-card");
-      if (tracker) {
-        tracker.style.display = "block";
-        document.getElementById("home-tracker-order-id").textContent = `#${orderNum}`;
-        document.getElementById("home-tracker-drink-title").textContent = `${appState.favoriteDrink.icon} ${appState.favoriteDrink.baseName} 16oz`;
-        document.getElementById("home-tracker-drink-sub").textContent = `${appState.favoriteDrink.milk} · ${appState.favoriteDrink.sweetness} · ${appState.favoriteDrink.ice} · ${appState.favoriteDrink.boost}`;
-        document.getElementById("home-tracker-status-title").textContent = "PEDIDO EN PREPARACIÓN";
-        document.getElementById("home-tracker-eta").textContent = "⏱️ Listo en aprox. 3 minutos en barra";
-      }
-
-      // Add to Barista queue
-      const baristaContainer = document.getElementById("barista-orders-container");
-      if (baristaContainer) {
-        const orderDiv = document.createElement("div");
-        orderDiv.className = "card-box";
-        orderDiv.id = `crew-order-${orderNum}`;
-        orderDiv.style.borderLeft = "4px solid var(--red)";
-        orderDiv.innerHTML = `
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-weight: 900; font-size: 15px;">ORDER #${orderNum}</span>
-            <span class="badge badge-yellow">PREPARING</span>
-          </div>
-          <div style="margin-top: 6px; font-size: 14px; font-weight: 800;">${appState.favoriteDrink.icon} ${appState.favoriteDrink.baseName} 16oz</div>
-          <div style="font-size: 12px; color: var(--gray); margin-top: 2px;">${appState.favoriteDrink.milk} · ${appState.favoriteDrink.sweetness} · ${appState.favoriteDrink.ice} · ${appState.user.name}</div>
-          <div style="font-size: 11px; color: var(--red); font-weight: 700; margin-top: 4px;">💳 Pagado con SOHO Cash ($${price})</div>
-          <button class="btn-action btn-matcha" style="width: 100%; margin-top: 10px; padding: 8px; font-size: 12px;" onclick="markOrderReady('${orderNum}', this)">
-            MARCAR LISTO EN BARRA ✓
-          </button>
-        `;
-        baristaContainer.prepend(orderDiv);
-      }
-
-      updateAllUI();
-      alert(`⚡ ¡Orden #${orderNum} confirmada! Pagada con SOHO Cash ($${price}.00). Recibiste +${price} pts.`);
+      switchMemberTab('menu');
+      triggerPushNotification(
+        `⚡ ¡Orden 1-Tap #${res.orderNum} Confirmada!`,
+        `Recolectaste +${res.earnedPoints} puntos con tu ${appState.favoriteDrink.baseName}.`,
+        appState.favoriteDrink.icon
+      );
     }
 
     function markOrderReady(orderId, btnElement) {
@@ -1556,62 +2409,185 @@
         btnElement.textContent = "LISTO EN BARRA ✓";
         btnElement.style.background = "var(--green)";
       }
-      
       const badge = btnElement.closest(".card-box").querySelector(".badge");
       if (badge) {
         badge.textContent = "READY";
         badge.className = "badge badge-green";
       }
-
-      // Update Client Tracker
       const tracker = document.getElementById("home-active-order-card");
       if (tracker && document.getElementById("home-tracker-order-id").textContent === `#${orderId}`) {
-        document.getElementById("home-tracker-status-title").textContent = "🟢 ¡TU MATCHA ESTÁ LISTO EN BARRA!";
+        document.getElementById("home-tracker-status-title").textContent = "🟢 ¡TU CAFÉ / MATCHA ESTÁ LISTO EN BARRA!";
         document.getElementById("home-tracker-eta").textContent = "✅ Pasa a la barra y muestra tu nombre.";
       }
-
-      alert(`🍵 Orden #${orderId} marcada como lista. Notificación enviada al cliente.`);
     }
 
-    // ── RECHARGE SOHO CASH (PAGAR AHÍ) ─────────────────────────────────────
+    // ── RECHARGE SOHO CASH ─────────────────────────────────────────────────
     function openRechargeModal() {
       document.getElementById("modal-recharge-balance").classList.add("open");
     }
 
     function executeRecharge(chargeAmount, creditAmount, bonusPoints) {
       appState.user.balance += creditAmount;
-      if (bonusPoints > 0) appState.user.points += bonusPoints;
-      
+      if (bonusPoints > 0) {
+        appState.user.points += bonusPoints;
+        appState.user.tier = computeTier(appState.user.points);
+        const crm = appState.customers.find(c => c.id === appState.user.id);
+        if (crm) {
+          crm.points += bonusPoints;
+          crm.tier = appState.user.tier;
+        }
+      }
       updateAllUI();
       closeModals();
-      alert(`✅ ¡Recarga exitosa! Se abonaron $${creditAmount}.00 MXN a tu SOHO Cash (Bonus: +${bonusPoints} pts). Saldo actual: $${appState.user.balance.toFixed(2)}.`);
+      triggerPushNotification(
+        `💳 ¡Recarga +$${creditAmount} MXN Exitosa!`,
+        `Recibiste +${bonusPoints} puntos bonus en tu perfil. Saldo: $${appState.user.balance.toFixed(2)}.`,
+        "💳"
+      );
     }
 
     // ── LOYALTY & REWARDS CANJE ────────────────────────────────────────────
     function redeemReward(rewardName, ptsCost) {
       if (appState.user.points < ptsCost) {
-        alert(`Puntos insuficientes. Necesitas ${ptsCost} pts y tienes ${appState.user.points} pts.`);
+        alert(`Puntos insuficientes. Necesitas ${ptsCost} pts y tienes ${appState.user.points} pts. ¡Compra un café o matcha para recolectar más puntos!`);
         return;
       }
 
       appState.user.points -= ptsCost;
+      const crm = appState.customers.find(c => c.id === appState.user.id);
+      if (crm) crm.points = appState.user.points;
+
+      appState.user.history.unshift({
+        orderId: appState.orderCounter++,
+        item: `🎁 Canje: ${rewardName}`,
+        custom: "Recompensa con Puntos SOHO",
+        price: 0,
+        pts: -ptsCost,
+        time: "Justo ahora",
+        method: "Puntos SOHO"
+      });
+
       updateAllUI();
 
-      document.getElementById("voucher-title").textContent = `¡${rewardName} Canjeado!`;
-      document.getElementById("voucher-desc").textContent = `Se descontaron ${ptsCost} pts de tu cuenta. Muestra este código en caja:`;
-      document.getElementById("voucher-code-text").textContent = `*SOHO-${Math.floor(100000 + Math.random()*900000)}*`;
+      document.getElementById("voucher-title").textContent = `¡${rewardName} Gratis!`;
+      document.getElementById("voucher-desc").textContent = `Canjeaste ${ptsCost} pts. Muestra este código al barista o en caja:`;
+      document.getElementById("voucher-code-text").textContent = `*FREE-${Math.floor(100000 + Math.random()*900000)}*`;
       document.getElementById("modal-reward-voucher").classList.add("open");
     }
 
-    // ── GENERAL UI UPDATE SYNC ─────────────────────────────────────────────
+    // ── RENDER ADMIN PORTAL & CLIENT PORTAL UI ─────────────────────────────
+    function renderAdminUI() {
+      // KPIs
+      const elSales = document.getElementById("hq-kpi-sales");
+      const elOrders = document.getElementById("hq-kpi-orders");
+      const elOrdersTab = document.getElementById("hq-orders-tab-count");
+      const elPtsIssued = document.getElementById("hq-kpi-points-issued");
+
+      if (elSales) elSales.textContent = `$${appState.salesToday.toLocaleString()}`;
+      if (elOrders) elOrders.textContent = appState.ordersToday.toLocaleString();
+      if (elOrdersTab) elOrdersTab.textContent = appState.ordersToday;
+      if (elPtsIssued) elPtsIssued.innerHTML = `${appState.pointsIssuedToday.toLocaleString()} <span style="font-size:14px;">pts</span>`;
+
+      // Live Orders Feed in Dashboard & Sales Tab
+      const feedHtml = appState.user.history.slice(0, 6).map(h => `
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--cream); border-radius: 10px; border-left: 4px solid ${h.pts >= 0 ? 'var(--green)' : 'var(--gold)'};">
+          <div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <strong style="font-size: 13px;">#${h.orderId} · ${h.item}</strong>
+              <span class="badge ${h.pts >= 0 ? 'badge-green' : 'badge-gold'}">${h.pts >= 0 ? '+' + h.pts + ' pts' : h.pts + ' pts'}</span>
+            </div>
+            <div style="font-size: 11px; color: var(--gray); margin-top: 2px;">Cliente: <strong>${appState.user.name}</strong> (${appState.user.id}) · ${h.custom} · ${h.time}</div>
+          </div>
+          <div style="text-align: right;">
+            <strong style="font-size: 14px; color: var(--charcoal);">$${h.price} MXN</strong>
+            <div style="font-size: 10px; color: var(--gray);">${h.method}</div>
+          </div>
+        </div>
+      `).join("");
+
+      const feedEl = document.getElementById("hq-live-orders-feed");
+      if (feedEl) feedEl.innerHTML = feedHtml;
+
+      const salesTableEl = document.getElementById("hq-sales-full-table");
+      if (salesTableEl) salesTableEl.innerHTML = feedHtml;
+
+      // Customers Roster in Admin
+      const custContainer = document.getElementById("hq-customers-roster-container");
+      if (custContainer) {
+        custContainer.innerHTML = appState.customers.map(c => `
+          <div style="display: flex; justify-content: space-between; align-items: center; background: var(--cream); padding: 16px; border-radius: 14px; border: 1px solid var(--grayBorder); flex-wrap: wrap; gap: 12px;">
+            <div style="display: flex; gap: 14px; align-items: center;">
+              <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--matchaDeep); color: white; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900;">
+                ${c.name.split(' ').map(n => n[0]).join('').slice(0,2)}
+              </div>
+              <div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <strong style="font-size: 16px;">${c.name}</strong>
+                  <span class="badge badge-gold">${c.tier}</span>
+                  <span style="font-family: var(--font-mono); font-size: 11px; color: var(--gray);">${c.id}</span>
+                </div>
+                <div style="display: flex; gap: 14px; font-size: 12px; margin-top: 4px; flex-wrap: wrap;">
+                  <span>Compras: <strong>${c.visits}</strong></span>
+                  <span>Total gastado: <strong>$${c.spent.toLocaleString()}</strong></span>
+                  <span>Puntos acumulados: <strong style="color: var(--green); font-size: 13px;">🌟 ${c.points.toLocaleString()} pts</strong></span>
+                  <span>Racha: <strong style="color: var(--red);">🔥 ${c.streak} días</strong></span>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-action btn-matcha" style="padding: 8px 12px; font-size: 11px;" onclick="giveBonusPointsFromAdmin('${c.id}', 100)">+ Dar 100 Pts</button>
+              <button class="btn-action" style="padding: 8px 12px; font-size: 11px;" onclick="openAdminQuickSaleModal()">☕ Registrar Compra</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // Inventory List in Admin
+      const invEl = document.getElementById("hq-inventory-list");
+      if (invEl) {
+        invEl.innerHTML = appState.inventory.map(item => `
+          <div class="card-box" style="background: var(--cream);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <strong style="font-size: 13px;">${item.name}</strong>
+              <span class="badge ${item.badge}">${item.status}</span>
+            </div>
+            <div style="font-size: 22px; font-weight: 900; margin-top: 8px; color: var(--charcoal);">${item.qty}</div>
+          </div>
+        `).join("");
+      }
+    }
+
     function updateAllUI() {
       const u = appState.user;
       const f = appState.favoriteDrink;
 
-      // User Profile Labels
+      u.tier = computeTier(u.points);
+
+      // Header Live Points Collector Bar
       document.getElementById("client-greeting-name").textContent = `HEY, ${u.name.split(' ')[0].toUpperCase()} 👋`;
       document.getElementById("client-tier-badge").textContent = `⭐ ${u.tier}`;
-      
+      const elHeaderId = document.getElementById("header-member-id");
+      if (elHeaderId) elHeaderId.textContent = u.id;
+      const elHeaderVisits = document.getElementById("header-visits-count");
+      if (elHeaderVisits) elHeaderVisits.textContent = `${u.visits || 34} compras`;
+
+      const elHeaderPts = document.getElementById("header-live-points");
+      if (elHeaderPts) elHeaderPts.innerHTML = `${u.points.toLocaleString()} <span style="font-size: 12px; font-weight: 600;">pts</span>`;
+
+      const freeDrinksCount = Math.floor(u.points / 500);
+      const ptsIntoCurrent500 = u.points % 500;
+      const ptsNeededForNext500 = 500 - ptsIntoCurrent500;
+      const progressPct = Math.min(100, Math.round((ptsIntoCurrent500 / 500) * 100));
+
+      const elFreeBadge = document.getElementById("header-free-drinks-badge");
+      if (elFreeBadge) elFreeBadge.textContent = freeDrinksCount > 0 ? `🎁 ${freeDrinksCount} Bebida${freeDrinksCount > 1 ? 's' : ''} Gratis lista${freeDrinksCount > 1 ? 's' : ''}` : `🎯 Meta: 500 pts`;
+
+      const elCountdown = document.getElementById("header-next-reward-countdown");
+      if (elCountdown) elCountdown.textContent = `Faltan ${ptsNeededForNext500} pts para tu siguiente café/matcha gratis`;
+
+      const elHeaderBar = document.getElementById("header-reward-progress-bar");
+      if (elHeaderBar) elHeaderBar.style.width = `${progressPct}%`;
+
       // SOHO Card Elements
       document.getElementById("pass-name-label").textContent = u.name.toUpperCase();
       document.getElementById("pass-id-label").textContent = u.id;
@@ -1619,6 +2595,26 @@
       document.getElementById("pass-streak-val").textContent = `🔥 ${u.streak} DAYS`;
       document.getElementById("pass-tier-label").textContent = u.tier;
       document.getElementById("pass-barcode-text").textContent = `*${u.id}-${u.name.split(' ')[0].toUpperCase()}*`;
+      document.getElementById("pass-next-reward-label").textContent = `${ptsNeededForNext500} pts restantes`;
+      const elPassBar = document.getElementById("pass-progress-bar-fill");
+      if (elPassBar) elPassBar.style.width = `${progressPct}%`;
+
+      // Client Purchase & Points History in Profile Tab
+      const histContainer = document.getElementById("client-profile-orders-list");
+      if (histContainer && u.history) {
+        histContainer.innerHTML = u.history.map(h => `
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--cream); border-radius: 10px; border-left: 3px solid ${h.pts >= 0 ? 'var(--green)' : 'var(--gold)'};">
+            <div>
+              <strong style="font-size: 12px; color: var(--charcoal);">${h.item}</strong>
+              <div style="font-size: 10px; color: var(--gray);">${h.custom} · ${h.time}</div>
+            </div>
+            <div style="text-align: right;">
+              <span class="badge ${h.pts >= 0 ? 'badge-green' : 'badge-gold'}">${h.pts >= 0 ? '+' + h.pts + ' pts' : h.pts + ' pts'}</span>
+              <div style="font-size: 11px; font-weight: 800; color: var(--charcoal); margin-top: 2px;">$${h.price} MXN</div>
+            </div>
+          </div>
+        `).join("");
+      }
 
       // Balances
       document.getElementById("home-soho-balance-display").innerHTML = `$${u.balance.toFixed(2)} <span style="font-size: 13px; font-weight: 600; opacity: 0.8;">MXN</span>`;
@@ -1637,6 +2633,8 @@
       document.getElementById("modal-pass-pts").textContent = `🍵 ${u.points.toLocaleString()} PTS`;
       document.getElementById("modal-pass-streak").textContent = `🔥 ${u.streak} DAYS`;
       document.getElementById("modal-pass-tier").textContent = u.tier;
+
+      renderAdminUI();
     }
 
     // ── SOHO CARD & WALLET INTERACTION ─────────────────────────────────────
@@ -1665,9 +2663,7 @@
     function processScannedCardManual() {
       const scannedId = document.getElementById("scan-manual-id").value.trim();
       closeModals();
-      appState.user.points += 110;
-      appState.user.streak += 1;
-      updateAllUI();
+      recordPurchaseTransaction(appState.user, "Café / Matcha en Barra (QR Escaneado)", "🍵", "Escaneo directo de SOHO Card", 110, 0, "QR Barra");
       alert(`✅ SOHO Card escaneada: ${scannedId}. Se agregaron +110 pts y +1 día de racha.`);
     }
 
@@ -1682,20 +2678,11 @@
       document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
     }
 
-    function openOrderModal(name, price, icon, desc) {
-      if (confirm(`¿Deseas pedir ${icon} ${name} por $${price}.00 MXN usando tu saldo SOHO Cash?`)) {
-        if (appState.user.balance < price) {
-          alert(`Saldo insuficiente ($${appState.user.balance.toFixed(2)}). Por favor recarga tu SOHO Cash.`);
-          openRechargeModal();
-          return;
-        }
-        appState.user.balance -= price;
-        appState.user.points += price;
-        appState.user.streak += 1;
-        updateAllUI();
-        alert(`🎉 ¡${name} ordenado con éxito! Recibiste +${price} pts.`);
-      }
-    }
+    // Initialize UI on load
+    window.addEventListener("DOMContentLoaded", () => {
+      updateAllUI();
+    });
+    updateAllUI();
   </script>
 </body>
 </html>
