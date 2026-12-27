@@ -213,6 +213,22 @@
     /* ==========================================================================
        1. LANDING GATEWAY + OFFICIAL HORARIO STRIP (PAGE 3 PDF VIBE)
        ========================================================================== */
+    #screen-gateway {
+      background-image: linear-gradient(rgba(241, 242, 238, 0.22), rgba(241, 242, 238, 0.35)), url('soho-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    #screen-client,
+    #screen-barista,
+    #screen-admin {
+      background-image: linear-gradient(rgba(241, 242, 238, 0.88), rgba(241, 242, 238, 0.92)), url('soho-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
     .gateway-wrap {
       max-width: 1100px;
       margin: 0 auto;
@@ -609,6 +625,81 @@
       text-decoration: line-through;
     }
 
+    /* SIZE CUP SELECTOR CARDS INSIDE CUSTOMIZER */
+    .size-cup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+      align-items: stretch;
+    }
+    .size-cup-btn {
+      font-family: var(--font-sans);
+      border: 2px solid var(--red);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--red);
+      padding: 12px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .size-cup-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 3px 3px 0px var(--red);
+    }
+    .size-cup-btn.active {
+      background: var(--red);
+      color: var(--surface);
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+
+    /* 10-STAMP LOYALTY CARD GRID */
+    .loyalty-stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .loyalty-stamp {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      background: rgba(0, 0, 0, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.05;
+      text-align: center;
+      padding: 2px;
+    }
+    .loyalty-stamp.filled {
+      background: var(--surface);
+      color: var(--red);
+      border-color: var(--surface);
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+    .loyalty-stamp.milestone {
+      border-style: dashed;
+      border-color: var(--surface);
+    }
+    .loyalty-stamp-sub {
+      font-size: 7px;
+      font-family: var(--font-sans);
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      margin-top: 2px;
+    }
+
     /* MODALS & TOAST */
     .modal-backdrop {
       position: fixed;
@@ -697,7 +788,7 @@
 <body>
 
   <div class="marquee-strip">
-    <span class="soho-word">SOHO</span> MATCHA BAR · IMPORTED FROM JAPAN · SALTILLO, COAHUILA · $1 MXN = +1 PUNTO · EXCLUSIVE DEALS & EVENTS
+    <span class="soho-word">SOHO</span> MATCHA BAR · IMPORTED FROM JAPAN · SALTILLO, COAHUILA · LOYALTY CARD: 5 PTS TREAT GRATIS · 10 PTS BEBIDA GRATIS (INCLUYE EXTRAS)
   </div>
 
   <!-- ==========================================================================
@@ -722,13 +813,13 @@
               MATCHA · COFFEE · LEMONADE · FOOD
             </div>
             <p style="font-size: 15px; color: var(--muted); margin-top: 14px; font-weight: 600; line-height: 1.5; max-width: 520px;">
-              Personaliza tu bebida en tamaño <strong>Pocket, Med o Baggy</strong>, agrega tu foam o jarabe favorito, acumula <strong>1 punto por cada $1 MXN</strong> y accede a Exclusive Deals y Events en Saltillo.
+              Personaliza tu bebida en tamaño <strong>Pocket, Med o Baggy</strong>, agrega tu foam o jarabe favorito y llena tu <strong>SOHO Loyalty Card</strong>: <strong>5 puntos = Galleta / Treat gratis</strong> · <strong>10 puntos = Bebida gratis (incluye extras)</strong>.
             </p>
           </div>
 
           <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px;">
             <button class="btn btn-red" onclick="openClientGateway('menu', 'login')">INICIAR SESIÓN & PEDIR →</button>
-            <button class="btn" onclick="openClientGateway('menu', 'register')">CREAR CUENTA (+100 PTS)</button>
+            <button class="btn" onclick="openClientGateway('menu', 'register')">CREAR LOYALTY CARD (+1 PTO)</button>
           </div>
         </div>
 
@@ -764,7 +855,7 @@
               MATCHA, COFFEE<br>& FOOD
             </h2>
             <p style="color: var(--muted); font-size: 13px; margin-top: 10px; font-weight: 600; line-height: 1.5;">
-              Elige tamaño <strong>Pocket, Med o Baggy</strong>, personaliza con Special Milk, Jarabes o Cold Foam y acumula <strong>1 punto por cada $1 MXN</strong>.
+              Elige tamaño <strong>Pocket, Med o Baggy</strong>, personaliza con Special Milk, Jarabes o Cold Foam y suma puntos en tu <strong>Loyalty Card</strong>.
             </p>
           </div>
           <div style="margin-top: 20px;">
@@ -800,7 +891,7 @@
               <span class="soho-word">SOHO</span> EVENTS<br>& COMUNIDAD
             </h2>
             <p style="color: var(--muted); font-size: 13px; margin-top: 10px; font-weight: 600; line-height: 1.5;">
-              Reserva tu lugar en sesiones de vinilo, talleres de matcha ceremonial y Run Club en Saltillo. Gana <strong>+50 PTS bonus</strong> por asistir.
+              Reserva tu lugar en sesiones de vinilo, talleres de matcha ceremonial y Run Club en Saltillo. Gana <strong>+1 punto bonus</strong> en tu Loyalty Card.
             </p>
           </div>
           <div style="margin-top: 20px;">
@@ -896,49 +987,7 @@
                 <div class="menu-section-header">
                   <span class="menu-section-title">SIZE</span>
                 </div>
-                <div class="sizes-showcase">
-                  <!-- POCKET 12 OZ -->
-                  <div class="size-cup-card">
-                    <svg width="58" height="66" viewBox="0 0 80 90" fill="none">
-                      <path d="M12 18 H68 L62 76 C61 81 57 84 52 84 H28 C23 84 19 81 18 76 L12 18 Z" stroke="#E51B1F" stroke-width="4" stroke-linejoin="round"/>
-                      <path d="M8 18 H72 L67 10 H13 L8 18 Z" stroke="#E51B1F" stroke-width="4" stroke-linejoin="round"/>
-                      <rect x="26" y="34" width="28" height="28" fill="#E51B1F"/>
-                      <text x="40" y="47" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="11">SO</text>
-                      <text x="40" y="58" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="11">HO</text>
-                    </svg>
-                    <div class="menu-item-name" style="font-size: 15px;">POCKET</div>
-                    <div class="menu-item-desc">(12 OZ / 360ML)</div>
-                    <div class="menu-item-price" style="font-size: 17px;">+$0</div>
-                  </div>
-
-                  <!-- MED 16 OZ -->
-                  <div class="size-cup-card">
-                    <svg width="66" height="84" viewBox="0 0 84 108" fill="none">
-                      <path d="M12 18 H72 L65 92 C64 98 59 102 53 102 H31 C25 102 20 98 19 92 L12 18 Z" stroke="#E51B1F" stroke-width="4" stroke-linejoin="round"/>
-                      <path d="M8 18 H76 L70 10 H14 L8 18 Z" stroke="#E51B1F" stroke-width="4" stroke-linejoin="round"/>
-                      <rect x="26" y="38" width="32" height="32" fill="#E51B1F"/>
-                      <text x="42" y="52" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="12">SO</text>
-                      <text x="42" y="65" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="12">HO</text>
-                    </svg>
-                    <div class="menu-item-name" style="font-size: 15px;">MED</div>
-                    <div class="menu-item-desc">(16 OZ / 500ML)</div>
-                    <div class="menu-item-price" style="font-size: 17px;">+$15</div>
-                  </div>
-
-                  <!-- BAGGY 20 OZ -->
-                  <div class="size-cup-card">
-                    <svg width="70" height="106" viewBox="0 0 84 132" fill="none">
-                      <path d="M12 18 H72 L65 116 C64 122 59 126 53 126 H31 C25 126 20 122 19 116 L12 18 Z" stroke="#E51B1F" stroke-width="4" stroke-linejoin="round"/>
-                      <path d="M8 18 H76 L70 10 H14 L8 18 Z" stroke="#E51B1F" stroke-width="4" stroke-linejoin="round"/>
-                      <rect x="24" y="42" width="36" height="36" fill="#E51B1F"/>
-                      <text x="42" y="58" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="14">SO</text>
-                      <text x="42" y="72" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="14">HO</text>
-                    </svg>
-                    <div class="menu-item-name" style="font-size: 15px;">BAGGY</div>
-                    <div class="menu-item-desc">(20 OZ / 600ML)</div>
-                    <div class="menu-item-price" style="font-size: 17px;">+$30</div>
-                  </div>
-                </div>
+                <div class="sizes-showcase" id="menu-sizes-showcase"></div>
               </div>
             </div>
           </div>
@@ -958,54 +1007,61 @@
             <span class="tag tag-red">COMUNIDAD SALTILLO, COAHUILA</span>
             <h1 class="brand-heading" style="font-size: 34px; margin-top: 8px;"><span class="soho-word">SOHO</span> EVENTS</h1>
             <p style="font-size: 14px; color: var(--muted); font-weight: 600; margin-top: 6px;">
-              Sesiones de vinilo, talleres de matcha ceremonial y run club. Reserva tu lugar y gana <strong>+50 PTS bonus</strong>.
+              Sesiones de vinilo, talleres de matcha ceremonial y run club. Reserva tu lugar y gana <strong>+1 punto bonus</strong> en tu Loyalty Card.
             </p>
             <div id="events-list-grid" class="deals-grid"></div>
           </div>
 
-          <!-- HISTORIAL DE COMPRAS Y PUNTOS -->
+          <!-- HISTORIAL DE COMPRAS Y SELLOS LOYALTY -->
           <div class="soho-card-flat" style="margin-top: 28px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
-              <h3 class="brand-heading" style="font-size: 20px;">MIS COMPRAS & PUNTOS</h3>
-              <span class="tag tag-soft">$1 MXN = +1 PTO</span>
+              <h3 class="brand-heading" style="font-size: 20px;">MIS COMPRAS & LOYALTY</h3>
+              <span class="tag tag-soft">1 BEBIDA = +1 PUNTO</span>
             </div>
             <div id="client-history-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
           </div>
 
         </div>
 
-        <!-- COLUMNA DERECHA: SOHO CARD + CARRITO -->
+        <!-- COLUMNA DERECHA: SOHO LOYALTY CARD + CARRITO -->
         <aside class="sidebar-stack">
 
-          <!-- TARJETA DE LEALTAD SOHO CARD -->
+          <!-- TARJETA DE LEALTAD SOHO LOYALTY CARD (5 PTS TREAT / 10 PTS BEBIDA + EXTRAS) -->
           <div class="soho-loyalty-card">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span class="tag" id="card-tier-tag" style="background: var(--surface); color: var(--red); border-color: var(--surface);"><span class="soho-word">SOHO</span> MEMBER</span>
+              <span class="tag" id="card-tier-tag" style="background: var(--surface); color: var(--red); border-color: var(--surface);"><span class="soho-word">SOHO</span> LOYALTY</span>
               <span style="font-family: var(--font-mono); font-size: 12px;" id="card-member-id"><span class="soho-word">SOHO</span>-0048</span>
             </div>
 
-            <div style="margin-top: 16px;">
-              <div style="font-size: 10px; font-family: var(--font-mono); letter-spacing: 1.2px; opacity: 0.9;">
-                <span class="soho-word">SOHO</span> CARD · PUNTOS ACUMULADOS
+            <div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: flex-end; gap: 8px;">
+              <div>
+                <div style="font-size: 10px; font-family: var(--font-mono); letter-spacing: 1.1px; opacity: 0.9;">
+                  <span class="soho-word">SOHO</span> LOYALTY CARD
+                </div>
+                <div style="font-family: var(--font-display); font-size: 38px; font-weight: 900; line-height: 1; margin-top: 6px;">
+                  <span id="card-points-number">6</span> <span style="font-size: 15px; font-family: var(--font-sans); opacity: 0.9;">/ 10 PTS</span>
+                </div>
               </div>
-              <div style="font-family: var(--font-display); font-size: 44px; font-weight: 900; line-height: 1; margin-top: 6px;">
-                <span id="card-points-number">340</span> <span style="font-size: 16px; font-family: var(--font-sans);">PTS</span>
-              </div>
-            </div>
-
-            <div style="margin-top: 16px;">
-              <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 800;">
-                <span>META: 500 PTS = BEBIDA GRATIS</span>
-                <span id="card-points-remaining">Faltan 160 pts</span>
-              </div>
-              <div class="progress-track">
-                <div id="card-progress-fill" class="progress-fill" style="width: 68%;"></div>
+              <div style="text-align: right; font-size: 10px; font-weight: 800; line-height: 1.35; opacity: 0.95;">
+                5 PTS = GALLETA / TREAT<br>10 PTS = BEBIDA + EXTRAS
               </div>
             </div>
 
-            <button id="btn-redeem-free" class="btn" style="width: 100%; margin-top: 16px; background: var(--surface); color: var(--red); border-color: var(--ink); box-shadow: 3px 3px 0px var(--ink);" onclick="redeemFreeDrink()">
-              CANJEAR BEBIDA GRATIS (500 PTS)
-            </button>
+            <!-- CUADRÍCULA DE 10 SELLOS LOYALTY -->
+            <div class="loyalty-stamps-grid" id="loyalty-stamps-grid"></div>
+
+            <div style="font-size: 11px; font-weight: 800; margin-top: 12px; opacity: 0.95;" id="card-points-remaining">
+              Faltan 4 puntos para tu Bebida Gratis (incluye extras)
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px;">
+              <button id="btn-redeem-treat" class="btn btn-sm" style="width: 100%; background: var(--surface); color: var(--red); border-color: var(--ink); box-shadow: 2px 2px 0px var(--ink);" onclick="redeemLoyaltyReward(5)">
+                CANJEAR GALLETA / TREAT GRATIS (5 PTS)
+              </button>
+              <button id="btn-redeem-free" class="btn btn-sm" style="width: 100%; background: var(--ink); color: var(--surface); border-color: var(--surface); box-shadow: 2px 2px 0px var(--surface);" onclick="redeemLoyaltyReward(10)">
+                CANJEAR BEBIDA GRATIS + EXTRAS (10 PTS)
+              </button>
+            </div>
           </div>
 
           <!-- TU PEDIDO / CARRITO -->
@@ -1019,7 +1075,7 @@
 
             <div style="border-top: 2px solid var(--red); margin-top: 16px; padding-top: 14px;">
               <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--red);">
-                <span>PUNTOS QUE SUMARÁS:</span>
+                <span>LOYALTY CARD:</span>
                 <span id="cart-points-to-earn">+0 PTS</span>
               </div>
               <div style="display: flex; justify-content: space-between; font-size: 22px; font-weight: 900; margin-top: 6px; color: var(--ink);">
@@ -1102,7 +1158,7 @@
             <span class="tag tag-red">LECTOR <span class="soho-word">SOHO</span> CARD</span>
             <h3 class="brand-heading" style="font-size: 20px; margin-top: 8px;">IDENTIFICAR CLIENTE</h3>
             <p style="font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 4px;">
-              Acredita puntos en barra o canjea una bebida gratis (500 pts):
+              Acredita puntos en Loyalty Card o canjea Galleta/Treat (5 pts) o Bebida con Extras (10 pts):
             </p>
             <select id="barista-customer-lookup" class="input-field" onchange="renderBaristaCustomerCard()"></select>
             <div id="barista-customer-card-view" style="background: var(--surface); border: var(--border-red); border-radius: 14px; padding: 14px; margin-top: 12px;"></div>
@@ -1232,10 +1288,10 @@
       <!-- OPCIONES DE BEBIDA -->
       <div id="cust-drink-options" style="display: flex; flex-direction: column; gap: 14px; margin-top: 14px;">
         
-        <!-- 1. SIZE (POCKET / MED / BAGGY) -->
+        <!-- 1. SIZE (POCKET / MED / BAGGY CON DIBUJITOS DE LOS VASOS) -->
         <div>
           <label style="font-size: 11px; font-weight: 800; color: var(--red); letter-spacing: 0.6px;">1. SIZE</label>
-          <div class="opt-pill-grid" id="cust-size-grid"></div>
+          <div class="size-cup-grid" id="cust-size-grid"></div>
         </div>
 
         <!-- 2. SABOR ESPECIAL (SOLO PARA YUZU SPECIAL LEMONADE: FRESA O MARACUYÁ) -->
@@ -1314,7 +1370,7 @@
 
       <div id="auth-client-tabs" style="display: flex; gap: 8px; margin-bottom: 14px;">
         <button class="btn btn-sm btn-red" id="tab-auth-login" style="flex: 1;" onclick="switchAuthMode('login')">INICIAR SESIÓN</button>
-        <button class="btn btn-sm" id="tab-auth-register" style="flex: 1;" onclick="switchAuthMode('register')">CREAR CUENTA (+100 PTS)</button>
+        <button class="btn btn-sm" id="tab-auth-register" style="flex: 1;" onclick="switchAuthMode('register')">CREAR CUENTA (+1 PTO)</button>
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 12px;">
@@ -1451,7 +1507,7 @@
       </div>
       <div id="modal-existing-customers" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;"></div>
       <div style="border-top: 2px solid var(--red); padding-top: 14px; display: flex; flex-direction: column; gap: 8px;">
-        <label style="font-size: 11px; font-weight: 800; color: var(--red);">CREAR NUEVO CLIENTE (+100 PTS)</label>
+        <label style="font-size: 11px; font-weight: 800; color: var(--red);">CREAR NUEVO CLIENTE (+1 PTO LOYALTY)</label>
         <input type="text" id="new-client-name" placeholder="Nombre completo" class="input-field">
         <input type="email" id="new-client-email" placeholder="Correo electrónico válido" class="input-field">
         <input type="password" id="new-client-pass" placeholder="Contraseña (mín. 6 caracteres)" class="input-field">
@@ -1576,16 +1632,16 @@
         badge: 'LUNES · 4:00PM A 9:00PM',
         desc: 'Tu Matcha Latte o Very Strawberry tamaño BAGGY (20 oz) al precio de tamaño Pocket.',
         price: 100,
-        bonusPts: 200,
+        bonusPts: 1,
         image: 'https://images.unsplash.com/photo-1563822249548-9a72b6353cd1?auto=format&fit=crop&w=800&q=80'
       },
       {
         id: 'd2',
-        title: 'DOUBLE POINTS FRIDAY (2X PTS)',
+        title: 'DOUBLE STAMP FRIDAY (2X LOYALTY)',
         badge: 'VIERNES · 7:00AM A 9:00PM',
-        desc: 'Cualquier bebida de la barra suma el doble de puntos en tu SOHO Card.',
+        desc: 'Cualquier bebida de la barra suma +2 puntos en tu SOHO Loyalty Card.',
         price: 100,
-        bonusPts: 200,
+        bonusPts: 2,
         image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80'
       },
       {
@@ -1594,7 +1650,7 @@
         badge: 'MORNING RITUAL · SALTILLO',
         desc: 'Matcha Latte o Cinnamilk Latte + Pastry o Cookie Freshly Baked a precio miembro.',
         price: 150,
-        bonusPts: 180,
+        bonusPts: 2,
         image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80'
       }
     ];
@@ -1631,9 +1687,9 @@
 
     // Opciones del personalizador (EXACTAS A PÁGINA 2 DEL PDF)
     const CUSTOM_SIZES = [
-      { label: 'POCKET (12 OZ / 360ML)', short: 'POCKET 12oz', extra: 0 },
-      { label: 'MED (16 OZ / 500ML)', short: 'MED 16oz', extra: 15 },
-      { label: 'BAGGY (20 OZ / 600ML)', short: 'BAGGY 20oz', extra: 30 }
+      { key: 'pocket', name: 'POCKET', oz: '(12 OZ / 360ML)', short: 'POCKET 12oz', extra: 0 },
+      { key: 'med', name: 'MED', oz: '(16 OZ / 500ML)', short: 'MED 16oz', extra: 15 },
+      { key: 'baggy', name: 'BAGGY', oz: '(20 OZ / 600ML)', short: 'BAGGY 20oz', extra: 30 }
     ];
 
     const CUSTOM_TEMPS = [
@@ -1677,11 +1733,11 @@
       'PARA LLEVAR EN BOLSA'
     ];
 
-    // Persistencia versión v6 (menú oficial PDF)
-    let MENU_ITEMS = JSON.parse(localStorage.getItem('soho_menu_v6')) || DEFAULT_MENU_ITEMS;
-    let INVENTORY_ITEMS = JSON.parse(localStorage.getItem('soho_inventory_v6')) || DEFAULT_INVENTORY;
-    let DEALS_ITEMS = JSON.parse(localStorage.getItem('soho_deals_v6')) || DEFAULT_DEALS;
-    let EVENTS_ITEMS = JSON.parse(localStorage.getItem('soho_events_v6')) || DEFAULT_EVENTS;
+    // Persistencia versión v7 (Loyalty Card 5/10 pts + Menú oficial PDF)
+    let MENU_ITEMS = JSON.parse(localStorage.getItem('soho_menu_v7')) || DEFAULT_MENU_ITEMS;
+    let INVENTORY_ITEMS = JSON.parse(localStorage.getItem('soho_inventory_v7')) || DEFAULT_INVENTORY;
+    let DEALS_ITEMS = JSON.parse(localStorage.getItem('soho_deals_v7')) || DEFAULT_DEALS;
+    let EVENTS_ITEMS = JSON.parse(localStorage.getItem('soho_events_v7')) || DEFAULT_EVENTS;
 
     const state = {
       activeCategory: 'all',
@@ -1700,7 +1756,7 @@
       },
       salesToday: 4850,
       ordersToday: 42,
-      pointsToday: 4850,
+      pointsToday: 48,
       nextOrderNum: 1043,
       editingImageTarget: null,
       tempUploadedDataUrl: '',
@@ -1714,9 +1770,9 @@
         { id: 5, text: 'Verificar stock de Special Milks (Avena, Almendra, Coco)', done: false }
       ],
       customers: [
-        { id: 'SOHO-0048', name: 'Ana García', email: 'ana@sohomatchabar.com', pass: 'soho123', points: 340, visits: 12, spent: 1380 },
-        { id: 'SOHO-0092', name: 'Carlos Mendoza', email: 'carlos@sohomatchabar.com', pass: 'soho123', points: 520, visits: 16, spent: 1840 },
-        { id: 'SOHO-0105', name: 'Valeria Torres', email: 'valeria@sohomatchabar.com', pass: 'soho123', points: 190, visits: 5, spent: 610 }
+        { id: 'SOHO-0048', name: 'Ana García', email: 'ana@sohomatchabar.com', pass: 'soho123', points: 6, visits: 12, spent: 1380 },
+        { id: 'SOHO-0092', name: 'Carlos Mendoza', email: 'carlos@sohomatchabar.com', pass: 'soho123', points: 10, visits: 16, spent: 1840 },
+        { id: 'SOHO-0105', name: 'Valeria Torres', email: 'valeria@sohomatchabar.com', pass: 'soho123', points: 3, visits: 5, spent: 610 }
       ],
       staffAccounts: {
         barista: { email: 'barista@sohomatchabar.com', pass: 'barista123', name: 'Daniel M. (Barista)' },
@@ -1726,18 +1782,55 @@
       pendingAuthRole: 'client',
       authMode: 'login',
       orders: [
-        { id: 1042, customerName: 'Ana García', itemsText: 'VERY STRAWBERRY [MED 16oz · ICED · SPECIAL: AVENA]', total: 130, points: 130, status: 'En preparación', time: 'Hace 3 min' },
-        { id: 1041, customerName: 'Carlos Mendoza', itemsText: 'ËINSPANNER [POCKET 12oz · ICED · LECHE ENTERA] + PASTRY [CALENTAR EN HORNO]', total: 180, points: 180, status: 'Listo', time: 'Hace 15 min' }
+        { id: 1042, customerName: 'Ana García', itemsText: 'VERY STRAWBERRY [MED 16oz · ICED · SPECIAL: AVENA]', total: 130, points: 1, status: 'En preparación', time: 'Hace 3 min' },
+        { id: 1041, customerName: 'Carlos Mendoza', itemsText: 'ËINSPANNER [POCKET 12oz · ICED · LECHE ENTERA] + PASTRY [CALENTAR EN HORNO]', total: 180, points: 2, status: 'Listo', time: 'Hace 15 min' }
       ]
     };
 
     function saveCustomAssets() {
       try {
-        localStorage.setItem('soho_menu_v6', JSON.stringify(MENU_ITEMS));
-        localStorage.setItem('soho_inventory_v6', JSON.stringify(INVENTORY_ITEMS));
-        localStorage.setItem('soho_deals_v6', JSON.stringify(DEALS_ITEMS));
-        localStorage.setItem('soho_events_v6', JSON.stringify(EVENTS_ITEMS));
+        localStorage.setItem('soho_menu_v7', JSON.stringify(MENU_ITEMS));
+        localStorage.setItem('soho_inventory_v7', JSON.stringify(INVENTORY_ITEMS));
+        localStorage.setItem('soho_deals_v7', JSON.stringify(DEALS_ITEMS));
+        localStorage.setItem('soho_events_v7', JSON.stringify(EVENTS_ITEMS));
       } catch (e) {}
+    }
+
+    // DIBUJOS OFICIALES DE LOS VASOS (POCKET / MED / BAGGY) CON LOGO SO/HO EN GABRIELLA HEAVY
+    function buildSohoCupSvg(sizeKey, isSelected, compact) {
+      const strokeCol = isSelected ? '#FFFFFF' : '#E51B1F';
+      const boxFill = isSelected ? '#FFFFFF' : '#E51B1F';
+      const textFill = isSelected ? '#E51B1F' : '#FFFFFF';
+
+      const dims = {
+        pocket: { vbW: 84, vbH: 88, h: compact ? 52 : 70, cupPath: 'M14 22 H70 L64 70 C63 78 57 83 48 83 H36 C27 83 21 78 20 70 L14 22 Z', lidPath: 'M10 22 H74 L70 15 H55 L52 11 H42 L40 15 H14 L10 22 Z', boxX: 28, boxY: 36, boxSize: 28 },
+        med:    { vbW: 84, vbH: 108, h: compact ? 64 : 88, cupPath: 'M13 22 H71 L64 89 C63 98 57 103 48 103 H36 C27 103 21 98 20 89 L13 22 Z', lidPath: 'M9 22 H75 L71 15 H56 L53 11 H43 L41 15 H13 L9 22 Z', boxX: 26, boxY: 42, boxSize: 32 },
+        baggy:  { vbW: 84, vbH: 132, h: compact ? 78 : 110, cupPath: 'M12 22 H72 L64 112 C63 121 57 127 48 127 H36 C27 127 21 121 20 112 L12 22 Z', lidPath: 'M8 22 H76 L72 15 H57 L54 11 H44 L42 15 H12 L8 22 Z', boxX: 24, boxY: 50, boxSize: 36 }
+      }[sizeKey] || { vbW: 84, vbH: 88, h: 64, cupPath: '', lidPath: '', boxX: 28, boxY: 36, boxSize: 28 };
+
+      // Trazos vectoriales exactos de SO / HO apilados en Gabriella Heavy (sin fuentes genéricas)
+      const stackedSohoPaths = `
+        <g transform="translate(${dims.boxX}, ${dims.boxY})">
+          <rect x="0" y="0" width="${dims.boxSize}" height="${dims.boxSize}" fill="${boxFill}"/>
+          <svg x="${dims.boxSize * 0.08}" y="${dims.boxSize * 0.1}" width="${dims.boxSize * 0.84}" height="${dims.boxSize * 0.8}" viewBox="0 0 218 190">
+            <path fill="${textFill}" fill-rule="evenodd" d="
+              M 38 4 H 100 V 28 H 38 C 33 28 33 35 38 35 H 70 C 90 35 102 44 102 61 C 102 78 90 86 68 86 H 4 V 62 H 66 C 71 62 71 55 66 55 H 34 C 14 55 2 46 2 29 C 2 12 14 4 38 4 Z
+              M 162 2 C 198 2 214 16 214 45 C 214 74 198 88 162 88 C 126 88 110 74 110 45 C 110 16 126 2 162 2 Z M 147 36 V 54 H 177 V 36 H 147 Z
+              M 4 102 H 38 V 130 H 66 V 102 H 100 V 184 H 66 V 156 H 38 V 184 H 4 V 102 Z
+              M 162 100 C 198 100 214 114 214 143 C 214 172 198 186 162 186 C 126 186 110 172 110 143 C 110 114 126 100 162 100 Z M 147 134 V 152 H 177 V 134 H 147 Z
+            "/>
+          </svg>
+        </g>
+      `;
+
+      return `
+        <svg height="${dims.h}" viewBox="0 0 ${dims.vbW} ${dims.vbH}" fill="none" style="display:block; width:auto;">
+          <path d="${dims.cupPath}" stroke="${strokeCol}" stroke-width="3.6" stroke-linejoin="round"/>
+          <path d="${dims.lidPath}" stroke="${strokeCol}" stroke-width="3.6" stroke-linejoin="round"/>
+          <line x1="11" y1="22" x2="73" y2="22" stroke="${strokeCol}" stroke-width="3.6" stroke-linecap="round"/>
+          ${stackedSohoPaths}
+        </svg>
+      `;
     }
 
     function getActiveCustomer() {
@@ -1823,7 +1916,7 @@
         nameGroup.style.display = 'block';
         tabReg.classList.add('btn-red');
         tabLogin.classList.remove('btn-red');
-        submitBtn.textContent = 'CREAR CUENTA E INGRESAR (+100 PTS) →';
+        submitBtn.textContent = 'CREAR LOYALTY CARD E INGRESAR (+1 PTO) →';
       } else {
         nameGroup.style.display = 'none';
         tabLogin.classList.add('btn-red');
@@ -1876,13 +1969,13 @@
             return;
           }
           const newId = 'SOHO-' + Math.floor(1000 + Math.random() * 9000);
-          state.customers.unshift({ id: newId, name, email, pass, points: 100, visits: 1, spent: 0 });
+          state.customers.unshift({ id: newId, name, email, pass, points: 1, visits: 1, spent: 0 });
           state.activeCustomerId = newId;
-          state.pointsToday += 100;
+          state.pointsToday += 1;
           state.authenticatedRoles.client = true;
           closeModals();
           goToScreen('client');
-          showToast(`Bienvenid@ ${name}. Recibiste +100 PTS de bienvenida.`);
+          showToast(`Bienvenid@ ${name}. Recibiste +1 punto en tu SOHO Loyalty Card.`);
           return;
         } else {
           const found = state.customers.find(c => c.email.toLowerCase() === email && c.pass === pass);
@@ -2104,6 +2197,19 @@
           </div>
         `;
       }).join('');
+
+      // Renderizar la sección visual SIZE (POCKET / MED / BAGGY) con el logo SO/HO exacto en los vasos
+      const sizesEl = document.getElementById('menu-sizes-showcase');
+      if (sizesEl) {
+        sizesEl.innerHTML = CUSTOM_SIZES.map(s => `
+          <div class="size-cup-card">
+            ${buildSohoCupSvg(s.key, false, false)}
+            <div class="menu-item-name" style="font-size: 15px; margin-top: 4px;">${s.name}</div>
+            <div class="menu-item-desc">${s.oz}</div>
+            <div class="menu-item-price" style="font-size: 17px;">+$${s.extra}</div>
+          </div>
+        `).join('');
+      }
     }
 
     // =========================================================================
@@ -2155,11 +2261,17 @@
       const isFood = product.category === 'food';
 
       if (!isFood) {
-        document.getElementById('cust-size-grid').innerHTML = CUSTOM_SIZES.map((s, idx) => `
-          <button type="button" class="opt-pill ${state.customOpts.sizeIdx === idx ? 'active' : ''}" onclick="setCustomOpt('sizeIdx', ${idx})">
-            ${s.short}<br><span style="font-size: 10px; opacity: 0.85;">+$${s.extra}</span>
-          </button>
-        `).join('');
+        document.getElementById('cust-size-grid').innerHTML = CUSTOM_SIZES.map((s, idx) => {
+          const isSel = state.customOpts.sizeIdx === idx;
+          return `
+            <button type="button" class="size-cup-btn ${isSel ? 'active' : ''}" onclick="setCustomOpt('sizeIdx', ${idx})">
+              ${buildSohoCupSvg(s.key, isSel, true)}
+              <div style="font-size: 13px; font-weight: 900; margin-top: 4px;">${s.name}</div>
+              <div style="font-size: 9px; font-weight: 700; opacity: 0.85;">${s.oz}</div>
+              <div style="font-size: 12px; font-weight: 900;">+$${s.extra}</div>
+            </button>
+          `;
+        }).join('');
 
         if (product.hasYuzuChoice) {
           document.getElementById('cust-yuzu-flavor-grid').innerHTML = CUSTOM_YUZU_FLAVORS.map((f, idx) => `
@@ -2210,7 +2322,7 @@
 
       const finalPrice = computeCustomizedPrice(product);
       document.getElementById('cust-price-preview').textContent = `$${finalPrice} MXN`;
-      document.getElementById('cust-points-preview').textContent = `+${finalPrice} PTS SOHO`;
+      document.getElementById('cust-points-preview').textContent = '+1 PUNTO EN TU LOYALTY CARD';
     }
 
     function setCustomOpt(key, idx) {
@@ -2272,13 +2384,13 @@
         name: product.name,
         customDetails: details,
         price: finalPrice,
-        bonusPts: finalPrice,
+        bonusPts: 1,
         stockDeductions
       });
 
       closeModals();
       renderCart();
-      showToast(`${product.name} agregado al pedido (+${finalPrice} PTS)`);
+      showToast(`${product.name} agregado al pedido (+1 punto Loyalty)`);
     }
 
     // =========================================================================
@@ -2309,8 +2421,8 @@
       }
 
       const total = state.cart.reduce((sum, i) => sum + i.price, 0);
-      const totalPts = state.cart.reduce((sum, i) => sum + (i.bonusPts || i.price), 0);
-      ptsEl.textContent = `+${totalPts} PTS`;
+      const totalPts = state.cart.reduce((sum, i) => sum + (i.bonusPts || 1), 0);
+      ptsEl.textContent = `+${totalPts} ${totalPts === 1 ? 'PTO' : 'PTS'}`;
       totalEl.textContent = `$${total} MXN`;
 
       container.innerHTML = state.cart.map((item, idx) => `
@@ -2318,7 +2430,7 @@
           <div>
             <div style="font-size: 13px; font-weight: 800; color: var(--red);">${item.name}</div>
             ${item.customDetails ? `<div style="font-size: 10px; color: var(--ink); font-weight: 700; margin-top: 3px; line-height: 1.35;">${item.customDetails}</div>` : ''}
-            <div style="font-size: 11px; color: var(--muted); font-weight: 800; margin-top: 4px;">$${item.price} MXN · +${item.bonusPts || item.price} PTS</div>
+            <div style="font-size: 11px; color: var(--muted); font-weight: 800; margin-top: 4px;">$${item.price} MXN · +${item.bonusPts || 1} PTO LOYALTY</div>
           </div>
           <button onclick="removeFromCart(${idx})" style="background: none; border: none; color: var(--red); font-weight: 800; cursor: pointer; font-size: 11px;">QUITAR</button>
         </div>
@@ -2333,7 +2445,7 @@
 
       const customer = getActiveCustomer();
       const total = state.cart.reduce((sum, i) => sum + i.price, 0);
-      const earnedPoints = state.cart.reduce((sum, i) => sum + (i.bonusPts || i.price), 0);
+      const earnedPoints = state.cart.reduce((sum, i) => sum + (i.bonusPts || 1), 0);
       const itemsSummary = state.cart.map(i => i.customDetails ? `${i.name} [${i.customDetails}]` : i.name).join(' + ');
 
       // Descontar automáticamente del stock de barra y pastries
@@ -2374,28 +2486,50 @@
       state.cart = [];
       saveCustomAssets();
       renderAll();
-      showToast(`Orden #${orderId} enviada a barra. Ganaste +${earnedPoints} PTS.`);
+      showToast(`Orden #${orderId} enviada a barra. +${earnedPoints} ${earnedPoints === 1 ? 'punto' : 'puntos'} en tu Loyalty Card.`);
     }
 
-    function redeemFreeDrink() {
+    function redeemLoyaltyReward(cost) {
       const c = getActiveCustomer();
-      if (c.points < 500) {
-        showToast(`Te faltan ${500 - c.points} pts para tu bebida gratis.`);
+      if (c.points < cost) {
+        const missing = cost - c.points;
+        const rewardName = cost === 5 ? 'tu Galleta / Treat gratis' : 'tu Bebida Gratis con extras';
+        showToast(`Te faltan ${missing} ${missing === 1 ? 'punto' : 'puntos'} para ${rewardName}.`);
         return;
       }
-      c.points -= 500;
+
+      c.points -= cost;
       const orderId = state.nextOrderNum++;
-      state.orders.unshift({
-        id: orderId,
-        customerName: c.name,
-        itemsText: 'BEBIDA GRATIS CANJEADA (500 PTS)',
-        total: 0,
-        points: -500,
-        status: 'En preparación',
-        time: 'Justo ahora'
-      });
-      renderAll();
-      showToast(`Canjeaste 1 Bebida Gratis. Orden #${orderId} enviada a barra.`);
+
+      if (cost === 5) {
+        const cookieSt = getStockItem('food_cookie');
+        if (cookieSt && cookieSt.count > 0) cookieSt.count -= 1;
+        state.orders.unshift({
+          id: orderId,
+          customerName: c.name,
+          itemsText: 'GALLETA / TREAT GRATIS (CANJE LOYALTY 5 PTS)',
+          total: 0,
+          points: -5,
+          status: 'En preparación',
+          time: 'Justo ahora'
+        });
+        saveCustomAssets();
+        renderAll();
+        showToast(`Canjeaste 1 Galleta / Treat Gratis (5 PTS). Orden #${orderId} en barra.`);
+      } else {
+        state.orders.unshift({
+          id: orderId,
+          customerName: c.name,
+          itemsText: 'BEBIDA GRATIS — INCLUYE EXTRAS (CANJE LOYALTY 10 PTS)',
+          total: 0,
+          points: -10,
+          status: 'En preparación',
+          time: 'Justo ahora'
+        });
+        saveCustomAssets();
+        renderAll();
+        showToast(`Canjeaste 1 Bebida Gratis con Extras incluidos (10 PTS). Orden #${orderId} en barra.`);
+      }
     }
 
     // =========================================================================
@@ -2444,7 +2578,7 @@
             </div>
             <div style="padding: 0 18px 18px;">
               <button class="btn ${ev.rsvpDone ? 'btn-soft' : 'btn-red'} btn-sm" style="width: 100%;" onclick="rsvpEvent('${ev.id}')">
-                ${ev.rsvpDone ? 'LUGAR RESERVADO (+50 PTS)' : 'RESERVAR LUGAR (RSVP +50 PTS)'}
+                ${ev.rsvpDone ? 'LUGAR RESERVADO (+1 PTO LOYALTY)' : 'RESERVAR LUGAR (RSVP +1 PTO)'}
               </button>
             </div>
           </div>
@@ -2455,9 +2589,9 @@
     function applyExclusiveDeal(dealId) {
       const d = DEALS_ITEMS.find(x => x.id === dealId);
       if (!d) return;
-      state.cart.push({ id: d.id, name: `DEAL: ${d.title}`, customDetails: d.badge, price: d.price, bonusPts: d.bonusPts, stockDeductions: ['matcha_jp'] });
+      state.cart.push({ id: d.id, name: `DEAL: ${d.title}`, customDetails: d.badge, price: d.price, bonusPts: d.bonusPts || 1, stockDeductions: ['matcha_jp'] });
       renderCart();
-      showToast(`Exclusive Deal agregado (+${d.bonusPts} PTS)`);
+      showToast(`Exclusive Deal agregado (+${d.bonusPts || 1} PTS Loyalty)`);
     }
 
     function rsvpEvent(eventId) {
@@ -2465,11 +2599,11 @@
       if (!ev || ev.rsvpDone) return;
       ev.rsvpDone = true;
       ev.spots = Math.max(0, ev.spots - 1);
-      getActiveCustomer().points += 50;
-      state.pointsToday += 50;
+      getActiveCustomer().points += 1;
+      state.pointsToday += 1;
       saveCustomAssets();
       renderAll();
-      showToast(`Lugar reservado en ${ev.title} (+50 PTS).`);
+      showToast(`Lugar reservado en ${ev.title} (+1 punto en tu Loyalty Card).`);
     }
 
     function openImageModal(target) {
@@ -2611,14 +2745,45 @@
     function renderClientCardAndHistory() {
       const c = getActiveCustomer();
       document.getElementById('nav-client-name').textContent = c.name;
-      document.getElementById('nav-client-pts').textContent = `${c.points} PTS`;
+      document.getElementById('nav-client-pts').textContent = `${c.points} / 10 PTS`;
       document.getElementById('card-member-id').innerHTML = `<span class="soho-word">SOHO</span>-${c.id.replace('SOHO-', '')}`;
       document.getElementById('card-points-number').textContent = c.points;
 
-      const tier = c.points >= 1000 ? 'VIP' : (c.points >= 500 ? 'INSIDER' : 'MEMBER');
+      const tier = c.points >= 10 ? 'FREE DRINK READY' : (c.points >= 5 ? 'TREAT UNLOCKED' : 'LOYALTY');
       document.getElementById('card-tier-tag').innerHTML = `<span class="soho-word">SOHO</span> ${tier}`;
-      document.getElementById('card-progress-fill').style.width = `${Math.min(100, Math.round((c.points / 500) * 100))}%`;
-      document.getElementById('card-points-remaining').textContent = c.points >= 500 ? 'BEBIDA GRATIS LISTA' : `Faltan ${500 - c.points} pts`;
+
+      // Renderizar cuadrícula visual de 10 sellos de la Loyalty Card
+      const stampsGrid = document.getElementById('loyalty-stamps-grid');
+      if (stampsGrid) {
+        const filledCount = Math.min(10, c.points);
+        let html = '';
+        for (let i = 1; i <= 10; i++) {
+          const isFilled = i <= filledCount;
+          const isMilestone = (i === 5 || i === 10);
+          const subLabel = i === 5 ? 'TREAT' : (i === 10 ? 'DRINK' : '');
+          html += `
+            <div class="loyalty-stamp ${isFilled ? 'filled' : ''} ${isMilestone ? 'milestone' : ''}">
+              <span>${i}</span>
+              ${subLabel ? `<span class="loyalty-stamp-sub">${subLabel}</span>` : ''}
+            </div>
+          `;
+        }
+        stampsGrid.innerHTML = html;
+      }
+
+      const remEl = document.getElementById('card-points-remaining');
+      if (c.points >= 10) {
+        remEl.textContent = 'DESBLOQUEADO: BEBIDA GRATIS (INCLUYE EXTRAS) O GALLETA / TREAT';
+      } else if (c.points >= 5) {
+        remEl.textContent = `GALLETA / TREAT DISPONIBLE · Faltan ${10 - c.points} pts para Bebida Gratis + Extras`;
+      } else {
+        remEl.textContent = `Faltan ${5 - c.points} pts para Galleta / Treat Gratis · ${10 - c.points} pts para Bebida + Extras`;
+      }
+
+      const treatBtn = document.getElementById('btn-redeem-treat');
+      const drinkBtn = document.getElementById('btn-redeem-free');
+      if (treatBtn) treatBtn.style.opacity = c.points >= 5 ? '1' : '0.6';
+      if (drinkBtn) drinkBtn.style.opacity = c.points >= 10 ? '1' : '0.6';
 
       const histEl = document.getElementById('client-history-list');
       const myOrders = state.orders.filter(o => o.customerName === c.name);
@@ -2703,21 +2868,25 @@
           </div>
           <span class="tag tag-red">${c.points} PTS</span>
         </div>
-        <div style="display: flex; gap: 8px; margin-top: 12px;">
-          <button class="btn btn-red btn-sm" style="flex: 1;" onclick="adminGiveBonus('${c.id}', 100)">+100 PTS</button>
-          <button class="btn btn-sm" style="flex: 1;" onclick="baristaRedeemForCustomer('${c.id}')">CANJEAR 500</button>
+        <div style="display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap;">
+          <button class="btn btn-red btn-sm" style="flex: 1;" onclick="adminGiveBonus('${c.id}', 1)">+1 PTO</button>
+          <button class="btn btn-sm" style="flex: 1;" onclick="baristaRedeemForCustomer('${c.id}', 5)">TREAT (5)</button>
+          <button class="btn btn-ink btn-sm" style="flex: 1;" onclick="baristaRedeemForCustomer('${c.id}', 10)">BEBIDA (10)</button>
         </div>
       `;
     }
 
-    function baristaRedeemForCustomer(custId) {
+    function baristaRedeemForCustomer(custId, cost) {
       const c = state.customers.find(x => x.id === custId);
       if (!c) return;
-      if (c.points < 500) { showToast(`${c.name} tiene ${c.points} pts (necesita 500 pts).`); return; }
-      c.points -= 500;
-      state.orders.unshift({ id: state.nextOrderNum++, customerName: c.name, itemsText: 'BEBIDA GRATIS CANJEADA EN BARRA (500 PTS)', total: 0, points: -500, status: 'Listo', time: 'Justo ahora' });
+      if (c.points < cost) { showToast(`${c.name} tiene ${c.points} pts (necesita ${cost} pts).`); return; }
+      c.points -= cost;
+      const label = cost === 5
+        ? 'GALLETA / TREAT GRATIS CANJEADA EN BARRA (5 PTS)'
+        : 'BEBIDA GRATIS + EXTRAS CANJEADA EN BARRA (10 PTS)';
+      state.orders.unshift({ id: state.nextOrderNum++, customerName: c.name, itemsText: label, total: 0, points: -cost, status: 'Listo', time: 'Justo ahora' });
       renderAll();
-      showToast(`Canje de 500 pts aplicado a ${c.name}.`);
+      showToast(`Canje de ${cost} pts aplicado a ${c.name}.`);
     }
 
     function toggleBaristaCheck(id) {
@@ -2775,8 +2944,8 @@
             <div style="font-size: 11px; color: var(--muted); font-weight: 700;">Compras: ${c.visits} · Gastado: $${c.spent}</div>
           </div>
           <div style="display: flex; align-items: center; gap: 8px;">
-            <span class="tag tag-red">${c.points} PTS</span>
-            <button class="btn btn-sm" onclick="adminGiveBonus('${c.id}', 100)">+100</button>
+            <span class="tag tag-red">${c.points} / 10 PTS</span>
+            <button class="btn btn-sm" onclick="adminGiveBonus('${c.id}', 1)">+1 PTO</button>
           </div>
         </div>
       `).join('');
@@ -2825,19 +2994,19 @@
         return;
       }
       const newId = 'SOHO-' + Math.floor(1000 + Math.random() * 9000);
-      state.customers.unshift({ id: newId, name, email, pass, points: 100, visits: 1, spent: 0 });
+      state.customers.unshift({ id: newId, name, email, pass, points: 1, visits: 1, spent: 0 });
       state.activeCustomerId = newId;
-      state.pointsToday += 100;
+      state.pointsToday += 1;
       document.getElementById('new-client-name').value = '';
       document.getElementById('new-client-email').value = '';
       document.getElementById('new-client-pass').value = '';
       closeModals();
       renderAll();
-      showToast(`Cuenta creada para ${name} (+100 PTS).`);
+      showToast(`Loyalty Card creada para ${name} (+1 punto de bienvenida).`);
     }
 
     function openAdminSaleModal() {
-      document.getElementById('admin-sale-customer').innerHTML = state.customers.map(c => `<option value="${c.id}">${c.name} (${c.points} pts)</option>`).join('');
+      document.getElementById('admin-sale-customer').innerHTML = state.customers.map(c => `<option value="${c.id}">${c.name} (${c.points}/10 pts)</option>`).join('');
       document.getElementById('admin-sale-item').innerHTML = MENU_ITEMS.map(i => `<option value="${i.id}">${i.name} — $${i.price}</option>`).join('');
       document.getElementById('modal-admin-sale').classList.add('open');
     }
@@ -2857,18 +3026,18 @@
         if (inv && inv.count > 0) inv.count = Math.max(0, inv.count - 1);
       });
 
-      c.points += p.price;
+      c.points += 1;
       c.visits += 1;
       c.spent += p.price;
       state.salesToday += p.price;
       state.ordersToday += 1;
-      state.pointsToday += p.price;
-      state.orders.unshift({ id: state.nextOrderNum++, customerName: c.name, itemsText: `1x ${p.name} (Venta en Barra)`, total: p.price, points: p.price, status: 'Listo', time: 'Justo ahora' });
+      state.pointsToday += 1;
+      state.orders.unshift({ id: state.nextOrderNum++, customerName: c.name, itemsText: `1x ${p.name} (Venta en Barra)`, total: p.price, points: 1, status: 'Listo', time: 'Justo ahora' });
 
       saveCustomAssets();
       closeModals();
       renderAll();
-      showToast(`Venta registrada a ${c.name} (+${p.price} PTS) y stock descontado.`);
+      showToast(`Venta registrada a ${c.name} (+1 punto Loyalty) y stock descontado.`);
     }
 
     function closeModals() {
