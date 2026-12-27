@@ -727,9 +727,8 @@
           </div>
 
           <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px;">
-            <button class="btn btn-red" onclick="requestProfileAccess('client')">VER MENÚ & PEDIR →</button>
-            <button class="btn" onclick="requestProfileAccess('barista')">BARISTA CREW</button>
-            <button class="btn" onclick="requestProfileAccess('admin')">ADMIN HQ</button>
+            <button class="btn btn-red" onclick="openClientGateway('menu', 'login')">INICIAR SESIÓN & PEDIR →</button>
+            <button class="btn" onclick="openClientGateway('menu', 'register')">CREAR CUENTA (+100 PTS)</button>
           </div>
         </div>
 
@@ -753,59 +752,59 @@
         </div>
       </div>
 
-      <!-- SELECTOR DE 3 PERFILES (CON LOGIN DE CORREO Y CONTRASEÑA VÁLIDOS) -->
+      <!-- 3 ACCESOS PÚBLICOS 100% PARA CLIENTES (BARISTA Y ADMIN SON PRIVADOS APARTE) -->
       <div class="gateway-grid">
-        <div class="gateway-card" onclick="requestProfileAccess('client')">
+        <div class="gateway-card" onclick="openClientGateway('menu', 'login')">
           <div>
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span class="tag tag-red">PERFIL CLIENTE</span>
-              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--red);">01 · LOGIN</span>
+              <span class="tag tag-red">MENÚ OFICIAL</span>
+              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--red);">01</span>
             </div>
             <h2 class="brand-heading" style="font-size: 24px; margin-top: 16px;">
-              MENÚ, PUNTOS,<br>DEALS & EVENTS
+              MATCHA, COFFEE<br>& FOOD
             </h2>
             <p style="color: var(--muted); font-size: 13px; margin-top: 10px; font-weight: 600; line-height: 1.5;">
-              Ingresa con tu correo y contraseña para pedir del menú oficial, elegir tamaño, leche, jarabe o foam extra y juntar puntos para bebidas gratis.
+              Elige tamaño <strong>Pocket, Med o Baggy</strong>, personaliza con Special Milk, Jarabes o Cold Foam y acumula <strong>1 punto por cada $1 MXN</strong>.
             </p>
           </div>
           <div style="margin-top: 20px;">
-            <span class="btn btn-red" style="width: 100%;">INGRESAR COMO CLIENTE →</span>
+            <span class="btn btn-red" style="width: 100%;">VER MENÚ & PEDIR →</span>
           </div>
         </div>
 
-        <div class="gateway-card" onclick="requestProfileAccess('barista')">
+        <div class="gateway-card" onclick="openClientGateway('deals', 'login')">
           <div>
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span class="tag tag-soft"><span class="soho-word">SOHO</span> CREW</span>
-              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--red);">02 · LOGIN</span>
+              <span class="tag tag-soft"><span class="soho-word">SOHO</span> CLUB</span>
+              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--red);">02</span>
             </div>
             <h2 class="brand-heading" style="font-size: 24px; margin-top: 16px;">
-              VISTA DE<br>BARISTA
+              EXCLUSIVE DEALS<br>& VIEWS
             </h2>
             <p style="color: var(--muted); font-size: 13px; margin-top: 10px; font-weight: 600; line-height: 1.5;">
-              Comandas personalizadas en vivo, control de stock de foams, leches, jarabes y pastries conectado directamente al menú del cliente.
+              Desbloquea upgrades a Baggy, viernes de Doble Puntos y combos especiales de miembro con tu tarjeta digital <span class="soho-word">SOHO</span>.
             </p>
           </div>
           <div style="margin-top: 20px;">
-            <span class="btn" style="width: 100%;">INGRESAR COMO BARISTA →</span>
+            <span class="btn" style="width: 100%;">VER EXCLUSIVE DEALS →</span>
           </div>
         </div>
 
-        <div class="gateway-card" onclick="requestProfileAccess('admin')">
+        <div class="gateway-card" onclick="openClientGateway('events', 'login')">
           <div>
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span class="tag tag-ink"><span class="soho-word">SOHO</span> HQ</span>
-              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--red);">03 · LOGIN</span>
+              <span class="tag">SALTILLO, COAH.</span>
+              <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--red);">03</span>
             </div>
             <h2 class="brand-heading" style="font-size: 24px; margin-top: 16px;">
-              PANEL DE<br>ADMINISTRADOR
+              <span class="soho-word">SOHO</span> EVENTS<br>& COMUNIDAD
             </h2>
             <p style="color: var(--muted); font-size: 13px; margin-top: 10px; font-weight: 600; line-height: 1.5;">
-              Control de ventas, cálculo de inventario en tiempo real, alta de nuevos productos, publicación de Exclusive Deals / Events y clientes.
+              Reserva tu lugar en sesiones de vinilo, talleres de matcha ceremonial y Run Club en Saltillo. Gana <strong>+50 PTS bonus</strong> por asistir.
             </p>
           </div>
           <div style="margin-top: 20px;">
-            <span class="btn btn-ink" style="width: 100%;">INGRESAR COMO ADMIN →</span>
+            <span class="btn btn-ink" style="width: 100%;">EXPLORAR EVENTOS →</span>
           </div>
         </div>
       </div>
@@ -833,8 +832,6 @@
         <button class="btn btn-soft btn-sm" onclick="openAccountModal()">
           <span id="nav-client-name">Ana García</span> · <span id="nav-client-pts">340 PTS</span>
         </button>
-        <button class="btn btn-sm" onclick="requestProfileAccess('barista')">BARISTA</button>
-        <button class="btn btn-sm" onclick="requestProfileAccess('admin')">ADMIN</button>
         <button class="btn btn-sm" onclick="logoutCurrentProfile('client')">SALIR</button>
       </div>
     </nav>
@@ -1750,6 +1747,19 @@
     // =========================================================================
     // 2. AUTENTICACIÓN CON CORREO Y CONTRASEÑA VÁLIDOS PARA LOS 3 PERFILES
     // =========================================================================
+    function openClientGateway(targetSection, initialAuthMode) {
+      state.activeClientSection = targetSection || 'menu';
+      if (state.authenticatedRoles.client) {
+        goToScreen('client');
+        switchClientSection(state.activeClientSection);
+        return;
+      }
+      openAuthModal('client');
+      if (initialAuthMode === 'register') {
+        switchAuthMode('register');
+      }
+    }
+
     function requestProfileAccess(role) {
       if (state.authenticatedRoles[role]) {
         goToScreen(role);
@@ -1901,6 +1911,9 @@
       if (role && state.authenticatedRoles[role] !== undefined) {
         state.authenticatedRoles[role] = false;
       }
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname);
+      }
       goToScreen('gateway');
       showToast('Sesión cerrada.');
     }
@@ -1909,6 +1922,9 @@
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       const target = document.getElementById(`screen-${screenName}`);
       if (target) target.classList.add('active');
+      if (screenName === 'client') {
+        switchClientSection(state.activeClientSection || 'menu');
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
       renderAll();
     }
@@ -2887,7 +2903,19 @@
       renderGabriellaWordmarks();
     }
 
+    function handlePrivateHashRoute() {
+      const hash = (window.location.hash || '').toLowerCase();
+      if (hash === '#barista') {
+        requestProfileAccess('barista');
+      } else if (hash === '#admin') {
+        requestProfileAccess('admin');
+      }
+    }
+
+    window.addEventListener('hashchange', handlePrivateHashRoute);
+
     renderAll();
+    handlePrivateHashRoute();
   </script>
 </body>
 </html>
