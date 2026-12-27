@@ -1066,8 +1066,8 @@
                 <span>TOTAL:</span>
                 <span id="cart-total-price">$0 MXN</span>
               </div>
-              <div style="font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 6px; line-height: 1.35;">
-                Para Pick-Up inmediato o pedido programado. La orden pasa a caja/barra y suma puntos únicamente al confirmarse el pago.
+              <div style="background: var(--red-soft); border: 1.5px solid var(--red); border-radius: 10px; padding: 8px 10px; margin-top: 10px; font-size: 11px; color: var(--red); font-weight: 800; line-height: 1.35;">
+                NO SE ACEPTAN PEDIDOS SIN PAGO · Pick-Up inmediato o programado solo pasa a caja/barra y suma puntos al autorizarse el pago.
               </div>
 
               <button class="btn btn-red" style="width: 100%; margin-top: 12px; font-size: 13px;" onclick="openCheckoutModal()">
@@ -1519,7 +1519,16 @@
           <label style="font-size: 11px; font-weight: 800; color: var(--red);">2. PRODUCTO DEL MENÚ</label>
           <select id="admin-sale-item" class="input-field"></select>
         </div>
-        <button class="btn btn-red" style="width: 100%;" onclick="confirmAdminSale()">COBRAR, DESCONTAR STOCK Y SUMAR PUNTOS</button>
+        <div>
+          <label style="font-size: 11px; font-weight: 800; color: var(--red);">3. PAGO COBRADO EN CAJA (OBLIGATORIO)</label>
+          <select id="admin-sale-payment" class="input-field">
+            <option value="">— Selecciona método de pago cobrado —</option>
+            <option value="TARJETA TERMINAL COBRADA">TARJETA TERMINAL COBRADA</option>
+            <option value="EFECTIVO COBRADO EN CAJA">EFECTIVO COBRADO EN CAJA</option>
+            <option value="TRANSFERENCIA CONFIRMADA">TRANSFERENCIA CONFIRMADA</option>
+          </select>
+        </div>
+        <button class="btn btn-red" style="width: 100%;" onclick="confirmAdminSale()">CONFIRMAR COBRO, DESCONTAR STOCK Y SUMAR PTO</button>
       </div>
     </div>
   </div>
@@ -1550,10 +1559,14 @@
       <div id="checkout-form-view">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px;">
           <div>
-            <span class="tag tag-red">PAGO EN LÍNEA OBLIGATORIO</span>
+            <span class="tag tag-red">NO SE ACEPTAN PEDIDOS SIN PAGO</span>
             <h3 class="brand-heading" style="font-size: 24px; margin-top: 6px;">RECOLECCIÓN & PAGO</h3>
           </div>
           <button class="btn btn-sm" onclick="closeModals()">CERRAR</button>
+        </div>
+
+        <div style="background: var(--ink); color: var(--surface); border-radius: 10px; padding: 9px 12px; font-size: 11px; font-weight: 800; margin-bottom: 14px; line-height: 1.35;">
+          POLÍTICA SOHO: Sin pago autorizado la orden NO se envía a caja ni a barra y NO se acreditan puntos Loyalty.
         </div>
 
         <!-- 1. MODALIDAD: PASAR POR ÉL O PROGRAMAR -->
@@ -2781,6 +2794,7 @@
           status: 'En preparación',
           time: 'Justo ahora',
           paid: false,
+          isLoyaltyRedemption: true,
           pickupLabel: 'PICK-UP AHORA'
         });
         saveCustomAssets();
@@ -2796,6 +2810,7 @@
           status: 'En preparación',
           time: 'Justo ahora',
           paid: false,
+          isLoyaltyRedemption: true,
           pickupLabel: 'PICK-UP AHORA'
         });
         saveCustomAssets();
@@ -3080,13 +3095,14 @@
     }
 
     function renderBarista() {
-      const pending = state.orders.filter(o => o.status !== 'Listo');
+      const validOrders = state.orders.filter(o => o.paid === true || o.isLoyaltyRedemption === true);
+      const pending = validOrders.filter(o => o.status !== 'Listo');
       const badge = document.getElementById('barista-pending-badge');
       if (badge) badge.textContent = `${pending.length} EN PREPARACIÓN`;
 
       const queueEl = document.getElementById('barista-orders-queue');
       if (queueEl) {
-        queueEl.innerHTML = state.orders.map(o => `
+        queueEl.innerHTML = validOrders.map(o => `
           <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px; background: ${o.status === 'Listo' ? 'var(--bg)' : 'var(--red-soft)'}; border: var(--border-red); border-radius: 14px; gap: 12px; flex-wrap: wrap;">
             <div style="flex: 1;">
               <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
@@ -3162,7 +3178,7 @@
       const label = cost === 5
         ? 'GALLETA / TREAT GRATIS CANJEADA EN BARRA (5 PTS)'
         : 'BEBIDA GRATIS + EXTRAS CANJEADA EN BARRA (10 PTS)';
-      state.orders.unshift({ id: state.nextOrderNum++, customerName: c.name, itemsText: label, total: 0, points: -cost, status: 'Listo', time: 'Justo ahora' });
+      state.orders.unshift({ id: state.nextOrderNum++, customerName: c.name, itemsText: label, total: 0, points: -cost, status: 'Listo', time: 'Justo ahora', paid: false, isLoyaltyRedemption: true, pickupLabel: 'EN BARRA' });
       renderAll();
       showToast(`Canje de ${cost} pts aplicado a ${c.name}.`);
     }
@@ -3201,7 +3217,8 @@
         }
       }
 
-      document.getElementById('admin-orders-list').innerHTML = state.orders.map(o => `
+      const validAdminOrders = state.orders.filter(o => o.paid === true || o.isLoyaltyRedemption === true);
+      document.getElementById('admin-orders-list').innerHTML = validAdminOrders.map(o => `
         <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg); border: 1.5px solid var(--red); border-radius: 12px; gap: 10px; flex-wrap: wrap;">
           <div style="flex: 1;">
             <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
@@ -3288,13 +3305,21 @@
     function openAdminSaleModal() {
       document.getElementById('admin-sale-customer').innerHTML = state.customers.map(c => `<option value="${c.id}">${c.name} (${c.points}/10 pts)</option>`).join('');
       document.getElementById('admin-sale-item').innerHTML = MENU_ITEMS.map(i => `<option value="${i.id}">${i.name} — $${i.price}</option>`).join('');
+      const paySel = document.getElementById('admin-sale-payment');
+      if (paySel) paySel.value = '';
       document.getElementById('modal-admin-sale').classList.add('open');
     }
 
     function confirmAdminSale() {
       const c = state.customers.find(x => x.id === document.getElementById('admin-sale-customer').value);
       const p = MENU_ITEMS.find(x => x.id === document.getElementById('admin-sale-item').value);
+      const payMethod = document.getElementById('admin-sale-payment').value;
       if (!c || !p) return;
+
+      if (!payMethod) {
+        alert('NO SE ACEPTAN PEDIDOS SIN PAGO. Selecciona el método de pago cobrado en caja antes de confirmar.');
+        return;
+      }
 
       const st = getProductStockStatus(p);
       if (!st.available) {
@@ -3306,18 +3331,30 @@
         if (inv && inv.count > 0) inv.count = Math.max(0, inv.count - 1);
       });
 
+      const posRef = 'CAJA-' + Math.floor(10000 + Math.random() * 90000);
       c.points += 1;
       c.visits += 1;
       c.spent += p.price;
       state.salesToday += p.price;
       state.ordersToday += 1;
       state.pointsToday += 1;
-      state.orders.unshift({ id: state.nextOrderNum++, customerName: c.name, itemsText: `1x ${p.name} (Venta en Barra)`, total: p.price, points: 1, status: 'Listo', time: 'Justo ahora' });
+      state.orders.unshift({
+        id: state.nextOrderNum++,
+        customerName: c.name,
+        itemsText: `1x ${p.name} (${payMethod})`,
+        total: p.price,
+        points: 1,
+        status: 'Listo',
+        time: 'Justo ahora',
+        paid: true,
+        paymentRef: posRef,
+        pickupLabel: 'EN BARRA'
+      });
 
       saveCustomAssets();
       closeModals();
       renderAll();
-      showToast(`Venta registrada a ${c.name} (+1 punto Loyalty) y stock descontado.`);
+      showToast(`Cobro confirmado (${posRef}). +1 punto Loyalty a ${c.name} y stock descontado.`);
     }
 
     function closeModals() {
