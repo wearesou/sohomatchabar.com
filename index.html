@@ -1058,17 +1058,20 @@
             <div id="cart-items-container" style="display: flex; flex-direction: column; gap: 10px; min-height: 70px;"></div>
 
             <div style="border-top: 2px solid var(--red); margin-top: 16px; padding-top: 14px;">
-              <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--red);">
-                <span>LOYALTY CARD:</span>
+              <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: var(--red);">
+                <span>LOYALTY (AL PAGAR):</span>
                 <span id="cart-points-to-earn">+0 PTS</span>
               </div>
               <div style="display: flex; justify-content: space-between; font-size: 22px; font-weight: 900; margin-top: 6px; color: var(--ink);">
                 <span>TOTAL:</span>
                 <span id="cart-total-price">$0 MXN</span>
               </div>
+              <div style="font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 6px; line-height: 1.35;">
+                Para Pick-Up inmediato o pedido programado. La orden pasa a caja/barra y suma puntos únicamente al confirmarse el pago.
+              </div>
 
-              <button class="btn btn-red" style="width: 100%; margin-top: 14px; font-size: 13px;" onclick="checkoutCart()">
-                PAGAR Y SUMAR PUNTOS →
+              <button class="btn btn-red" style="width: 100%; margin-top: 12px; font-size: 13px;" onclick="openCheckoutModal()">
+                CONTINUAR AL PAGO (PICK-UP / PROGRAMAR) →
               </button>
             </div>
           </div>
@@ -1538,6 +1541,163 @@
     </div>
   </div>
 
+  <!-- ==========================================================================
+       MODAL 9: CHECKOUT Y PAGO OBLIGATORIO (PICK-UP AHORA O PROGRAMAR PEDIDO)
+       ========================================================================== -->
+  <div id="modal-checkout" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 540px;">
+      <!-- VISTA A: FORMULARIO DE RECOLECCIÓN + PAGO OBLIGATORIO -->
+      <div id="checkout-form-view">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px;">
+          <div>
+            <span class="tag tag-red">PAGO EN LÍNEA OBLIGATORIO</span>
+            <h3 class="brand-heading" style="font-size: 24px; margin-top: 6px;">RECOLECCIÓN & PAGO</h3>
+          </div>
+          <button class="btn btn-sm" onclick="closeModals()">CERRAR</button>
+        </div>
+
+        <!-- 1. MODALIDAD: PASAR POR ÉL O PROGRAMAR -->
+        <div>
+          <label style="font-size: 11px; font-weight: 800; color: var(--red); letter-spacing: 0.6px;">1. ¿CUÁNDO PASAS POR TU PEDIDO A SOHO SALTILLO?</label>
+          <div class="opt-pill-grid" style="grid-template-columns: 1fr 1fr;">
+            <button type="button" class="opt-pill active" id="chk-mode-now" onclick="setCheckoutPickupMode('now')">
+              PASAR POR ÉL AHORA<br><span style="font-size: 9px; opacity: 0.85;">PICK-UP · 10-15 MIN</span>
+            </button>
+            <button type="button" class="opt-pill" id="chk-mode-schedule" onclick="setCheckoutPickupMode('schedule')">
+              PROGRAMAR PEDIDO<br><span style="font-size: 9px; opacity: 0.85;">ELIGE DÍA Y HORA</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SELECTOR DE FECHA Y HORA (SOLO SI ELIGE PROGRAMAR PEDIDO) -->
+        <div id="chk-schedule-fields" style="display: none; margin-top: 12px; background: var(--surface); border: 1.5px solid var(--red); border-radius: 14px; padding: 12px;">
+          <div style="font-size: 10px; font-family: var(--font-mono); color: var(--red); font-weight: 700; margin-bottom: 8px;">
+            HORARIO SOHO: LUN 4PM-9PM · MAR-VIE 7AM-9PM · SÁB-DOM 11AM-9PM
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label style="font-size: 10px; font-weight: 800; color: var(--red);">DÍA</label>
+              <select id="chk-sched-day" class="input-field" style="padding: 8px 10px; font-size: 13px;">
+                <option value="HOY">HOY</option>
+                <option value="MAÑANA">MAÑANA</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size: 10px; font-weight: 800; color: var(--red);">HORA DE RECOLECCIÓN</label>
+              <select id="chk-sched-time" class="input-field" style="padding: 8px 10px; font-size: 13px;">
+                <option value="07:30 AM">07:30 AM</option>
+                <option value="08:00 AM">08:00 AM</option>
+                <option value="09:00 AM">09:00 AM</option>
+                <option value="10:00 AM">10:00 AM</option>
+                <option value="11:30 AM">11:30 AM</option>
+                <option value="12:30 PM">12:30 PM</option>
+                <option value="01:30 PM">01:30 PM</option>
+                <option value="03:00 PM">03:00 PM</option>
+                <option value="04:30 PM" selected>04:30 PM</option>
+                <option value="05:30 PM">05:30 PM</option>
+                <option value="06:30 PM">06:30 PM</option>
+                <option value="07:30 PM">07:30 PM</option>
+                <option value="08:30 PM">08:30 PM</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESUMEN DEL CARRITO -->
+        <div style="margin-top: 14px; background: var(--surface); border: 1.5px solid var(--red); border-radius: 14px; padding: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 11px; font-weight: 800; color: var(--muted);">RESUMEN DE ORDEN</span>
+            <span class="tag tag-soft" id="chk-summary-pts">+0 PTS AL PAGAR</span>
+          </div>
+          <div id="chk-summary-items" style="font-size: 12px; font-weight: 700; color: var(--ink); margin-top: 6px; line-height: 1.4;"></div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px dashed rgba(229,27,31,0.3); margin-top: 10px; padding-top: 8px;">
+            <span style="font-size: 12px; font-weight: 800; color: var(--red);">TOTAL A PAGAR AHORA</span>
+            <span style="font-size: 22px; font-weight: 900; color: var(--ink);" id="chk-summary-total">$0 MXN</span>
+          </div>
+        </div>
+
+        <!-- 2. MÉTODO DE PAGO OBLIGATORIO -->
+        <div style="margin-top: 14px;">
+          <label style="font-size: 11px; font-weight: 800; color: var(--red); letter-spacing: 0.6px;">2. MÉTODO DE PAGO (REQUERIDO PARA ENVIAR A CAJA)</label>
+          <div class="opt-pill-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <button type="button" class="opt-pill active" id="pay-method-card" onclick="setPaymentMethod('card')">TARJETA</button>
+            <button type="button" class="opt-pill" id="pay-method-apple" onclick="setPaymentMethod('apple')">APPLE PAY</button>
+            <button type="button" class="opt-pill" id="pay-method-google" onclick="setPaymentMethod('google')">GOOGLE PAY</button>
+          </div>
+        </div>
+
+        <!-- CAMPOS DE TARJETA -->
+        <div id="pay-card-fields" style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px;">
+          <div>
+            <label style="font-size: 10px; font-weight: 800; color: var(--red);">NOMBRE EN LA TARJETA</label>
+            <input type="text" id="pay-card-name" placeholder="Ej. Ana García" class="input-field">
+          </div>
+          <div>
+            <label style="font-size: 10px; font-weight: 800; color: var(--red);">NÚMERO DE TARJETA (16 DÍGITOS)</label>
+            <input type="text" id="pay-card-number" maxlength="19" placeholder="4242 4242 4242 4242" class="input-field" oninput="formatCardNumberInput(this)">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label style="font-size: 10px; font-weight: 800; color: var(--red);">VENCIMIENTO (MM/AA)</label>
+              <input type="text" id="pay-card-exp" maxlength="5" placeholder="08/29" class="input-field">
+            </div>
+            <div>
+              <label style="font-size: 10px; font-weight: 800; color: var(--red);">CVV</label>
+              <input type="password" id="pay-card-cvv" maxlength="4" placeholder="123" class="input-field">
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end;">
+            <button type="button" class="btn btn-soft btn-sm" onclick="fillTestCard()">AUTOCOMPLETAR TARJETA DE PRUEBA</button>
+          </div>
+        </div>
+
+        <!-- PANEL APPLE / GOOGLE PAY -->
+        <div id="pay-wallet-panel" style="display: none; margin-top: 12px; background: var(--surface); border: 1.5px dashed var(--red); border-radius: 12px; padding: 14px; text-align: center;">
+          <div style="font-size: 13px; font-weight: 800; color: var(--ink);" id="pay-wallet-label">Pago expreso con Apple Pay</div>
+          <div style="font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 4px;">
+            Se autorizará el cargo total antes de enviar tu orden a la caja de SOHO y sumar tus puntos Loyalty.
+          </div>
+        </div>
+
+        <div id="checkout-error-box" style="display: none; margin-top: 12px; background: var(--red-soft); border: 1.5px solid var(--red); border-radius: 10px; padding: 10px 12px; font-size: 12px; font-weight: 800; color: var(--red);"></div>
+
+        <button class="btn btn-red" id="btn-confirm-payment" style="width: 100%; margin-top: 16px; font-size: 14px;" onclick="processPaymentAndSubmitOrder()">
+          PAGAR Y ENVIAR A CAJA →
+        </button>
+      </div>
+
+      <!-- VISTA B: RECIBO DE PAGO AUTORIZADO -->
+      <div id="checkout-receipt-view" style="display: none; text-align: center;">
+        <span class="tag tag-red">PAGO AUTORIZADO · ENVIADO A CAJA Y BARRA</span>
+        <h3 class="brand-heading" style="font-size: 28px; margin-top: 12px;" id="receipt-order-title">ORDEN #1043</h3>
+        <p style="font-size: 13px; color: var(--muted); font-weight: 700; margin-top: 6px;" id="receipt-pickup-line">
+          Recolección: PICK-UP AHORA (10-15 MIN)
+        </p>
+
+        <div style="background: var(--surface); border: var(--border-red); border-radius: 16px; padding: 16px; margin-top: 16px; text-align: left; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 800;">
+            <span style="color: var(--muted);">FOLIO DE PAGO</span>
+            <span style="font-family: var(--font-mono); color: var(--red);" id="receipt-pay-ref">PAY-88210</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 800;">
+            <span style="color: var(--muted);">MÉTODO</span>
+            <span id="receipt-pay-method">TARJETA •••• 4242</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 800;">
+            <span style="color: var(--muted);">TOTAL PAGADO</span>
+            <span style="color: var(--ink);" id="receipt-pay-total">$130 MXN</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; border-top: 1px dashed rgba(229,27,31,0.3); padding-top: 8px; margin-top: 4px;">
+            <span style="color: var(--red);">LOYALTY CARD ACREDITADA</span>
+            <span style="color: var(--red);" id="receipt-loyalty-added">+1 PTO (7/10 PTS)</span>
+          </div>
+        </div>
+
+        <button class="btn btn-red" style="width: 100%; margin-top: 18px;" onclick="closeModals()">LISTO, VER MI PEDIDO</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div id="toast" class="toast-banner">
     <span id="toast-text">Actualizado</span>
@@ -1765,9 +1925,11 @@
       authenticatedRoles: { client: false, barista: false, admin: false },
       pendingAuthRole: 'client',
       authMode: 'login',
+      checkoutPickupMode: 'now',
+      checkoutPaymentMethod: 'card',
       orders: [
-        { id: 1042, customerName: 'Ana García', itemsText: 'VERY STRAWBERRY [MED 16oz · ICED · SPECIAL: AVENA]', total: 130, points: 1, status: 'En preparación', time: 'Hace 3 min' },
-        { id: 1041, customerName: 'Carlos Mendoza', itemsText: 'ËINSPANNER [POCKET 12oz · ICED · LECHE ENTERA] + PASTRY [CALENTAR EN HORNO]', total: 180, points: 2, status: 'Listo', time: 'Hace 15 min' }
+        { id: 1042, customerName: 'Ana García', itemsText: 'VERY STRAWBERRY [MED 16oz · ICED · SPECIAL: AVENA]', total: 130, points: 1, status: 'En preparación', time: 'Hace 3 min', paid: true, paymentRef: 'PAY-40291', pickupLabel: 'PICK-UP AHORA' },
+        { id: 1041, customerName: 'Carlos Mendoza', itemsText: 'ËINSPANNER [POCKET 12oz · ICED · LECHE ENTERA] + PASTRY [CALENTAR EN HORNO]', total: 180, points: 2, status: 'Listo', time: 'Hace 15 min', paid: true, paymentRef: 'PAY-40184', pickupLabel: 'PROGRAMADO · HOY 04:30 PM' }
       ]
     };
 
@@ -2421,56 +2583,178 @@
       `).join('');
     }
 
-    function checkoutCart() {
+    // =========================================================================
+    // 6B. CHECKOUT OBLIGATORIO: PICK-UP / PROGRAMAR + AUTORIZACIÓN DE PAGO
+    //     (SOLO AL CONFIRMARSE EL PAGO SE ENVÍA A CAJA Y SE SUMAN PUNTOS)
+    // =========================================================================
+    function openCheckoutModal() {
       if (state.cart.length === 0) {
         showToast('Agrega primero una bebida o food a tu pedido.');
         return;
       }
 
-      const customer = getActiveCustomer();
       const total = state.cart.reduce((sum, i) => sum + i.price, 0);
-      const earnedPoints = state.cart.reduce((sum, i) => sum + (i.bonusPts || 1), 0);
-      const itemsSummary = state.cart.map(i => i.customDetails ? `${i.name} [${i.customDetails}]` : i.name).join(' + ');
+      const ptsToEarn = state.cart.reduce((sum, i) => sum + (i.bonusPts || 1), 0);
 
-      // Descontar automáticamente del stock de barra y pastries
-      const depleted = [];
-      state.cart.forEach(item => {
-        (item.stockDeductions || []).forEach(stId => {
-          const st = getStockItem(stId);
-          if (st && st.count > 0) {
-            st.count = Math.max(0, st.count - 1);
-            if (st.count === 0 && !depleted.includes(st.name)) depleted.push(st.name);
-          }
-        });
-      });
+      document.getElementById('checkout-form-view').style.display = 'block';
+      document.getElementById('checkout-receipt-view').style.display = 'none';
+      document.getElementById('checkout-error-box').style.display = 'none';
 
-      if (depleted.length > 0) {
-        state.stockAlertMessage = `Se agotó en barra tras pedido: ${depleted.join(', ')}. El menú se actualizó automáticamente.`;
+      document.getElementById('chk-summary-items').innerHTML = state.cart.map(i =>
+        `• <strong>${i.name}</strong> ($${i.price}) ${i.customDetails ? `<span style="color:var(--muted);">— ${i.customDetails}</span>` : ''}`
+      ).join('<br>');
+      document.getElementById('chk-summary-total').textContent = `$${total} MXN`;
+      document.getElementById('chk-summary-pts').textContent = `+${ptsToEarn} ${ptsToEarn === 1 ? 'PTO' : 'PTS'} AL PAGAR`;
+
+      const payBtn = document.getElementById('btn-confirm-payment');
+      payBtn.disabled = false;
+      payBtn.textContent = `PAGAR $${total} MXN Y ENVIAR A CAJA →`;
+
+      const customer = getActiveCustomer();
+      document.getElementById('pay-card-name').value = customer ? customer.name : '';
+      document.getElementById('pay-card-number').value = '';
+      document.getElementById('pay-card-exp').value = '';
+      document.getElementById('pay-card-cvv').value = '';
+
+      setCheckoutPickupMode('now');
+      setPaymentMethod('card');
+      document.getElementById('modal-checkout').classList.add('open');
+    }
+
+    function setCheckoutPickupMode(mode) {
+      state.checkoutPickupMode = mode;
+      document.getElementById('chk-mode-now').classList.toggle('active', mode === 'now');
+      document.getElementById('chk-mode-schedule').classList.toggle('active', mode === 'schedule');
+      document.getElementById('chk-schedule-fields').style.display = mode === 'schedule' ? 'block' : 'none';
+    }
+
+    function setPaymentMethod(method) {
+      state.checkoutPaymentMethod = method;
+      document.getElementById('pay-method-card').classList.toggle('active', method === 'card');
+      document.getElementById('pay-method-apple').classList.toggle('active', method === 'apple');
+      document.getElementById('pay-method-google').classList.toggle('active', method === 'google');
+
+      document.getElementById('pay-card-fields').style.display = method === 'card' ? 'flex' : 'none';
+      document.getElementById('pay-wallet-panel').style.display = method === 'card' ? 'none' : 'block';
+      document.getElementById('pay-wallet-label').textContent = method === 'apple'
+        ? 'Pago expreso autorizado con Apple Pay'
+        : 'Pago expreso autorizado con Google Pay';
+      document.getElementById('checkout-error-box').style.display = 'none';
+    }
+
+    function formatCardNumberInput(el) {
+      const digits = el.value.replace(/\D/g, '').slice(0, 16);
+      el.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+    }
+
+    function fillTestCard() {
+      const customer = getActiveCustomer();
+      document.getElementById('pay-card-name').value = customer ? customer.name : 'Ana García';
+      document.getElementById('pay-card-number').value = '4242 4242 4242 4242';
+      document.getElementById('pay-card-exp').value = '08/29';
+      document.getElementById('pay-card-cvv').value = '842';
+      document.getElementById('checkout-error-box').style.display = 'none';
+    }
+
+    function showCheckoutError(msg) {
+      const box = document.getElementById('checkout-error-box');
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
+
+    function processPaymentAndSubmitOrder() {
+      if (state.cart.length === 0) return;
+
+      const method = state.checkoutPaymentMethod;
+      let methodDisplay = method === 'apple' ? 'APPLE PAY' : 'GOOGLE PAY';
+
+      if (method === 'card') {
+        const holder = document.getElementById('pay-card-name').value.trim();
+        const digits = document.getElementById('pay-card-number').value.replace(/\D/g, '');
+        const exp = document.getElementById('pay-card-exp').value.trim();
+        const cvv = document.getElementById('pay-card-cvv').value.replace(/\D/g, '');
+
+        if (!holder) { showCheckoutError('Ingresa el nombre del titular de la tarjeta.'); return; }
+        if (digits.length < 16) { showCheckoutError('Ingresa un número de tarjeta válido de 16 dígitos.'); return; }
+        if (!/^\d{2}\/\d{2}$/.test(exp)) { showCheckoutError('Ingresa el vencimiento en formato MM/AA (ej. 08/29).'); return; }
+        if (cvv.length < 3) { showCheckoutError('Ingresa un código CVV válido (3 o 4 dígitos).'); return; }
+
+        methodDisplay = `TARJETA •••• ${digits.slice(-4)}`;
       }
 
-      customer.points += earnedPoints;
-      customer.visits += 1;
-      customer.spent += total;
+      const pickupLabel = state.checkoutPickupMode === 'schedule'
+        ? `PROGRAMADO · ${document.getElementById('chk-sched-day').value} ${document.getElementById('chk-sched-time').value}`
+        : 'PICK-UP AHORA (10-15 MIN)';
 
-      state.salesToday += total;
-      state.ordersToday += 1;
-      state.pointsToday += earnedPoints;
+      const payBtn = document.getElementById('btn-confirm-payment');
+      payBtn.disabled = true;
+      payBtn.textContent = 'AUTORIZANDO PAGO...';
+      document.getElementById('checkout-error-box').style.display = 'none';
 
-      const orderId = state.nextOrderNum++;
-      state.orders.unshift({
-        id: orderId,
-        customerName: customer.name,
-        itemsText: itemsSummary,
-        total,
-        points: earnedPoints,
-        status: 'En preparación',
-        time: 'Justo ahora'
-      });
+      // Simulación de autorización de pago: SOLO tras aprobarse se descuenta stock,
+      // se manda a la caja/barista y se acreditan los puntos en la Loyalty Card.
+      setTimeout(() => {
+        const customer = getActiveCustomer();
+        const total = state.cart.reduce((sum, i) => sum + i.price, 0);
+        const earnedPoints = state.cart.reduce((sum, i) => sum + (i.bonusPts || 1), 0);
+        const itemsSummary = state.cart.map(i => i.customDetails ? `${i.name} [${i.customDetails}]` : i.name).join(' + ');
+        const paymentRef = 'PAY-' + Math.floor(10000 + Math.random() * 90000);
 
-      state.cart = [];
-      saveCustomAssets();
-      renderAll();
-      showToast(`Orden #${orderId} enviada a barra. +${earnedPoints} ${earnedPoints === 1 ? 'punto' : 'puntos'} en tu Loyalty Card.`);
+        const depleted = [];
+        state.cart.forEach(item => {
+          (item.stockDeductions || []).forEach(stId => {
+            const st = getStockItem(stId);
+            if (st && st.count > 0) {
+              st.count = Math.max(0, st.count - 1);
+              if (st.count === 0 && !depleted.includes(st.name)) depleted.push(st.name);
+            }
+          });
+        });
+
+        if (depleted.length > 0) {
+          state.stockAlertMessage = `Se agotó en barra tras pedido pagado: ${depleted.join(', ')}. Menú actualizado.`;
+        }
+
+        // Acreditar puntos Loyalty ÚNICAMENTE porque el pago ya fue aprobado
+        customer.points += earnedPoints;
+        customer.visits += 1;
+        customer.spent += total;
+
+        state.salesToday += total;
+        state.ordersToday += 1;
+        state.pointsToday += earnedPoints;
+
+        const orderId = state.nextOrderNum++;
+        state.orders.unshift({
+          id: orderId,
+          customerName: customer.name,
+          itemsText: itemsSummary,
+          total,
+          points: earnedPoints,
+          status: 'En preparación',
+          time: 'Justo ahora',
+          paid: true,
+          paymentRef,
+          paymentMethod: methodDisplay,
+          pickupLabel
+        });
+
+        state.cart = [];
+        saveCustomAssets();
+        renderAll();
+
+        // Mostrar recibo confirmado
+        document.getElementById('receipt-order-title').textContent = `ORDEN #${orderId} CONFIRMADA`;
+        document.getElementById('receipt-pickup-line').textContent = `Recolección en SOHO Saltillo: ${pickupLabel}`;
+        document.getElementById('receipt-pay-ref').textContent = paymentRef;
+        document.getElementById('receipt-pay-method').textContent = methodDisplay;
+        document.getElementById('receipt-pay-total').textContent = `$${total} MXN`;
+        document.getElementById('receipt-loyalty-added').textContent = `+${earnedPoints} ${earnedPoints === 1 ? 'PTO' : 'PTS'} (${customer.points}/10 PTS)`;
+
+        document.getElementById('checkout-form-view').style.display = 'none';
+        document.getElementById('checkout-receipt-view').style.display = 'block';
+        showToast(`Pago aprobado (${paymentRef}). Orden #${orderId} enviada a caja (+${earnedPoints} PTS).`);
+      }, 650);
     }
 
     function redeemLoyaltyReward(cost) {
@@ -2495,7 +2779,9 @@
           total: 0,
           points: -5,
           status: 'En preparación',
-          time: 'Justo ahora'
+          time: 'Justo ahora',
+          paid: false,
+          pickupLabel: 'PICK-UP AHORA'
         });
         saveCustomAssets();
         renderAll();
@@ -2508,7 +2794,9 @@
           total: 0,
           points: -10,
           status: 'En preparación',
-          time: 'Justo ahora'
+          time: 'Justo ahora',
+          paid: false,
+          pickupLabel: 'PICK-UP AHORA'
         });
         saveCustomAssets();
         renderAll();
@@ -2776,6 +3064,10 @@
         : myOrders.map(o => `
           <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg); padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--red); gap: 10px;">
             <div>
+              <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px;">
+                <span class="tag tag-ink">${o.paid !== false ? 'PAGADO' : 'CANJE LOYALTY'}${o.paymentRef ? ' · ' + o.paymentRef : ''}</span>
+                ${o.pickupLabel ? `<span class="tag tag-soft">${o.pickupLabel}</span>` : ''}
+              </div>
               <div style="font-weight: 800; font-size: 13px; color: var(--ink);">#${o.id} · ${o.itemsText}</div>
               <div style="font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px;">${o.time} · <strong>${o.status}</strong></div>
             </div>
@@ -2797,9 +3089,11 @@
         queueEl.innerHTML = state.orders.map(o => `
           <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px; background: ${o.status === 'Listo' ? 'var(--bg)' : 'var(--red-soft)'}; border: var(--border-red); border-radius: 14px; gap: 12px; flex-wrap: wrap;">
             <div style="flex: 1;">
-              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                 <span style="font-weight: 900; font-size: 15px; color: var(--red);">ORDEN #${o.id} · ${o.customerName}</span>
                 <span class="tag ${o.status === 'Listo' ? '' : 'tag-red'}">${o.status}</span>
+                <span class="tag tag-ink">${o.paid !== false ? 'PAGADO' : 'CANJE'}${o.paymentRef ? ' · ' + o.paymentRef : ''}</span>
+                ${o.pickupLabel ? `<span class="tag tag-soft">${o.pickupLabel}</span>` : ''}
               </div>
               <div style="font-size: 13px; font-weight: 800; margin-top: 6px; color: var(--ink);">${o.itemsText}</div>
               <div style="font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 3px;">${o.time} · ${o.points >= 0 ? '+' + o.points : o.points} PTS</div>
@@ -2910,9 +3204,11 @@
       document.getElementById('admin-orders-list').innerHTML = state.orders.map(o => `
         <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg); border: 1.5px solid var(--red); border-radius: 12px; gap: 10px; flex-wrap: wrap;">
           <div style="flex: 1;">
-            <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
               <strong style="color: var(--red); font-size: 14px;">#${o.id} · ${o.customerName}</strong>
               <span class="tag ${o.status === 'Listo' ? '' : 'tag-red'}">${o.status}</span>
+              <span class="tag tag-ink">${o.paid !== false ? 'PAGADO' : 'CANJE'}${o.paymentRef ? ' · ' + o.paymentRef : ''}</span>
+              ${o.pickupLabel ? `<span class="tag tag-soft">${o.pickupLabel}</span>` : ''}
             </div>
             <div style="font-size: 12px; font-weight: 700; margin-top: 4px;">${o.itemsText}</div>
             <div style="font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px;">$${o.total} MXN · ${o.points >= 0 ? '+' + o.points : o.points} PTS</div>
