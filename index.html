@@ -767,6 +767,216 @@
     .toast-banner.show {
       display: flex;
     }
+
+    /* ==========================================================================
+       SQUARE POS x POLOTAB COMMAND CENTER STYLES (ADMIN HQ & BARISTA KDS)
+       ========================================================================== */
+    .ops-shell {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      min-height: calc(100vh - 66px);
+    }
+    @media (max-width: 960px) {
+      .ops-shell {
+        grid-template-columns: 1fr;
+      }
+      .admin-charts-row {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    .ops-sidebar {
+      background: var(--ink);
+      color: var(--surface);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-right: 2px solid var(--red);
+    }
+    .ops-sidebar-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 1px;
+      padding: 10px 12px 4px;
+      text-transform: uppercase;
+    }
+    .ops-nav-btn {
+      width: 100%;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.82);
+      border: 1.5px solid transparent;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .ops-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--surface);
+    }
+    .ops-nav-btn.active {
+      background: var(--red);
+      color: var(--surface);
+      border-color: var(--surface);
+    }
+
+    .ops-main {
+      padding: 24px 26px 60px;
+      background: var(--bg);
+      max-width: 1320px;
+      width: 100%;
+    }
+
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .kpi-tile {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 4px 4px 0px var(--ink);
+      padding: 18px;
+    }
+    .kpi-tile.accent {
+      background: var(--red);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      opacity: 0.72;
+      text-transform: uppercase;
+    }
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 1.05;
+      margin-top: 6px;
+    }
+    .kpi-delta {
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    /* HOURLY BAR CHART (SQUARE SALES BY HOUR) */
+    .hourly-chart {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 155px;
+      padding-top: 18px;
+    }
+    .hourly-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .hourly-bar {
+      width: 100%;
+      background: var(--red);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px 6px 2px 2px;
+      min-height: 8px;
+      position: relative;
+      transition: height 0.25s ease, background 0.15s ease;
+    }
+    .hourly-bar.peak {
+      background: var(--ink);
+    }
+    .hourly-lbl {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* KDS TICKET BOARD (SQUARE KDS / POLOTAB BARRA) */
+    .kds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .kds-ticket {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 4px 4px 0px var(--ink);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kds-ticket-head {
+      background: var(--red);
+      color: var(--surface);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .kds-ticket.prep .kds-ticket-head {
+      background: var(--ink);
+    }
+    .kds-ticket.ready .kds-ticket-head {
+      background: #222222;
+      opacity: 0.78;
+    }
+    .kds-ticket-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* SQUARE QUICK-TAP POS REGISTER GRID */
+    .pos-tile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+    .pos-tile {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 3px 3px 0px var(--ink);
+      padding: 12px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 92px;
+      transition: transform 0.1s ease, background 0.1s ease;
+    }
+    .pos-tile:hover:not(:disabled) {
+      background: var(--red-soft);
+      transform: translate(-1px, -1px);
+    }
+    .pos-tile:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
   </style>
 </head>
 <body>
@@ -1083,178 +1293,442 @@
   </section>
 
   <!-- ==========================================================================
-       PANTALLA 3: VISTA DE BARISTA (COMANDAS + STOCK CONECTADO AL MENÚ)
+       PANTALLA 3: ESTACIÓN BARISTA (SQUARE KDS + POLOTAB POS + 86 RÁPIDO)
        ========================================================================== -->
   <section id="screen-barista" class="screen">
-    <nav class="top-nav">
-      <div class="brand-logo" onclick="goToScreen('gateway')">
+    <nav class="top-nav" style="background: var(--ink); color: var(--surface); border-bottom-color: var(--red);">
+      <div class="brand-logo" style="color: var(--surface);" onclick="goToScreen('gateway')">
         <span class="soho-word">SOHO</span>
-        <span class="tag tag-red">BARISTA CREW</span>
+        <span class="tag tag-red">BARISTA KDS & POS</span>
       </div>
 
       <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <span class="tag tag-soft">TURNO: DANIEL M. · SALTILLO</span>
-        <button class="btn btn-red btn-sm" onclick="openAdminSaleModal()">+ COBRAR EN BARRA</button>
-        <button class="btn btn-sm" onclick="requestProfileAccess('client')">MENÚ CLIENTE</button>
-        <button class="btn btn-sm" onclick="requestProfileAccess('admin')">ADMIN HQ</button>
+        <button class="btn btn-sm" id="barista-clock-btn" style="background: var(--surface); color: var(--ink); border-color: var(--surface);" onclick="toggleBaristaClock()">
+          TURNO ACTIVO · 09:00 AM
+        </button>
+        <button class="btn btn-sm btn-red" onclick="requestProfileAccess('admin')">ADMIN HQ</button>
+        <button class="btn btn-sm" onclick="requestProfileAccess('client')">MENÚ PÚBLICO</button>
         <button class="btn btn-sm" onclick="logoutCurrentProfile('barista')">SALIR</button>
       </div>
     </nav>
 
-    <div class="container">
-      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
-        <div>
-          <span class="tag tag-soft">ESTACIÓN DE PREPARACIÓN · <span class="soho-word">SOHO</span> SALTILLO</span>
-          <h1 class="brand-heading" style="font-size: 34px; margin-top: 6px;">BARRA EN VIVO</h1>
-        </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <span class="tag tag-red" style="font-size: 12px; padding: 8px 14px;" id="barista-pending-badge">0 EN PREPARACIÓN</span>
-          <button class="btn btn-sm" onclick="reportLowStockFromBarista()">ALERTAR STOCK A ADMIN</button>
-        </div>
-      </div>
+    <div class="ops-shell">
+      <!-- SIDEBAR BARISTA -->
+      <aside class="ops-sidebar">
+        <div class="ops-sidebar-label">OPERACIÓN EN BARRA</div>
+        <button class="ops-nav-btn active" id="bnav-kds" onclick="switchBaristaTab('kds')">
+          <span>KDS Comandas</span>
+          <span class="tag tag-red" id="barista-nav-pending-count" style="font-size: 9px; padding: 2px 7px;">0</span>
+        </button>
+        <button class="ops-nav-btn" id="bnav-pos" onclick="switchBaristaTab('pos')">
+          <span>Caja Rápida (POS)</span>
+          <span style="font-family: var(--font-mono); font-size: 10px;">$</span>
+        </button>
+        <button class="ops-nav-btn" id="bnav-86" onclick="switchBaristaTab('86')">
+          <span>86 Rápido & Stock</span>
+          <span class="tag" id="barista-nav-low-count" style="font-size: 9px; padding: 2px 7px;">0</span>
+        </button>
+        <button class="ops-nav-btn" id="bnav-loyalty" onclick="switchBaristaTab('loyalty')">
+          <span>Loyalty & Checklist</span>
+        </button>
 
-      <div class="client-layout">
-        <!-- IZQUIERDA: COMANDAS + STOCK EN VIVO -->
-        <div style="display: flex; flex-direction: column; gap: 22px;">
-          <div class="soho-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-              <h2 class="brand-heading" style="font-size: 22px;">COMANDAS ACTIVAS</h2>
-              <span class="tag">TIEMPO REAL</span>
+        <div style="margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.14);">
+          <div style="font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.55);">ESTACIÓN</div>
+          <div style="font-size: 12px; font-weight: 800; margin-top: 4px;">SOHO SALTILLO · BARRA 01</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.68); margin-top: 2px;" id="barista-shift-meta">Daniel M. · En turno</div>
+          <button class="btn btn-sm btn-red" style="width: 100%; margin-top: 12px;" onclick="reportLowStockFromBarista()">ALERTAR A ADMIN</button>
+        </div>
+      </aside>
+
+      <!-- MAIN BARISTA WORKSPACE -->
+      <main class="ops-main">
+
+        <!-- TAB 1: KDS COMANDAS EN VIVO (ESTILO SQUARE KDS / POLOTAB) -->
+        <div id="barista-tab-kds">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+            <div>
+              <span class="tag tag-red">SOLO ÓRDENES PAGADAS · NO SE PREPARA SIN PAGO</span>
+              <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">PANTALLA KDS DE BARRA</h1>
             </div>
-            <div id="barista-orders-queue" style="display: flex; flex-direction: column; gap: 12px;"></div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button class="btn btn-sm btn-red" id="kds-filter-active" onclick="setKdsFilter('active')">ACTIVAS (<span id="barista-pending-badge">0</span>)</button>
+              <button class="btn btn-sm" id="kds-filter-scheduled" onclick="setKdsFilter('scheduled')">PROGRAMADAS</button>
+              <button class="btn btn-sm" id="kds-filter-done" onclick="setKdsFilter('done')">LISTAS / ENTREGADAS</button>
+            </div>
           </div>
 
-          <div class="soho-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
-              <div>
-                <span class="tag tag-red">CONECTADO AL MENÚ DEL CLIENTE</span>
-                <h2 class="brand-heading" style="font-size: 22px; margin-top: 6px;">STOCK DE BARRA & FOOD</h2>
+          <div id="barista-orders-queue" class="kds-grid"></div>
+        </div>
+
+        <!-- TAB 2: CAJA RÁPIDA POS (SQUARE QUICK-TAP REGISTER) -->
+        <div id="barista-tab-pos" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+            <div>
+              <span class="tag tag-ink">PUNTO DE VENTA EN MOSTRADOR · COBRO OBLIGATORIO</span>
+              <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">CAJA RÁPIDA BARISTA</h1>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button class="btn btn-sm btn-red" id="pos-cat-all" onclick="setPosCategory('all')">TODO</button>
+              <button class="btn btn-sm" id="pos-cat-matcha" onclick="setPosCategory('matcha')">MATCHA</button>
+              <button class="btn btn-sm" id="pos-cat-coffee" onclick="setPosCategory('coffee')">COFFEE</button>
+              <button class="btn btn-sm" id="pos-cat-lemonade" onclick="setPosCategory('lemonade')">LEMONADE</button>
+              <button class="btn btn-sm" id="pos-cat-food" onclick="setPosCategory('food')">FOOD</button>
+            </div>
+          </div>
+
+          <div class="client-layout" style="grid-template-columns: 1fr 340px;">
+            <div>
+              <!-- Selector rápido de tamaño para el siguiente toque -->
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
+                <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--red);">TAMAÑO AL TOCAR:</span>
+                <button class="btn btn-sm btn-red" id="pos-sz-0" onclick="setPosSize(0)">POCKET +$0</button>
+                <button class="btn btn-sm" id="pos-sz-1" onclick="setPosSize(1)">MED +$15</button>
+                <button class="btn btn-sm" id="pos-sz-2" onclick="setPosSize(2)">BAGGY +$30</button>
               </div>
-              <button class="btn btn-sm btn-red" onclick="restockAllInventory()">REABASTECER TODO 100%</button>
+              <div id="pos-products-grid" class="pos-tile-grid"></div>
             </div>
-            <p style="font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 14px;">
-              Calcula en vivo qué insumos están por agotarse. Si un insumo o pastry llega a <strong>0</strong>, las bebidas/alimentos que lo requieren se bloquean automáticamente como <strong>AGOTADO</strong> en el menú del cliente.
-            </p>
-            <div id="barista-stock-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px;"></div>
+
+            <!-- Ticket de cobro en barra -->
+            <div class="soho-card" style="border-color: var(--ink); box-shadow: 4px 4px 0px var(--ink);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h3 class="brand-heading" style="font-size: 18px;">TICKET MOSTRADOR</h3>
+                <button class="btn btn-sm" onclick="clearPosTicket()">LIMPIAR</button>
+              </div>
+
+              <label style="font-size: 10px; font-weight: 800; color: var(--red);">CLIENTE LOYALTY (OPCIONAL)</label>
+              <select id="pos-customer-select" class="input-field" style="padding: 8px 10px; font-size: 12px; margin-bottom: 10px;"></select>
+
+              <div id="pos-ticket-items" style="display: flex; flex-direction: column; gap: 8px; min-height: 80px;"></div>
+
+              <div style="border-top: 2px solid var(--ink); margin-top: 12px; padding-top: 10px;">
+                <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: 900;">
+                  <span>COBRAR:</span>
+                  <span id="pos-ticket-total">$0 MXN</span>
+                </div>
+
+                <label style="font-size: 10px; font-weight: 800; color: var(--red); display: block; margin-top: 10px;">MÉTODO COBRADO (OBLIGATORIO)</label>
+                <div class="opt-pill-grid" style="grid-template-columns: repeat(3, 1fr);">
+                  <button type="button" class="opt-pill active" id="pos-pay-card" onclick="setPosPayMethod('TARJETA TERMINAL')">TARJETA</button>
+                  <button type="button" class="opt-pill" id="pos-pay-cash" onclick="setPosPayMethod('EFECTIVO CAJA')">EFECTIVO</button>
+                  <button type="button" class="opt-pill" id="pos-pay-spei" onclick="setPosPayMethod('TRANSFERENCIA')">SPEI</button>
+                </div>
+
+                <button class="btn btn-red" style="width: 100%; margin-top: 12px;" onclick="chargePosTicket()">
+                  COBRAR Y MANDAR A KDS →
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- DERECHA: IDENTIFICAR CLIENTE + CHECKLIST -->
-        <aside class="sidebar-stack">
-          <div class="soho-card" style="background: var(--red-soft);">
-            <span class="tag tag-red">LECTOR <span class="soho-word">SOHO</span> CARD</span>
-            <h3 class="brand-heading" style="font-size: 20px; margin-top: 8px;">IDENTIFICAR CLIENTE</h3>
-            <p style="font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 4px;">
-              Acredita puntos en Loyalty Card o canjea Galleta/Treat (5 pts) o Bebida con Extras (10 pts):
-            </p>
-            <select id="barista-customer-lookup" class="input-field" onchange="renderBaristaCustomerCard()"></select>
-            <div id="barista-customer-card-view" style="background: var(--surface); border: var(--border-red); border-radius: 14px; padding: 14px; margin-top: 12px;"></div>
-          </div>
-
-          <div class="soho-card-flat">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <h3 class="brand-heading" style="font-size: 18px;">CHECKLIST BARRA</h3>
-              <span class="tag tag-soft" id="barista-checklist-progress">3/5</span>
+        <!-- TAB 3: 86 RÁPIDO & STOCK EN VIVO -->
+        <div id="barista-tab-86" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+            <div>
+              <span class="tag tag-red">SINCRONIZADO AL SEGUNDO CON EL MENÚ ONLINE</span>
+              <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">86 RÁPIDO & STOCK BARRA</h1>
             </div>
-            <div id="barista-checklist-items" style="display: flex; flex-direction: column; gap: 8px;"></div>
+            <button class="btn btn-sm btn-red" onclick="restockAllInventory()">REABASTECER TODO 100%</button>
           </div>
-        </aside>
-      </div>
+          <div id="barista-stock-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 12px;"></div>
+        </div>
+
+        <!-- TAB 4: LOYALTY SCANNER & CHECKLIST -->
+        <div id="barista-tab-loyalty" style="display: none;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+            <div class="soho-card" style="background: var(--red-soft);">
+              <span class="tag tag-red">LECTOR <span class="soho-word">SOHO</span> LOYALTY CARD</span>
+              <h3 class="brand-heading" style="font-size: 22px; margin-top: 8px;">IDENTIFICAR CLIENTE</h3>
+              <p style="font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 4px;">
+                Acredita puntos tras pago o canjea Galleta/Treat (5 pts) o Bebida con Extras (10 pts):
+              </p>
+              <select id="barista-customer-lookup" class="input-field" onchange="renderBaristaCustomerCard()"></select>
+              <div id="barista-customer-card-view" style="background: var(--surface); border: var(--border-red); border-radius: 14px; padding: 14px; margin-top: 12px;"></div>
+            </div>
+
+            <div class="soho-card-flat">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h3 class="brand-heading" style="font-size: 22px;">CHECKLIST APERTURA / BARRA</h3>
+                <span class="tag tag-soft" id="barista-checklist-progress">3/5</span>
+              </div>
+              <div id="barista-checklist-items" style="display: flex; flex-direction: column; gap: 8px;"></div>
+            </div>
+          </div>
+        </div>
+
+      </main>
     </div>
   </section>
 
   <!-- ==========================================================================
-       PANTALLA 4: PANEL DE ADMINISTRADOR (SOHO HQ)
+       PANTALLA 4: DASHBOARD ADMINISTRATIVO HQ (SQUARE DASHBOARD x POLOTAB)
        ========================================================================== -->
   <section id="screen-admin" class="screen">
-    <nav class="top-nav">
-      <div class="brand-logo" onclick="goToScreen('gateway')">
+    <nav class="top-nav" style="background: var(--ink); color: var(--surface); border-bottom-color: var(--red);">
+      <div class="brand-logo" style="color: var(--surface);" onclick="goToScreen('gateway')">
         <span class="soho-word">SOHO</span>
-        <span class="tag tag-ink">HQ ADMIN</span>
+        <span class="tag tag-red">HQ DASHBOARD</span>
       </div>
 
       <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <button class="btn btn-sm" onclick="openNewProductModal()">+ NUEVO PRODUCTO</button>
-        <button class="btn btn-sm" onclick="openNewEventModal()">+ NUEVO EVENTO / DEAL</button>
-        <button class="btn btn-red btn-sm" onclick="openAdminSaleModal()">+ VENTA EN CAJA</button>
-        <button class="btn btn-sm" onclick="requestProfileAccess('barista')">BARISTA</button>
-        <button class="btn btn-sm" onclick="requestProfileAccess('client')">MENÚ CLIENTE</button>
+        <button class="btn btn-sm btn-red" onclick="openAdminSaleModal()">+ COBRO CAJA</button>
+        <button class="btn btn-sm" onclick="requestProfileAccess('barista')">BARISTA KDS</button>
+        <button class="btn btn-sm" onclick="requestProfileAccess('client')">MENÚ PÚBLICO</button>
         <button class="btn btn-sm" onclick="logoutCurrentProfile('admin')">SALIR</button>
       </div>
     </nav>
 
-    <div class="container">
-      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 22px; flex-wrap: wrap; gap: 12px;">
-        <div>
-          <span class="tag tag-soft">CENTRO DE CONTROL · <span class="soho-word">SOHO</span> SALTILLO</span>
-          <h1 class="brand-heading" style="font-size: 34px; margin-top: 6px;">RESUMEN DEL DÍA</h1>
-        </div>
-        <button class="btn btn-sm" onclick="openFontUploadModal()">CARGAR GABRIELLA (.TTF/.OTF)</button>
-      </div>
+    <div class="ops-shell">
+      <!-- SIDEBAR ADMIN (ESTILO SQUARE DASHBOARD / POLOTAB) -->
+      <aside class="ops-sidebar">
+        <div class="ops-sidebar-label">ANALÍTICA & FINANZAS</div>
+        <button class="ops-nav-btn active" id="anav-overview" onclick="switchAdminTab('overview')">
+          <span>Resumen & Ventas</span>
+        </button>
+        <button class="ops-nav-btn" id="anav-corte" onclick="switchAdminTab('corte')">
+          <span>Corte de Caja (Z)</span>
+        </button>
 
-      <!-- ALERTA AUTOMÁTICA DE STOCK -->
-      <div id="admin-stock-alert-banner" class="soho-card" style="background: var(--red-soft); margin-bottom: 22px; display: none; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
-        <div>
-          <span class="tag tag-red">ALERTA DE INVENTARIO</span>
-          <strong style="font-size: 14px; margin-left: 8px; color: var(--red);" id="admin-stock-alert-text">Stock bajo reportado.</strong>
-        </div>
-        <button class="btn btn-sm btn-red" onclick="dismissStockAlert()">ENTERADO</button>
-      </div>
+        <div class="ops-sidebar-label">OPERACIÓN & MENÚ</div>
+        <button class="ops-nav-btn" id="anav-inventory" onclick="switchAdminTab('inventory')">
+          <span>Inventario & Merma</span>
+          <span class="tag tag-red" id="admin-nav-low-badge" style="font-size: 9px; padding: 2px 7px;">0</span>
+        </button>
+        <button class="ops-nav-btn" id="anav-orders" onclick="switchAdminTab('orders')">
+          <span>Órdenes Pagadas</span>
+        </button>
+        <button class="ops-nav-btn" id="anav-catalog" onclick="switchAdminTab('catalog')">
+          <span>Menú, Deals & Events</span>
+        </button>
 
-      <!-- KPIs -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 26px;">
-        <div class="soho-card" style="background: var(--red); color: var(--surface); border-color: var(--ink); box-shadow: 4px 4px 0px var(--ink);">
-          <div style="font-size: 11px; font-family: var(--font-mono); opacity: 0.9;">VENTAS DE HOY</div>
-          <div style="font-family: var(--font-display); font-size: 34px; margin-top: 6px;" id="admin-kpi-sales">$4,850</div>
-        </div>
-        <div class="soho-card">
-          <div style="font-size: 11px; font-family: var(--font-mono); color: var(--muted);">PEDIDOS HOY</div>
-          <div class="brand-heading" style="font-size: 34px; margin-top: 6px;" id="admin-kpi-orders">42</div>
-        </div>
-        <div class="soho-card">
-          <div style="font-size: 11px; font-family: var(--font-mono); color: var(--muted);">PUNTOS OTORGADOS</div>
-          <div class="brand-heading" style="font-size: 34px; margin-top: 6px;" id="admin-kpi-points">4,850</div>
-        </div>
-        <div class="soho-card" style="background: var(--red-soft);">
-          <div style="font-size: 11px; font-family: var(--font-mono); color: var(--red);">INSUMOS BAJOS / AGOTADOS</div>
-          <div class="brand-heading" style="font-size: 34px; margin-top: 6px;" id="admin-kpi-lowstock">0</div>
-        </div>
-      </div>
+        <div class="ops-sidebar-label">COMUNIDAD & TECH</div>
+        <button class="ops-nav-btn" id="anav-crm" onclick="switchAdminTab('crm')">
+          <span>CRM & Loyalty</span>
+        </button>
+        <button class="ops-nav-btn" id="anav-integrations" onclick="switchAdminTab('integrations')">
+          <span>PoloTab & Pagos</span>
+        </button>
 
-      <!-- INVENTARIO COMPLETO SINCRONIZADO CON MENÚ Y BARISTA -->
-      <div class="soho-card" style="margin-bottom: 24px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
+        <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.14);">
+          <div style="font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.55);">SUCURSAL</div>
+          <div style="font-size: 12px; font-weight: 800; margin-top: 4px;">SOHO SALTILLO, COAH.</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 2px;" id="admin-barista-status-pill">Barista: En turno</div>
+        </div>
+      </aside>
+
+      <!-- MAIN ADMIN WORKSPACE -->
+      <main class="ops-main">
+
+        <!-- ALERTA AUTOMÁTICA DE STOCK -->
+        <div id="admin-stock-alert-banner" class="soho-card" style="background: var(--red-soft); margin-bottom: 18px; display: none; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
           <div>
-            <span class="tag tag-red">CÁLCULO AUTOMÁTICO DE DISPONIBILIDAD</span>
-            <h2 class="brand-heading" style="font-size: 24px; margin-top: 6px;">INVENTARIO DE INSUMOS, BEBIDAS & PASTRIES</h2>
+            <span class="tag tag-red">ALERTA DE INVENTARIO</span>
+            <strong style="font-size: 13px; margin-left: 8px; color: var(--red);" id="admin-stock-alert-text">Stock bajo reportado.</strong>
           </div>
-          <button class="btn btn-sm btn-red" onclick="restockAllInventory()">REABASTECER TODO EL STOCK</button>
+          <button class="btn btn-sm btn-red" onclick="dismissStockAlert()">ENTERADO</button>
         </div>
-        <p style="font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 16px;">
-          Cada compra de cliente o venta en caja descuenta automáticamente los insumos utilizados (Matcha, Cold Foams, Leches Especiales, Jarabes, Pastry, Cookie). Aquí ves qué está por acabarse y qué bebidas del menú se ven afectadas.
-        </p>
-        <div id="admin-stock-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 14px;"></div>
-      </div>
 
-      <!-- PEDIDOS + CLIENTES -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px;">
-        <div class="soho-card-flat">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-            <h2 class="brand-heading" style="font-size: 22px;">PEDIDOS EN VIVO</h2>
-            <span class="tag tag-soft">BARRA</span>
+        <!-- TAB 1: RESUMEN & ANALYTICS (SQUARE SALES OVERVIEW) -->
+        <div id="admin-tab-overview">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+            <div>
+              <span class="tag tag-soft">SQUARE x POLOTAB ANALYTICS · SALTILLO</span>
+              <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">RESUMEN EJECUTIVO DE HOY</h1>
+            </div>
+            <button class="btn btn-sm btn-red" onclick="exportShiftCsv()">EXPORTAR REPORTE CSV ↓</button>
+          </div>
+
+          <div class="kpi-grid-4" style="margin-bottom: 20px;">
+            <div class="kpi-tile accent">
+              <div class="kpi-label">VENTAS BRUTAS HOY</div>
+              <div class="kpi-value" id="admin-kpi-sales">$4,850</div>
+              <div class="kpi-delta" id="admin-kpi-margin">Margen Est.: 68% ($3,298)</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">TICKET PROMEDIO</div>
+              <div class="kpi-value" style="color: var(--red);" id="admin-kpi-avg">$115</div>
+              <div class="kpi-delta" style="color: var(--muted);"><span id="admin-kpi-orders">42</span> órdenes pagadas</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">SELLOS LOYALTY HOY</div>
+              <div class="kpi-value" style="color: var(--red);" id="admin-kpi-points">48</div>
+              <div class="kpi-delta" style="color: var(--muted);">Retención clientes activos</div>
+            </div>
+            <div class="kpi-tile" style="background: var(--red-soft); border-color: var(--red);">
+              <div class="kpi-label" style="color: var(--red);">ALERTAS STOCK / MERMA</div>
+              <div class="kpi-value" style="color: var(--red);" id="admin-kpi-lowstock">0</div>
+              <div class="kpi-delta" style="color: var(--red);" id="admin-kpi-waste-lbl">Merma hoy: $0 MXN</div>
+            </div>
+          </div>
+
+          <!-- GRÁFICA VENTAS POR HORA + MIX DE PAGOS & CATEGORÍAS -->
+          <div style="display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; margin-bottom: 20px;" class="admin-charts-row">
+            <div class="soho-card-flat" style="border-color: var(--ink);">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <span class="tag tag-soft">VENTAS POR HORA</span>
+                  <h3 class="brand-heading" style="font-size: 18px; margin-top: 4px;">CURVA DEL DÍA (7AM — 9PM)</h3>
+                </div>
+                <span class="tag tag-ink" id="admin-peak-hour-tag">PICO: 5:00 PM</span>
+              </div>
+              <div class="hourly-chart" id="admin-hourly-chart"></div>
+            </div>
+
+            <div class="soho-card-flat" style="border-color: var(--ink);">
+              <span class="tag tag-soft">DESGLOSE FINANCIERO</span>
+              <h3 class="brand-heading" style="font-size: 18px; margin-top: 4px; margin-bottom: 12px;">MÉTODOS DE PAGO & TOP MIX</h3>
+              <div id="admin-payment-breakdown" style="display: flex; flex-direction: column; gap: 10px;"></div>
+              <div style="border-top: 1.5px dashed rgba(20,20,20,0.2); margin-top: 14px; padding-top: 12px;">
+                <div style="font-family: var(--font-mono); font-size: 10px; color: var(--muted); margin-bottom: 8px;">TOP BEBIDAS HOY</div>
+                <div id="admin-top-products" style="display: flex; flex-direction: column; gap: 6px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CORTE DE CAJA / Z-REPORT (POLOTAB & SQUARE SHIFTS) -->
+        <div id="admin-tab-corte" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+            <div>
+              <span class="tag tag-ink">SQUARE SHIFTS x POLOTAB Z-REPORT</span>
+              <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">CORTE DE CAJA & TURNO</h1>
+            </div>
+            <button class="btn btn-red btn-sm" onclick="exportShiftCsv()">DESCARGAR CORTE Z (CSV) ↓</button>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px;">
+            <div class="soho-card" style="border-color: var(--ink); box-shadow: 4px 4px 0px var(--ink);">
+              <h3 class="brand-heading" style="font-size: 20px; margin-bottom: 14px;">ARQUEO EN VIVO</h3>
+              <div id="admin-zreport-rows" style="display: flex; flex-direction: column; gap: 10px;"></div>
+            </div>
+
+            <div class="soho-card-flat" style="border-color: var(--ink);">
+              <h3 class="brand-heading" style="font-size: 20px; margin-bottom: 10px;">REGISTRAR GASTO / RETIRO DE CAJA</h3>
+              <p style="font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 12px;">
+                Ej. compra de hielo, fresas de emergencia o retiro parcial a caja fuerte. Se resta automáticamente del efectivo esperado.
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <input type="text" id="expense-concept" placeholder="Concepto (ej. Bolsas de hielo / Fresas)" class="input-field">
+                <input type="number" id="expense-amount" placeholder="Monto ($ MXN)" class="input-field">
+                <button class="btn btn-ink btn-sm" onclick="addCashExpense()">REGISTRAR SALIDA DE CAJA</button>
+              </div>
+              <div id="admin-expenses-list" style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: INVENTARIO, COSTEO & MERMA (CONECTADO AL MENÚ) -->
+        <div id="admin-tab-inventory" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
+            <div>
+              <span class="tag tag-red">DESCUENTO AUTOMÁTICO POR RECETA + REGISTRO DE MERMA</span>
+              <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">INVENTARIO & MERMA</h1>
+            </div>
+            <button class="btn btn-sm btn-red" onclick="restockAllInventory()">REABASTECER TODO 100%</button>
+          </div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+            <button class="btn btn-sm btn-red" id="inv-flt-all" onclick="setInvFilter('all')">TODOS</button>
+            <button class="btn btn-sm" id="inv-flt-critical" onclick="setInvFilter('critical')">CRÍTICOS / AGOTADOS</button>
+            <button class="btn btn-sm" id="inv-flt-matcha" onclick="setInvFilter('Bases Matcha')">MATCHA</button>
+            <button class="btn btn-sm" id="inv-flt-foams" onclick="setInvFilter('Cold Foams')">COLD FOAMS</button>
+            <button class="btn btn-sm" id="inv-flt-food" onclick="setInvFilter('Food / Bakery')">FOOD</button>
+          </div>
+
+          <div id="admin-stock-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 14px;"></div>
+        </div>
+
+        <!-- TAB 4: ÓRDENES PAGADAS EN VIVO -->
+        <div id="admin-tab-orders" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <span class="tag tag-ink">AUDITORÍA DE COBRO · 100% PAGADAS</span>
+              <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">HISTORIAL DE ÓRDENES</h1>
+            </div>
+            <button class="btn btn-sm btn-red" onclick="openAdminSaleModal()">+ REGISTRAR COBRO EN CAJA</button>
           </div>
           <div id="admin-orders-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
         </div>
 
-        <div class="soho-card-flat">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-            <h2 class="brand-heading" style="font-size: 22px;">CLIENTES & PUNTOS</h2>
-            <button class="btn btn-sm" onclick="openAccountModal()">+ NUEVO CLIENTE</button>
+        <!-- TAB 5: CATÁLOGO (MENÚ, DEALS, EVENTS, FUENTE) -->
+        <div id="admin-tab-catalog" style="display: none;">
+          <h1 class="brand-heading" style="font-size: 30px; margin-bottom: 14px;">GESTIÓN DE MENÚ, DEALS & EVENTS</h1>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
+            <div class="soho-card-flat" style="border-color: var(--ink);">
+              <span class="tag tag-red">MENÚ OFICIAL</span>
+              <h3 class="brand-heading" style="font-size: 20px; margin-top: 10px;">ALTA DE BEBIDA O FOOD</h3>
+              <p style="font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 6px;">Agrega bebidas de temporada o pastries conectados al stock automático.</p>
+              <button class="btn btn-red btn-sm" style="width: 100%; margin-top: 14px;" onclick="openNewProductModal()">+ NUEVO PRODUCTO</button>
+            </div>
+            <div class="soho-card-flat" style="border-color: var(--ink);">
+              <span class="tag tag-soft">COMUNIDAD SALTILLO</span>
+              <h3 class="brand-heading" style="font-size: 20px; margin-top: 10px;">DEALS & SOHO EVENTS</h3>
+              <p style="font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 6px;">Publica nuevos Exclusive Deals o eventos con foto y cupo limitado.</p>
+              <button class="btn btn-ink btn-sm" style="width: 100%; margin-top: 14px;" onclick="openNewEventModal()">+ PUBLICAR DEAL / EVENTO</button>
+            </div>
+            <div class="soho-card-flat" style="border-color: var(--ink);">
+              <span class="tag">IDENTIDAD MARCA</span>
+              <h3 class="brand-heading" style="font-size: 20px; margin-top: 10px;">FUENTE GABRIELLA HEAVY</h3>
+              <p style="font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 6px;">Carga tu archivo .ttf / .otf local de Gabriella Heavy para encabezados.</p>
+              <button class="btn btn-sm" style="width: 100%; margin-top: 14px;" onclick="openFontUploadModal()">SUBIR ARCHIVO FUENTE</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: CRM CLIENTES & LOYALTY -->
+        <div id="admin-tab-crm" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <span class="tag tag-red">SOHO LOYALTY · 5 PTS TREAT / 10 PTS BEBIDA + EXTRAS</span>
+              <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">DIRECTORIO CRM CLIENTES</h1>
+            </div>
+            <button class="btn btn-sm btn-red" onclick="openAccountModal()">+ NUEVO CLIENTE</button>
           </div>
           <div id="admin-customers-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
         </div>
-      </div>
 
+        <!-- TAB 7: INTEGRACIONES (POLOTAB POS + STRIPE / MERCADO PAGO) -->
+        <div id="admin-tab-integrations" style="display: none;">
+          <span class="tag tag-ink">CONECTORES LISTOS PARA PRODUCCIÓN</span>
+          <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px; margin-bottom: 16px;">POLOTAB POS & PASARELA DE PAGOS</h1>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px;">
+            <div class="soho-card-flat" style="border-color: var(--ink);">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 class="brand-heading" style="font-size: 20px;">POLOTAB POS API</h3>
+                <span class="tag tag-soft" id="polotab-status-tag">PENDIENTE DE LLAVES</span>
+              </div>
+              <p style="font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 6px; line-height: 1.45;">
+                Conecta tu Account API Key de <strong>developer.polotab.com</strong> para enviar cada orden pagada directo a tu caja/KDS de PoloTab y sincronizar productos agotados.
+              </p>
+              <label style="font-size: 10px; font-weight: 800; color: var(--red); display: block; margin-top: 12px;">RESTAURANT ID (POLOTAB)</label>
+              <input type="text" id="int-polotab-rest" placeholder="Ej. rest_soho_saltillo_01" class="input-field">
+              <label style="font-size: 10px; font-weight: 800; color: var(--red); display: block; margin-top: 10px;">ACCOUNT API KEY</label>
+              <input type="password" id="int-polotab-key" placeholder="pt_live_••••••••••••••••" class="input-field">
+              <button class="btn btn-ink btn-sm" style="width: 100%; margin-top: 12px;" onclick="saveIntegrationConfig()">GUARDAR CONFIGURACIÓN POLOTAB</button>
+            </div>
+
+            <div class="soho-card-flat" style="border-color: var(--ink);">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 class="brand-heading" style="font-size: 20px;">STRIPE / MERCADO PAGO</h3>
+                <span class="tag tag-soft" id="paygate-status-tag">MODO PRUEBA ACTIVO</span>
+              </div>
+              <p style="font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 6px; line-height: 1.45;">
+                Elige tu pasarela principal para cobros en línea (Pick-Up y Programados) con depósito hacia tu cuenta <strong>Santander</strong>.
+              </p>
+              <label style="font-size: 10px; font-weight: 800; color: var(--red); display: block; margin-top: 12px;">PASARELA PREFERIDA</label>
+              <select id="int-pay-provider" class="input-field">
+                <option value="stripe">Stripe México (Apple Pay + Depósito automático Santander)</option>
+                <option value="mercadopago">Mercado Pago México (SPEI gratis a Santander)</option>
+              </select>
+              <label style="font-size: 10px; font-weight: 800; color: var(--red); display: block; margin-top: 10px;">PUBLIC KEY / META PIXEL ID (OPCIONAL)</label>
+              <input type="text" id="int-pay-key" placeholder="pk_live_... o ID de Pixel" class="input-field">
+              <button class="btn btn-red btn-sm" style="width: 100%; margin-top: 12px;" onclick="saveIntegrationConfig()">GUARDAR PASARELA</button>
+            </div>
+          </div>
+        </div>
+
+      </main>
     </div>
   </section>
 
@@ -1940,9 +2414,37 @@
       authMode: 'login',
       checkoutPickupMode: 'now',
       checkoutPaymentMethod: 'card',
+      activeBaristaTab: 'kds',
+      activeAdminTab: 'overview',
+      kdsFilter: 'active',
+      posCategory: 'all',
+      posSizeIdx: 0,
+      posPayMethod: 'TARJETA TERMINAL',
+      posTicket: [],
+      invFilter: 'all',
+      baristaClockedIn: true,
+      baristaClockTime: '09:00 AM',
+      cashDrawerStart: 1500,
+      cashExpenses: [
+        { id: 1, concept: 'Bolsas de hielo cristal (OXXO)', amount: 140, time: '10:15 AM' }
+      ],
+      wasteTotalMxn: 65,
+      paymentTotals: {
+        onlineCard: 2450,
+        appleGoogle: 1120,
+        posTerminal: 860,
+        cash: 420
+      },
+      hourlySales: [
+        { h: '7a', v: 210 }, { h: '8a', v: 480 }, { h: '9a', v: 590 }, { h: '10a', v: 420 },
+        { h: '11a', v: 360 }, { h: '12p', v: 310 }, { h: '1p', v: 280 }, { h: '2p', v: 240 },
+        { h: '3p', v: 290 }, { h: '4p', v: 490 }, { h: '5p', v: 640 }, { h: '6p', v: 320 },
+        { h: '7p', v: 150 }, { h: '8p', v: 70 }
+      ],
       orders: [
-        { id: 1042, customerName: 'Ana García', itemsText: 'VERY STRAWBERRY [MED 16oz · ICED · SPECIAL: AVENA]', total: 130, points: 1, status: 'En preparación', time: 'Hace 3 min', paid: true, paymentRef: 'PAY-40291', pickupLabel: 'PICK-UP AHORA' },
-        { id: 1041, customerName: 'Carlos Mendoza', itemsText: 'ËINSPANNER [POCKET 12oz · ICED · LECHE ENTERA] + PASTRY [CALENTAR EN HORNO]', total: 180, points: 2, status: 'Listo', time: 'Hace 15 min', paid: true, paymentRef: 'PAY-40184', pickupLabel: 'PROGRAMADO · HOY 04:30 PM' }
+        { id: 1042, customerName: 'Ana García', itemsText: 'VERY STRAWBERRY [MED 16oz · ICED · SPECIAL: AVENA]', total: 130, points: 1, status: 'Pendiente', time: 'Hace 2 min', waitMins: 2, paid: true, paymentRef: 'PAY-40291', paymentMethod: 'APPLE PAY', pickupLabel: 'PICK-UP AHORA' },
+        { id: 1041, customerName: 'Valeria Torres', itemsText: 'PISTACHIO [BAGGY 20oz · LIGHT ICE · LECHE ENTERA] + COOKIE [CALENTAR]', total: 210, points: 2, status: 'En preparación', time: 'Hace 6 min', waitMins: 6, paid: true, paymentRef: 'PAY-40215', paymentMethod: 'TARJETA •••• 4242', pickupLabel: 'PROGRAMADO · HOY 04:30 PM' },
+        { id: 1040, customerName: 'Carlos Mendoza', itemsText: 'ËINSPANNER [POCKET 12oz · ICED · LECHE ENTERA] + PASTRY [CALENTAR]', total: 180, points: 2, status: 'Listo', time: 'Hace 15 min', waitMins: 4, paid: true, paymentRef: 'PAY-40184', paymentMethod: 'TARJETA TERMINAL', pickupLabel: 'PICK-UP AHORA' }
       ]
     };
 
@@ -2243,11 +2745,51 @@
       showToast('Todo el inventario fue reabastecido al 100%.');
     }
 
-    function renderInventoryCards(containerId) {
+    function logInventoryWaste(stockId) {
+      const st = getStockItem(stockId);
+      if (!st || st.count <= 0) return;
+      st.count = Math.max(0, st.count - 1);
+      state.wasteTotalMxn += 28;
+      saveCustomAssets();
+      renderAll();
+      showToast(`Merma registrada: -1 ${st.name} ($28 MXN costo est.)`);
+    }
+
+    function setInvFilter(flt) {
+      state.invFilter = flt;
+      const map = {
+        all: 'inv-flt-all',
+        critical: 'inv-flt-critical',
+        'Bases Matcha': 'inv-flt-matcha',
+        'Cold Foams': 'inv-flt-foams',
+        'Food / Bakery': 'inv-flt-food'
+      };
+      Object.entries(map).forEach(([key, id]) => {
+        const b = document.getElementById(id);
+        if (b) b.classList.toggle('btn-red', key === flt);
+      });
+      renderInventoryCards('admin-stock-grid', true);
+    }
+
+    function renderInventoryCards(containerId, applyFilter) {
       const el = document.getElementById(containerId);
       if (!el) return;
 
-      el.innerHTML = INVENTORY_ITEMS.map(st => {
+      let list = INVENTORY_ITEMS;
+      if (applyFilter && state.invFilter !== 'all') {
+        if (state.invFilter === 'critical') {
+          list = INVENTORY_ITEMS.filter(s => s.count <= s.lowAt);
+        } else {
+          list = INVENTORY_ITEMS.filter(s => s.group === state.invFilter);
+        }
+      }
+
+      if (list.length === 0) {
+        el.innerHTML = `<div class="soho-card-flat" style="grid-column: 1 / -1; text-align: center; font-weight: 800; color: var(--muted);">Sin insumos en esta categoría o filtro.</div>`;
+        return;
+      }
+
+      el.innerHTML = list.map(st => {
         const isOut = st.count <= 0;
         const isLow = st.count > 0 && st.count <= st.lowAt;
         const pct = Math.min(100, Math.round((st.count / st.max) * 100));
@@ -2256,11 +2798,11 @@
 
         let tagCls = 'tag';
         let label = 'DISPONIBLE';
-        if (isOut) { tagCls = 'tag-ink'; label = 'AGOTADO'; }
-        else if (isLow) { tagCls = 'tag-red'; label = 'POR ACABARSE'; }
+        if (isOut) { tagCls = 'tag-ink'; label = '86 · AGOTADO'; }
+        else if (isLow) { tagCls = 'tag-red'; label = 'CRÍTICO'; }
 
         return `
-          <div style="background: ${isOut ? 'var(--red-soft)' : 'var(--bg)'}; border: var(--border-red); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div style="background: ${isOut ? 'var(--red-soft)' : 'var(--surface)'}; border: 2px solid ${isOut ? 'var(--red)' : 'var(--ink)'}; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
               <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
                 <span style="font-family: var(--font-mono); font-size: 9px; color: var(--muted);">${st.group.toUpperCase()}</span>
@@ -2270,19 +2812,19 @@
               <div style="font-family: var(--font-display); font-size: 22px; color: var(--red); margin-top: 3px;">
                 ${st.count} <span style="font-family: var(--font-sans); font-size: 11px; color: var(--muted); font-weight: 700;">/ ${st.max} ${st.unit}</span>
               </div>
-              <div class="progress-track" style="height: 7px; border-color: var(--red); background: var(--surface);">
+              <div class="progress-track" style="height: 7px; border-color: var(--ink); background: var(--bg);">
                 <div class="progress-fill" style="width: ${pct}%; background: ${isOut ? 'var(--ink)' : 'var(--red)'};"></div>
               </div>
               <div style="font-size: 10px; color: var(--muted); margin-top: 8px; font-weight: 700; line-height: 1.35;">
-                ${affected.length > 0 ? `Conecta con: <strong style="color: var(--ink);">${affected.join(', ')}</strong>` : 'Opción Add On / Leche en personalizador'}
+                ${affected.length > 0 ? `Bloquea en menú: <strong style="color: var(--ink);">${affected.join(', ')}</strong>` : 'Opción Add On / Leche en personalizador'}
               </div>
             </div>
-            <div style="display: flex; gap: 5px; margin-top: 12px;">
-              <button class="btn btn-sm" style="flex: 1; padding: 5px 6px;" onclick="adjustStockCount('${st.id}', -1)">-1</button>
-              <button class="btn btn-sm" style="flex: 1; padding: 5px 6px;" onclick="adjustStockCount('${st.id}', 5)">+5</button>
+            <div style="display: flex; gap: 4px; margin-top: 12px; flex-wrap: wrap;">
+              <button class="btn btn-sm" style="flex: 1; padding: 5px 5px;" onclick="logInventoryWaste('${st.id}')">MERMA</button>
+              <button class="btn btn-sm" style="flex: 0.8; padding: 5px 5px;" onclick="adjustStockCount('${st.id}', 5)">+5</button>
               ${isOut
-                ? `<button class="btn btn-sm btn-red" style="flex: 1.5; padding: 5px 6px;" onclick="adjustStockCount('${st.id}', 'full')">RELLENAR</button>`
-                : `<button class="btn btn-sm btn-soft" style="flex: 1.5; padding: 5px 6px;" onclick="adjustStockCount('${st.id}', 'zero')">AGOTAR</button>`
+                ? `<button class="btn btn-sm btn-red" style="flex: 1.4; padding: 5px 5px;" onclick="adjustStockCount('${st.id}', 'full')">RELLENAR</button>`
+                : `<button class="btn btn-sm btn-ink" style="flex: 1.4; padding: 5px 5px;" onclick="adjustStockCount('${st.id}', 'zero')">86 AGOTAR</button>`
               }
             </div>
           </div>
@@ -2736,6 +3278,9 @@
         state.salesToday += total;
         state.ordersToday += 1;
         state.pointsToday += earnedPoints;
+        if (method === 'card') state.paymentTotals.onlineCard += total;
+        else state.paymentTotals.appleGoogle += total;
+        state.hourlySales[10].v += total;
 
         const orderId = state.nextOrderNum++;
         state.orders.unshift({
@@ -2744,8 +3289,9 @@
           itemsText: itemsSummary,
           total,
           points: earnedPoints,
-          status: 'En preparación',
+          status: 'Pendiente',
           time: 'Justo ahora',
+          waitMins: 1,
           paid: true,
           paymentRef,
           paymentMethod: methodDisplay,
@@ -3094,40 +3640,282 @@
         `).join('');
     }
 
-    function renderBarista() {
-      const validOrders = state.orders.filter(o => o.paid === true || o.isLoyaltyRedemption === true);
-      const pending = validOrders.filter(o => o.status !== 'Listo');
-      const badge = document.getElementById('barista-pending-badge');
-      if (badge) badge.textContent = `${pending.length} EN PREPARACIÓN`;
+    // =========================================================================
+    // 8B. ESTACIÓN BARISTA: KDS, CAJA RÁPIDA POS, 86 Y CHECADOR DE TURNO
+    // =========================================================================
+    function switchBaristaTab(tab) {
+      state.activeBaristaTab = tab;
+      ['kds', 'pos', '86', 'loyalty'].forEach(t => {
+        const panel = document.getElementById(`barista-tab-${t}`);
+        const nav = document.getElementById(`bnav-${t}`);
+        if (panel) panel.style.display = (t === tab ? 'block' : 'none');
+        if (nav) nav.classList.toggle('active', t === tab);
+      });
+      renderBarista();
+    }
 
-      const queueEl = document.getElementById('barista-orders-queue');
-      if (queueEl) {
-        queueEl.innerHTML = validOrders.map(o => `
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px; background: ${o.status === 'Listo' ? 'var(--bg)' : 'var(--red-soft)'}; border: var(--border-red); border-radius: 14px; gap: 12px; flex-wrap: wrap;">
-            <div style="flex: 1;">
-              <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                <span style="font-weight: 900; font-size: 15px; color: var(--red);">ORDEN #${o.id} · ${o.customerName}</span>
-                <span class="tag ${o.status === 'Listo' ? '' : 'tag-red'}">${o.status}</span>
-                <span class="tag tag-ink">${o.paid !== false ? 'PAGADO' : 'CANJE'}${o.paymentRef ? ' · ' + o.paymentRef : ''}</span>
-                ${o.pickupLabel ? `<span class="tag tag-soft">${o.pickupLabel}</span>` : ''}
-              </div>
-              <div style="font-size: 13px; font-weight: 800; margin-top: 6px; color: var(--ink);">${o.itemsText}</div>
-              <div style="font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 3px;">${o.time} · ${o.points >= 0 ? '+' + o.points : o.points} PTS</div>
-            </div>
+    function setKdsFilter(flt) {
+      state.kdsFilter = flt;
+      ['active', 'scheduled', 'done'].forEach(f => {
+        const btn = document.getElementById(`kds-filter-${f}`);
+        if (btn) btn.classList.toggle('btn-red', f === flt);
+      });
+      renderBarista();
+    }
+
+    function toggleBaristaClock() {
+      state.baristaClockedIn = !state.baristaClockedIn;
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+      state.baristaClockTime = timeStr;
+      renderAll();
+      showToast(state.baristaClockedIn ? `Entrada registrada (${timeStr})` : `Salida / Descanso registrado (${timeStr})`);
+    }
+
+    function advanceOrderStatus(orderId, nextStatus) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      o.status = nextStatus;
+      renderAll();
+      showToast(`Orden #${orderId} → ${nextStatus}`);
+    }
+
+    function setPosCategory(cat) {
+      state.posCategory = cat;
+      ['all', 'matcha', 'coffee', 'lemonade', 'food'].forEach(c => {
+        const b = document.getElementById(`pos-cat-${c}`);
+        if (b) b.classList.toggle('btn-red', c === cat);
+      });
+      renderBaristaPos();
+    }
+
+    function setPosSize(idx) {
+      state.posSizeIdx = idx;
+      [0, 1, 2].forEach(i => {
+        const b = document.getElementById(`pos-sz-${i}`);
+        if (b) b.classList.toggle('btn-red', i === idx);
+      });
+    }
+
+    function setPosPayMethod(method) {
+      state.posPayMethod = method;
+      document.getElementById('pos-pay-card').classList.toggle('active', method === 'TARJETA TERMINAL');
+      document.getElementById('pos-pay-cash').classList.toggle('active', method === 'EFECTIVO CAJA');
+      document.getElementById('pos-pay-spei').classList.toggle('active', method === 'TRANSFERENCIA');
+    }
+
+    function addPosQuickItem(itemId) {
+      const p = MENU_ITEMS.find(x => x.id === itemId);
+      if (!p) return;
+      const st = getProductStockStatus(p);
+      if (!st.available) { showToast(`${p.name} está en 86 / Agotado.`); return; }
+      const isFood = p.category === 'food';
+      const sz = CUSTOM_SIZES[state.posSizeIdx];
+      const finalPrice = isFood ? p.price : (p.price + sz.extra);
+      state.posTicket.push({
+        id: p.id,
+        name: p.name,
+        sizeLabel: isFood ? 'FRESHLY BAKED' : sz.short,
+        price: finalPrice,
+        reqStock: [...(p.reqStock || [])]
+      });
+      renderBaristaPos();
+    }
+
+    function removePosTicketItem(idx) {
+      state.posTicket.splice(idx, 1);
+      renderBaristaPos();
+    }
+
+    function clearPosTicket() {
+      state.posTicket = [];
+      renderBaristaPos();
+    }
+
+    function chargePosTicket() {
+      if (state.posTicket.length === 0) { showToast('Toca al menos una bebida o pastry para cobrar.'); return; }
+
+      const custId = document.getElementById('pos-customer-select').value;
+      const customer = state.customers.find(c => c.id === custId);
+      const total = state.posTicket.reduce((s, i) => s + i.price, 0);
+      const pts = state.posTicket.length;
+      const itemsText = state.posTicket.map(i => `${i.name} [${i.sizeLabel}]`).join(' + ');
+      const payRef = 'CAJA-' + Math.floor(10000 + Math.random() * 90000);
+
+      // Descontar stock
+      state.posTicket.forEach(item => {
+        (item.reqStock || []).forEach(stId => {
+          const inv = getStockItem(stId);
+          if (inv && inv.count > 0) inv.count -= 1;
+        });
+      });
+
+      if (customer) {
+        customer.points += pts;
+        customer.visits += 1;
+        customer.spent += total;
+      }
+
+      state.salesToday += total;
+      state.ordersToday += 1;
+      state.pointsToday += pts;
+      if (state.posPayMethod === 'EFECTIVO CAJA') state.paymentTotals.cash += total;
+      else state.paymentTotals.posTerminal += total;
+      state.hourlySales[10].v += total;
+
+      const orderId = state.nextOrderNum++;
+      state.orders.unshift({
+        id: orderId,
+        customerName: customer ? customer.name : 'Cliente Mostrador',
+        itemsText,
+        total,
+        points: customer ? pts : 0,
+        status: 'Pendiente',
+        time: 'Justo ahora',
+        waitMins: 1,
+        paid: true,
+        paymentRef: payRef,
+        paymentMethod: state.posPayMethod,
+        pickupLabel: 'EN BARRA'
+      });
+
+      state.posTicket = [];
+      saveCustomAssets();
+      renderAll();
+      switchBaristaTab('kds');
+      showToast(`Cobro ${payRef} confirmado ($${total} MXN). Orden #${orderId} en KDS.`);
+    }
+
+    function renderBaristaPos() {
+      const grid = document.getElementById('pos-products-grid');
+      if (!grid) return;
+
+      const items = state.posCategory === 'all' ? MENU_ITEMS : MENU_ITEMS.filter(i => i.category === state.posCategory);
+      grid.innerHTML = items.map(item => {
+        const st = getProductStockStatus(item);
+        return `
+          <button type="button" class="pos-tile" ${!st.available ? 'disabled' : ''} onclick="addPosQuickItem('${item.id}')">
             <div>
-              ${o.status !== 'Listo'
-                ? `<button class="btn btn-red btn-sm" onclick="markOrderReady(${o.id})">MARCAR LISTA →</button>`
-                : `<span class="tag">ENTREGADO</span>`
-              }
+              <div style="font-family: var(--font-mono); font-size: 9px; color: var(--muted);">${item.category.toUpperCase()}</div>
+              <div style="font-size: 13px; font-weight: 900; color: var(--red); margin-top: 3px; line-height: 1.15;">${item.name}</div>
             </div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; width: 100%; margin-top: 8px;">
+              <strong style="font-size: 15px; color: var(--ink);">$${item.price}</strong>
+              <span style="font-family: var(--font-mono); font-size: 9px; color: ${st.available ? 'var(--muted)' : 'var(--red)'};">${st.available ? st.remaining + ' disp' : '86'}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const custSel = document.getElementById('pos-customer-select');
+      if (custSel) {
+        const prev = custSel.value;
+        custSel.innerHTML = `<option value="">Cliente Mostrador (Sin Loyalty)</option>` + state.customers.map(c => `<option value="${c.id}" ${c.id === prev ? 'selected' : ''}>${c.name} (${c.points}/10 PTS)</option>`).join('');
+      }
+
+      const ticketEl = document.getElementById('pos-ticket-items');
+      const totalEl = document.getElementById('pos-ticket-total');
+      if (state.posTicket.length === 0) {
+        ticketEl.innerHTML = `<div style="font-size: 12px; color: var(--muted); font-weight: 600; text-align: center; padding: 14px 0;">Toca bebidas de la izquierda para armar el cobro.</div>`;
+        totalEl.textContent = '$0 MXN';
+      } else {
+        const total = state.posTicket.reduce((s, i) => s + i.price, 0);
+        totalEl.textContent = `$${total} MXN`;
+        ticketEl.innerHTML = state.posTicket.map((it, idx) => `
+          <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg); border: 1.5px solid var(--ink); border-radius: 10px; padding: 7px 10px; gap: 6px;">
+            <div>
+              <div style="font-size: 12px; font-weight: 800; color: var(--red);">${it.name}</div>
+              <div style="font-size: 10px; font-weight: 700; color: var(--muted);">${it.sizeLabel} · $${it.price}</div>
+            </div>
+            <button type="button" onclick="removePosTicketItem(${idx})" style="background:none;border:none;font-weight:900;color:var(--ink);cursor:pointer;font-size:11px;">X</button>
           </div>
         `).join('');
       }
+    }
+
+    function renderBarista() {
+      const validOrders = state.orders.filter(o => o.paid === true || o.isLoyaltyRedemption === true);
+      const activeOrders = validOrders.filter(o => o.status !== 'Listo' && o.status !== 'Entregada');
+      const lowCount = INVENTORY_ITEMS.filter(s => s.count <= s.lowAt).length;
+
+      const badge = document.getElementById('barista-pending-badge');
+      if (badge) badge.textContent = activeOrders.length;
+      const navPending = document.getElementById('barista-nav-pending-count');
+      if (navPending) navPending.textContent = activeOrders.length;
+      const navLow = document.getElementById('barista-nav-low-count');
+      if (navLow) navLow.textContent = lowCount;
+
+      const clockBtn = document.getElementById('barista-clock-btn');
+      const shiftMeta = document.getElementById('barista-shift-meta');
+      if (clockBtn) clockBtn.textContent = state.baristaClockedIn ? `TURNO ACTIVO · ${state.baristaClockTime}` : `FUERA DE TURNO · ${state.baristaClockTime}`;
+      if (shiftMeta) shiftMeta.textContent = state.baristaClockedIn ? `Daniel M. · En turno (${state.baristaClockTime})` : `Daniel M. · En descanso`;
+
+      let filtered = validOrders;
+      if (state.kdsFilter === 'active') {
+        filtered = validOrders.filter(o => o.status !== 'Listo' && o.status !== 'Entregada');
+      } else if (state.kdsFilter === 'scheduled') {
+        filtered = validOrders.filter(o => (o.pickupLabel || '').includes('PROGRAMADO'));
+      } else {
+        filtered = validOrders.filter(o => o.status === 'Listo' || o.status === 'Entregada');
+      }
+
+      const queueEl = document.getElementById('barista-orders-queue');
+      if (queueEl) {
+        if (filtered.length === 0) {
+          queueEl.innerHTML = `<div class="soho-card-flat" style="grid-column: 1 / -1; text-align: center; padding: 36px; font-weight: 800; color: var(--muted);">Sin comandas en esta vista.</div>`;
+        } else {
+          queueEl.innerHTML = filtered.map(o => {
+            const isPrep = o.status === 'En preparación';
+            const isReady = o.status === 'Listo' || o.status === 'Entregada';
+            const isLate = !isReady && (o.waitMins || 1) >= 5;
+            const cls = isReady ? 'ready' : (isPrep ? 'prep' : '');
+
+            return `
+              <div class="kds-ticket ${cls}">
+                <div class="kds-ticket-head">
+                  <div>
+                    <div style="font-family: var(--font-mono); font-size: 11px; opacity: 0.9;">#${o.id} · ${o.pickupLabel || 'PICK-UP'}</div>
+                    <div style="font-size: 16px; font-weight: 900; margin-top: 2px;">${o.customerName}</div>
+                  </div>
+                  <div style="text-align: right;">
+                    <span class="tag" style="background: ${isLate ? '#FFF' : 'rgba(255,255,255,0.2)'}; color: ${isLate ? 'var(--red)' : '#FFF'}; border-color: #FFF;">
+                      ${isReady ? o.status.toUpperCase() : (o.waitMins || 1) + ' MIN'}
+                    </span>
+                  </div>
+                </div>
+                <div class="kds-ticket-body">
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <span class="tag tag-ink">${o.paid ? 'PAGADO' : 'CANJE'}${o.paymentRef ? ' · ' + o.paymentRef : ''}</span>
+                    ${o.paymentMethod ? `<span class="tag tag-soft">${o.paymentMethod}</span>` : ''}
+                  </div>
+                  <div style="font-size: 14px; font-weight: 900; color: var(--ink); line-height: 1.4; padding: 8px 10px; background: var(--bg); border-radius: 10px; border: 1.5px dashed var(--ink);">
+                    ${o.itemsText}
+                  </div>
+                  <div style="display: flex; gap: 6px; margin-top: 4px;">
+                    ${o.status === 'Pendiente'
+                      ? `<button class="btn btn-ink btn-sm" style="width: 100%;" onclick="advanceOrderStatus(${o.id}, 'En preparación')">EMPEZAR PREPARACIÓN →</button>`
+                      : (o.status === 'En preparación'
+                        ? `<button class="btn btn-red btn-sm" style="width: 100%;" onclick="advanceOrderStatus(${o.id}, 'Listo')">BEBIDA LISTA (PICK-UP) →</button>`
+                        : (o.status === 'Listo'
+                          ? `<button class="btn btn-sm" style="width: 100%;" onclick="advanceOrderStatus(${o.id}, 'Entregada')">MARCAR ENTREGADA</button>`
+                          : `<span class="tag" style="width: 100%; justify-content: center;">ENTREGADA AL CLIENTE</span>`
+                        )
+                      )
+                    }
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      renderBaristaPos();
 
       const sel = document.getElementById('barista-customer-lookup');
       if (sel) {
         const cur = sel.value || state.activeCustomerId;
-        sel.innerHTML = state.customers.map(c => `<option value="${c.id}" ${c.id === cur ? 'selected' : ''}>${c.name} (${c.id}) — ${c.points} PTS</option>`).join('');
+        sel.innerHTML = state.customers.map(c => `<option value="${c.id}" ${c.id === cur ? 'selected' : ''}>${c.name} (${c.id}) — ${c.points}/10 PTS</option>`).join('');
         renderBaristaCustomerCard();
       }
 
@@ -3145,7 +3933,7 @@
         `).join('');
       }
 
-      renderInventoryCards('barista-stock-grid');
+      renderInventoryCards('barista-stock-grid', false);
     }
 
     function renderBaristaCustomerCard() {
@@ -3199,13 +3987,202 @@
 
     function dismissStockAlert() { state.stockAlertMessage = ''; renderAll(); }
 
+    // =========================================================================
+    // 8C. DASHBOARD ADMIN HQ (SQUARE ANALYTICS + POLOTAB Z-REPORT + CSV)
+    // =========================================================================
+    function switchAdminTab(tab) {
+      state.activeAdminTab = tab;
+      ['overview', 'corte', 'inventory', 'orders', 'catalog', 'crm', 'integrations'].forEach(t => {
+        const panel = document.getElementById(`admin-tab-${t}`);
+        const nav = document.getElementById(`anav-${t}`);
+        if (panel) panel.style.display = (t === tab ? 'block' : 'none');
+        if (nav) nav.classList.toggle('active', t === tab);
+      });
+      renderAdmin();
+    }
+
+    function addCashExpense() {
+      const conceptEl = document.getElementById('expense-concept');
+      const amountEl = document.getElementById('expense-amount');
+      const concept = conceptEl.value.trim();
+      const amount = parseFloat(amountEl.value);
+      if (!concept || !amount || amount <= 0) {
+        showToast('Ingresa un concepto y monto válido para la salida de caja.');
+        return;
+      }
+      const time = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+      state.cashExpenses.unshift({ id: Date.now(), concept, amount, time });
+      conceptEl.value = '';
+      amountEl.value = '';
+      renderAdmin();
+      showToast(`Salida de caja registrada: -$${amount} MXN`);
+    }
+
+    function exportShiftCsv() {
+      const rows = [
+        ['ORDEN', 'CLIENTE', 'DETALLE', 'MODALIDAD', 'FOLIO_PAGO', 'METODO', 'TOTAL_MXN', 'LOYALTY_PTS', 'ESTADO'],
+        ...state.orders.map(o => [
+          '#' + o.id,
+          o.customerName,
+          '"' + (o.itemsText || '').replace(/"/g, '""') + '"',
+          o.pickupLabel || 'PICK-UP',
+          o.paymentRef || 'CANJE',
+          o.paymentMethod || 'LOYALTY',
+          o.total,
+          o.points,
+          o.status
+        ])
+      ];
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SOHO-Saltillo-Corte-Z-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Corte Z descargado en formato CSV (Excel).');
+    }
+
+    function saveIntegrationConfig() {
+      const restId = document.getElementById('int-polotab-rest').value.trim();
+      const ptKey = document.getElementById('int-polotab-key').value.trim();
+      const provider = document.getElementById('int-pay-provider').value;
+      const payKey = document.getElementById('int-pay-key').value.trim();
+      try {
+        localStorage.setItem('soho_integrations_v1', JSON.stringify({ restId, ptKeySet: !!ptKey, provider, payKey }));
+      } catch (e) {}
+      if (restId || ptKey) {
+        document.getElementById('polotab-status-tag').textContent = 'LLAVES GUARDADAS';
+        document.getElementById('polotab-status-tag').className = 'tag tag-red';
+      }
+      if (payKey) {
+        document.getElementById('paygate-status-tag').textContent = provider.toUpperCase() + ' CONFIGURADO';
+        document.getElementById('paygate-status-tag').className = 'tag tag-red';
+      }
+      showToast('Configuración de integraciones guardada.');
+    }
+
     function renderAdmin() {
       document.getElementById('admin-kpi-sales').textContent = `$${state.salesToday.toLocaleString()}`;
       document.getElementById('admin-kpi-orders').textContent = state.ordersToday;
       document.getElementById('admin-kpi-points').textContent = state.pointsToday.toLocaleString();
 
+      const avgTicket = state.ordersToday > 0 ? Math.round(state.salesToday / state.ordersToday) : 0;
+      const avgEl = document.getElementById('admin-kpi-avg');
+      if (avgEl) avgEl.textContent = `$${avgTicket}`;
+
+      const estProfit = Math.round(state.salesToday * 0.68);
+      const marginEl = document.getElementById('admin-kpi-margin');
+      if (marginEl) marginEl.textContent = `Margen Est. 68% ($${estProfit.toLocaleString()})`;
+
       const lowOrOutCount = INVENTORY_ITEMS.filter(s => s.count <= s.lowAt).length;
       document.getElementById('admin-kpi-lowstock').textContent = lowOrOutCount;
+      const navLowBadge = document.getElementById('admin-nav-low-badge');
+      if (navLowBadge) navLowBadge.textContent = lowOrOutCount;
+      const wasteLbl = document.getElementById('admin-kpi-waste-lbl');
+      if (wasteLbl) wasteLbl.textContent = `Merma hoy: $${state.wasteTotalMxn} MXN`;
+
+      const baristaStatusPill = document.getElementById('admin-barista-status-pill');
+      if (baristaStatusPill) baristaStatusPill.textContent = state.baristaClockedIn ? `Barista: En turno (${state.baristaClockTime})` : `Barista: Descanso`;
+
+      // Gráfica Ventas por Hora (Square style)
+      const chartEl = document.getElementById('admin-hourly-chart');
+      if (chartEl) {
+        const maxV = Math.max(...state.hourlySales.map(x => x.v), 100);
+        const peakObj = state.hourlySales.reduce((a, b) => (b.v > a.v ? b : a), state.hourlySales[0]);
+        const peakTag = document.getElementById('admin-peak-hour-tag');
+        if (peakTag) peakTag.textContent = `PICO: ${peakObj.h.toUpperCase()} ($${peakObj.v})`;
+
+        chartEl.innerHTML = state.hourlySales.map(col => {
+          const pct = Math.max(8, Math.round((col.v / maxV) * 100));
+          const isPeak = col.h === peakObj.h;
+          return `
+            <div class="hourly-col" title="${col.h}: $${col.v} MXN">
+              <div class="hourly-bar ${isPeak ? 'peak' : ''}" style="height: ${pct}%;"></div>
+              <div class="hourly-lbl">${col.h}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Desglose por Método de Pago
+      const payEl = document.getElementById('admin-payment-breakdown');
+      if (payEl) {
+        const pt = state.paymentTotals;
+        const sumPay = pt.onlineCard + pt.appleGoogle + pt.posTerminal + pt.cash || 1;
+        const rows = [
+          { lbl: 'Tarjeta Online (Web Pick-Up)', val: pt.onlineCard },
+          { lbl: 'Apple Pay / Google Pay', val: pt.appleGoogle },
+          { lbl: 'Terminal Tarjeta Barra', val: pt.posTerminal },
+          { lbl: 'Efectivo en Caja', val: pt.cash }
+        ];
+        payEl.innerHTML = rows.map(r => {
+          const p = Math.round((r.val / sumPay) * 100);
+          return `
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 800;">
+                <span>${r.lbl}</span>
+                <span style="color: var(--red);">$${r.val.toLocaleString()} (${p}%)</span>
+              </div>
+              <div class="progress-track" style="height: 6px; border-color: var(--ink); background: var(--bg); margin-top: 4px;">
+                <div class="progress-fill" style="width: ${p}%; background: var(--red);"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Top Bebidas
+      const topEl = document.getElementById('admin-top-products');
+      if (topEl) {
+        const tops = [
+          { name: 'VERY STRAWBERRY (MATCHA)', qty: 14, rev: '$1,580' },
+          { name: 'ËINSPANNER (SIGNATURE FOAM)', qty: 11, rev: '$1,240' },
+          { name: 'PISTACHIO MATCHA', qty: 9, rev: '$1,035' },
+          { name: 'YUZU SPECIAL LEMONADE', qty: 8, rev: '$720' }
+        ];
+        topEl.innerHTML = tops.map((t, idx) => `
+          <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; padding: 5px 8px; background: var(--bg); border-radius: 8px;">
+            <span>0${idx + 1} · ${t.name}</span>
+            <span style="color: var(--red);">${t.qty} uds · ${t.rev}</span>
+          </div>
+        `).join('');
+      }
+
+      // Corte de Caja (Z-Report)
+      const zEl = document.getElementById('admin-zreport-rows');
+      if (zEl) {
+        const totalExpenses = state.cashExpenses.reduce((s, e) => s + e.amount, 0);
+        const expectedCash = state.cashDrawerStart + state.paymentTotals.cash - totalExpenses;
+        const digitalTotal = state.paymentTotals.onlineCard + state.paymentTotals.appleGoogle + state.paymentTotals.posTerminal;
+        const zRows = [
+          { lbl: 'Fondo Inicial de Caja', val: `$${state.cashDrawerStart.toLocaleString()} MXN` },
+          { lbl: '+ Ventas en Efectivo', val: `$${state.paymentTotals.cash.toLocaleString()} MXN` },
+          { lbl: '- Salidas / Gastos de Caja', val: `-$${totalExpenses.toLocaleString()} MXN`, red: true },
+          { lbl: '= EFECTIVO ESPERADO EN GAVETA', val: `$${expectedCash.toLocaleString()} MXN`, bold: true },
+          { lbl: 'Ventas Digitales (Tarjeta / Apple / Terminal → Banco)', val: `$${digitalTotal.toLocaleString()} MXN` },
+          { lbl: 'Merma Reportada en Turno', val: `-$${state.wasteTotalMxn} MXN`, red: true }
+        ];
+        zEl.innerHTML = zRows.map(r => `
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: ${r.bold ? '10px 12px' : '6px 0'}; background: ${r.bold ? 'var(--red-soft)' : 'transparent'}; border-radius: 10px; border-bottom: ${r.bold ? '2px solid var(--red)' : '1px dashed rgba(20,20,20,0.18)'}; font-size: ${r.bold ? '14px' : '13px'}; font-weight: ${r.bold ? '900' : '700'};">
+            <span>${r.lbl}</span>
+            <span style="color: ${r.red || r.bold ? 'var(--red)' : 'var(--ink)'};">${r.val}</span>
+          </div>
+        `).join('');
+      }
+
+      const expEl = document.getElementById('admin-expenses-list');
+      if (expEl) {
+        expEl.innerHTML = state.cashExpenses.map(e => `
+          <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; padding: 8px 10px; background: var(--bg); border-radius: 8px; border: 1px solid var(--ink);">
+            <span>${e.concept} (${e.time})</span>
+            <strong style="color: var(--red);">-$${e.amount} MXN</strong>
+          </div>
+        `).join('');
+      }
 
       const alertBanner = document.getElementById('admin-stock-alert-banner');
       if (alertBanner) {
@@ -3219,26 +4196,26 @@
 
       const validAdminOrders = state.orders.filter(o => o.paid === true || o.isLoyaltyRedemption === true);
       document.getElementById('admin-orders-list').innerHTML = validAdminOrders.map(o => `
-        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg); border: 1.5px solid var(--red); border-radius: 12px; gap: 10px; flex-wrap: wrap;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--surface); border: 2px solid var(--ink); border-radius: 12px; gap: 10px; flex-wrap: wrap;">
           <div style="flex: 1;">
             <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
               <strong style="color: var(--red); font-size: 14px;">#${o.id} · ${o.customerName}</strong>
-              <span class="tag ${o.status === 'Listo' ? '' : 'tag-red'}">${o.status}</span>
+              <span class="tag ${o.status === 'Listo' || o.status === 'Entregada' ? '' : 'tag-red'}">${o.status}</span>
               <span class="tag tag-ink">${o.paid !== false ? 'PAGADO' : 'CANJE'}${o.paymentRef ? ' · ' + o.paymentRef : ''}</span>
               ${o.pickupLabel ? `<span class="tag tag-soft">${o.pickupLabel}</span>` : ''}
             </div>
             <div style="font-size: 12px; font-weight: 700; margin-top: 4px;">${o.itemsText}</div>
-            <div style="font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px;">$${o.total} MXN · ${o.points >= 0 ? '+' + o.points : o.points} PTS</div>
+            <div style="font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px;">$${o.total} MXN · ${o.paymentMethod || 'LOYALTY'} · ${o.points >= 0 ? '+' + o.points : o.points} PTS</div>
           </div>
-          ${o.status !== 'Listo' ? `<button class="btn btn-sm btn-red" onclick="markOrderReady(${o.id})">LISTO</button>` : ''}
+          ${o.status !== 'Listo' && o.status !== 'Entregada' ? `<button class="btn btn-sm btn-red" onclick="markOrderReady(${o.id})">LISTO</button>` : ''}
         </div>
       `).join('');
 
       document.getElementById('admin-customers-list').innerHTML = state.customers.map(c => `
-        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg); border: 1.5px solid var(--red); border-radius: 12px; gap: 10px; flex-wrap: wrap;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--surface); border: 2px solid var(--ink); border-radius: 12px; gap: 10px; flex-wrap: wrap;">
           <div>
             <div style="font-weight: 800; font-size: 15px;">${c.name} <span style="font-family: var(--font-mono); font-size: 10px; color: var(--muted);">(${c.id})</span></div>
-            <div style="font-size: 11px; color: var(--muted); font-weight: 700;">Compras: ${c.visits} · Gastado: $${c.spent}</div>
+            <div style="font-size: 11px; color: var(--muted); font-weight: 700;">${c.email} · Visitas: ${c.visits} · Gastado: $${c.spent}</div>
           </div>
           <div style="display: flex; align-items: center; gap: 8px;">
             <span class="tag tag-red">${c.points} / 10 PTS</span>
@@ -3247,7 +4224,7 @@
         </div>
       `).join('');
 
-      renderInventoryCards('admin-stock-grid');
+      renderInventoryCards('admin-stock-grid', true);
     }
 
     function markOrderReady(orderId) {
@@ -3338,6 +4315,9 @@
       state.salesToday += p.price;
       state.ordersToday += 1;
       state.pointsToday += 1;
+      if (payMethod.includes('EFECTIVO')) state.paymentTotals.cash += p.price;
+      else state.paymentTotals.posTerminal += p.price;
+      state.hourlySales[10].v += p.price;
       state.orders.unshift({
         id: state.nextOrderNum++,
         customerName: c.name,
@@ -3348,6 +4328,7 @@
         time: 'Justo ahora',
         paid: true,
         paymentRef: posRef,
+        paymentMethod: payMethod,
         pickupLabel: 'EN BARRA'
       });
 
