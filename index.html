@@ -2742,6 +2742,60 @@
       `;
     }
 
+    // DIBUJITO DE GALLETA SOHO (MISMO ESTILO LINE-ART GRUESO QUE LOS VASOS)
+    function buildSohoCookieSvg(redOnLight, heightPx) {
+      const col = redOnLight ? '#E51B1F' : '#FFFFFF';
+      return `
+        <svg height="${heightPx || 28}" viewBox="0 0 80 80" fill="none" style="display:block; width:auto; flex-shrink:0;" aria-label="Galleta SOHO">
+          <!-- Contorno de galleta con mordida estilizada -->
+          <path d="M 42 8 C 22 8 8 22 8 42 C 8 61 23 74 42 74 C 61 74 74 60 74 42 C 74 37 73 33 71 29 C 65 31 60 28 59 23 C 54 24 50 20 51 14 C 48 10 45 8 42 8 Z" stroke="${col}" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+          <!-- Chispas de chocolate chunky estilo SOHO -->
+          <circle cx="28" cy="28" r="4.5" fill="${col}"/>
+          <circle cx="24" cy="48" r="4" fill="${col}"/>
+          <circle cx="42" cy="40" r="5" fill="${col}"/>
+          <circle cx="56" cy="50" r="4.5" fill="${col}"/>
+          <circle cx="38" cy="59" r="3.8" fill="${col}"/>
+          <!-- Migajitas flotando cerca de la mordida -->
+          <circle cx="65" cy="14" r="2.4" fill="${col}"/>
+          <circle cx="72" cy="20" r="1.8" fill="${col}"/>
+        </svg>
+      `;
+    }
+
+    // DIBUJITO DE VASO SOHO MEDIANO CON ESTRELLITAS (PARA BEBIDA GRATIS 10 PTS)
+    function buildSohoSparkleCupSvg(redOnLight, heightPx) {
+      const strokeCol = redOnLight ? '#E51B1F' : '#FFFFFF';
+      const boxFill = redOnLight ? '#E51B1F' : '#FFFFFF';
+      const textFill = redOnLight ? '#FFFFFF' : '#E51B1F';
+      return `
+        <svg height="${heightPx || 34}" viewBox="0 0 112 114" fill="none" style="display:block; width:auto; flex-shrink:0;" aria-label="Vaso SOHO Mediano con Estrellitas">
+          <!-- Estrellita superior izquierda -->
+          <path d="M 15 14 L 17.5 21.5 L 25 24 L 17.5 26.5 L 15 34 L 12.5 26.5 L 5 24 L 12.5 21.5 Z" fill="${strokeCol}"/>
+          <!-- Estrellita superior derecha -->
+          <path d="M 97 10 L 99.5 18.5 L 108 21 L 99.5 23.5 L 97 32 L 94.5 23.5 L 86 21 L 94.5 18.5 Z" fill="${strokeCol}"/>
+          <!-- Estrellita inferior derecha -->
+          <path d="M 99 66 L 100.8 71.2 L 106 73 L 100.8 74.8 L 99 80 L 97.2 74.8 L 92 73 L 97.2 71.2 Z" fill="${strokeCol}"/>
+          <!-- Vaso SOHO Mediano centrado -->
+          <g transform="translate(14, 4)">
+            <path d="M13 22 H71 L64 89 C63 98 57 103 48 103 H36 C27 103 21 98 20 89 L13 22 Z" stroke="${strokeCol}" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M9 22 H75 L71 15 H56 L53 11 H43 L41 15 H13 L9 22 Z" stroke="${strokeCol}" stroke-width="4" stroke-linejoin="round"/>
+            <line x1="11" y1="22" x2="73" y2="22" stroke="${strokeCol}" stroke-width="4" stroke-linecap="round"/>
+            <g transform="translate(26, 42)">
+              <rect x="0" y="0" width="32" height="32" fill="${boxFill}"/>
+              <svg x="2.6" y="3.2" width="26.8" height="25.6" viewBox="0 0 218 190">
+                <path fill="${textFill}" fill-rule="evenodd" d="
+                  M 38 4 H 100 V 28 H 38 C 33 28 33 35 38 35 H 70 C 90 35 102 44 102 61 C 102 78 90 86 68 86 H 4 V 62 H 66 C 71 62 71 55 66 55 H 34 C 14 55 2 46 2 29 C 2 12 14 4 38 4 Z
+                  M 162 2 C 198 2 214 16 214 45 C 214 74 198 88 162 88 C 126 88 110 74 110 45 C 110 16 126 2 162 2 Z M 147 36 V 54 H 177 V 36 H 147 Z
+                  M 4 102 H 38 V 130 H 66 V 102 H 100 V 184 H 66 V 156 H 38 V 184 H 4 V 102 Z
+                  M 162 100 C 198 100 214 114 214 143 C 214 172 198 186 162 186 C 126 186 110 172 110 143 C 110 114 126 100 162 100 Z M 147 134 V 152 H 177 V 134 H 147 Z
+                "/>
+              </svg>
+            </g>
+          </g>
+        </svg>
+      `;
+    }
+
     function getActiveCustomer() {
       return state.customers.find(c => c.id === state.activeCustomerId) || state.customers[0];
     }
@@ -4014,7 +4068,7 @@
       const tier = c.points >= 10 ? 'FREE DRINK READY' : (c.points >= 5 ? 'TREAT UNLOCKED' : 'LOYALTY');
       document.getElementById('card-tier-tag').innerHTML = `<span class="soho-word">SOHO</span> ${tier}`;
 
-      // Renderizar cuadrícula visual de 10 sellos de la Loyalty Card
+      // Renderizar cuadrícula visual de 10 sellos de la Loyalty Card (5 = Galleta SOHO, 10 = Vaso Mediano + Estrellitas)
       const stampsGrid = document.getElementById('loyalty-stamps-grid');
       if (stampsGrid) {
         const filledCount = Math.min(10, c.points);
@@ -4022,11 +4076,21 @@
         for (let i = 1; i <= 10; i++) {
           const isFilled = i <= filledCount;
           const isMilestone = (i === 5 || i === 10);
-          const subLabel = i === 5 ? 'TREAT' : (i === 10 ? 'DRINK' : '');
+          let inner = `<span>${i}</span>`;
+          if (i === 5) {
+            inner = `
+              ${buildSohoCookieSvg(isFilled, 25)}
+              <span class="loyalty-stamp-sub">5 · TREAT</span>
+            `;
+          } else if (i === 10) {
+            inner = `
+              ${buildSohoSparkleCupSvg(isFilled, 28)}
+              <span class="loyalty-stamp-sub">10 · FREE</span>
+            `;
+          }
           html += `
             <div class="loyalty-stamp ${isFilled ? 'filled' : ''} ${isMilestone ? 'milestone' : ''}">
-              <span>${i}</span>
-              ${subLabel ? `<span class="loyalty-stamp-sub">${subLabel}</span>` : ''}
+              ${inner}
             </div>
           `;
         }
@@ -4044,8 +4108,14 @@
 
       const treatBtn = document.getElementById('btn-redeem-treat');
       const drinkBtn = document.getElementById('btn-redeem-free');
-      if (treatBtn) treatBtn.style.opacity = c.points >= 5 ? '1' : '0.6';
-      if (drinkBtn) drinkBtn.style.opacity = c.points >= 10 ? '1' : '0.6';
+      if (treatBtn) {
+        treatBtn.style.opacity = c.points >= 5 ? '1' : '0.6';
+        treatBtn.innerHTML = `${buildSohoCookieSvg(true, 20)} <span>CANJEAR GALLETA / TREAT GRATIS (5 PTS)</span>`;
+      }
+      if (drinkBtn) {
+        drinkBtn.style.opacity = c.points >= 10 ? '1' : '0.6';
+        drinkBtn.innerHTML = `${buildSohoSparkleCupSvg(false, 24)} <span>CANJEAR BEBIDA GRATIS + EXTRAS (10 PTS)</span>`;
+      }
 
       const histEl = document.getElementById('client-history-list');
       const myOrders = state.orders.filter(o => o.customerName === c.name);
