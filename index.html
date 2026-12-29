@@ -977,6 +977,42 @@
       cursor: not-allowed;
       box-shadow: none;
     }
+
+    /* FINANCE SPREADSHEET TABLE (HOJA DE CÁLCULO INGRESOS / EGRESOS MXN) */
+    .sheet-table-wrap {
+      overflow-x: auto;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .sheet-table th {
+      background: var(--ink);
+      color: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-align: left;
+      padding: 10px 12px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .sheet-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(20, 20, 20, 0.12);
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .sheet-table tr:last-child td {
+      border-bottom: none;
+    }
+    .sheet-table tr:hover td {
+      background: var(--bg);
+    }
   </style>
 </head>
 <body>
@@ -1129,6 +1165,19 @@
 
           <!-- SECCIÓN A: MENÚ OFICIAL SOHO (SIN FOTOS, FORMATO EDITORIAL COMO EL PDF) -->
           <div id="client-sec-menu">
+            <!-- BANNER MODO HORA PICO (ALFRED COFFEE THROTTLE) -->
+            <div id="client-rush-banner" class="soho-card-flat" style="display: none; background: var(--ink); color: var(--surface); border-color: var(--red); margin-bottom: 14px; padding: 14px 18px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                <div>
+                  <span class="tag tag-red">HORA PICO EN BARRA</span>
+                  <div style="font-size: 13px; font-weight: 800; margin-top: 6px;">Pick-Up inmediato pausado 15 min por alta demanda en Saltillo. Puedes programar tu pedido para más tarde.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BANNER SECRET DROP DEL DÍA (COMMUNITY GOODS / ALFRED VIBE) -->
+            <div id="client-drop-banner" class="soho-card" style="display: none; background: var(--red); color: var(--surface); border-color: var(--ink); box-shadow: 5px 5px 0px var(--ink); margin-bottom: 16px; padding: 18px 20px;"></div>
+
             <!-- Filtros rápidos -->
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
               <span class="tag tag-soft">TOCA CUALQUIER BEBIDA O FOOD PARA PERSONALIZAR</span>
@@ -1479,39 +1528,46 @@
     </nav>
 
     <div class="ops-shell">
-      <!-- SIDEBAR ADMIN (ESTILO SQUARE DASHBOARD / POLOTAB) -->
+      <!-- SIDEBAR ADMIN (SOHO OS 100% PROPIO — PESOS MXN) -->
       <aside class="ops-sidebar">
-        <div class="ops-sidebar-label">ANALÍTICA & FINANZAS</div>
+        <div class="ops-sidebar-label">ANALÍTICA & FINANZAS (MXN)</div>
         <button class="ops-nav-btn active" id="anav-overview" onclick="switchAdminTab('overview')">
           <span>Resumen & Ventas</span>
+        </button>
+        <button class="ops-nav-btn" id="anav-finances" onclick="switchAdminTab('finances')">
+          <span>Ingresos & Egresos</span>
+          <span style="font-family: var(--font-mono); font-size: 10px;">MXN</span>
         </button>
         <button class="ops-nav-btn" id="anav-corte" onclick="switchAdminTab('corte')">
           <span>Corte de Caja (Z)</span>
         </button>
 
-        <div class="ops-sidebar-label">OPERACIÓN & MENÚ</div>
+        <div class="ops-sidebar-label">RECETAS & INVENTARIO</div>
         <button class="ops-nav-btn" id="anav-inventory" onclick="switchAdminTab('inventory')">
-          <span>Inventario & Merma</span>
+          <span>Stock, Restock & Merma</span>
           <span class="tag tag-red" id="admin-nav-low-badge" style="font-size: 9px; padding: 2px 7px;">0</span>
+        </button>
+        <button class="ops-nav-btn" id="anav-recipes" onclick="switchAdminTab('recipes')">
+          <span>Recetas & Costeo (g/ml)</span>
         </button>
         <button class="ops-nav-btn" id="anav-orders" onclick="switchAdminTab('orders')">
           <span>Órdenes Pagadas</span>
         </button>
+
+        <div class="ops-sidebar-label">MARCA & COMUNIDAD</div>
         <button class="ops-nav-btn" id="anav-catalog" onclick="switchAdminTab('catalog')">
           <span>Menú, Deals & Events</span>
         </button>
-
-        <div class="ops-sidebar-label">COMUNIDAD & TECH</div>
         <button class="ops-nav-btn" id="anav-crm" onclick="switchAdminTab('crm')">
           <span>CRM & Loyalty</span>
         </button>
-        <button class="ops-nav-btn" id="anav-integrations" onclick="switchAdminTab('integrations')">
-          <span>PoloTab & Pagos</span>
+        <button class="ops-nav-btn" id="anav-community" onclick="switchAdminTab('community')">
+          <span>Drops, Rush & Pagos</span>
         </button>
 
         <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.14);">
-          <div style="font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.55);">SUCURSAL</div>
-          <div style="font-size: 12px; font-weight: 800; margin-top: 4px;">SOHO SALTILLO, COAH.</div>
+          <div style="font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.55);">SISTEMA PROPIO</div>
+          <div style="font-size: 12px; font-weight: 800; margin-top: 4px;">SOHO OS · SALTILLO</div>
           <div style="font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 2px;" id="admin-barista-status-pill">Barista: En turno</div>
         </div>
       </aside>
@@ -1528,45 +1584,48 @@
           <button class="btn btn-sm btn-red" onclick="dismissStockAlert()">ENTERADO</button>
         </div>
 
-        <!-- TAB 1: RESUMEN & ANALYTICS (SQUARE SALES OVERVIEW) -->
+        <!-- TAB 1: RESUMEN & ANALYTICS -->
         <div id="admin-tab-overview">
           <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
             <div>
-              <span class="tag tag-soft">SQUARE x POLOTAB ANALYTICS · SALTILLO</span>
+              <span class="tag tag-soft">SOHO OS ANALYTICS · SALTILLO (MXN)</span>
               <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">RESUMEN EJECUTIVO DE HOY</h1>
             </div>
-            <button class="btn btn-sm btn-red" onclick="exportShiftCsv()">EXPORTAR REPORTE CSV ↓</button>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn btn-sm" onclick="switchAdminTab('finances')">HOJA INGRESOS / EGRESOS</button>
+              <button class="btn btn-sm btn-red" onclick="exportShiftCsv()">EXPORTAR VENTAS CSV ↓</button>
+            </div>
           </div>
 
           <div class="kpi-grid-4" style="margin-bottom: 20px;">
             <div class="kpi-tile accent">
-              <div class="kpi-label">VENTAS BRUTAS HOY</div>
+              <div class="kpi-label">VENTAS BRUTAS HOY (MXN)</div>
               <div class="kpi-value" id="admin-kpi-sales">$4,850</div>
-              <div class="kpi-delta" id="admin-kpi-margin">Margen Est.: 68% ($3,298)</div>
+              <div class="kpi-delta" id="admin-kpi-margin">Utilidad Neta Est.: $0 MXN</div>
             </div>
             <div class="kpi-tile">
-              <div class="kpi-label">TICKET PROMEDIO</div>
+              <div class="kpi-label">TICKET PROMEDIO (MXN)</div>
               <div class="kpi-value" style="color: var(--red);" id="admin-kpi-avg">$115</div>
               <div class="kpi-delta" style="color: var(--muted);"><span id="admin-kpi-orders">42</span> órdenes pagadas</div>
             </div>
             <div class="kpi-tile">
               <div class="kpi-label">SELLOS LOYALTY HOY</div>
               <div class="kpi-value" style="color: var(--red);" id="admin-kpi-points">48</div>
-              <div class="kpi-delta" style="color: var(--muted);">Retención clientes activos</div>
+              <div class="kpi-delta" style="color: var(--muted);">Propinas turno: <strong id="admin-kpi-tips">$340 MXN</strong></div>
             </div>
             <div class="kpi-tile" style="background: var(--red-soft); border-color: var(--red);">
-              <div class="kpi-label" style="color: var(--red);">ALERTAS STOCK / MERMA</div>
+              <div class="kpi-label" style="color: var(--red);">INSUMOS PARA RESTOCK</div>
               <div class="kpi-value" style="color: var(--red);" id="admin-kpi-lowstock">0</div>
               <div class="kpi-delta" style="color: var(--red);" id="admin-kpi-waste-lbl">Merma hoy: $0 MXN</div>
             </div>
           </div>
 
-          <!-- GRÁFICA VENTAS POR HORA + MIX DE PAGOS & CATEGORÍAS -->
+          <!-- GRÁFICA VENTAS POR HORA + MIX DE PAGOS & TOP BEBIDAS -->
           <div style="display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; margin-bottom: 20px;" class="admin-charts-row">
             <div class="soho-card-flat" style="border-color: var(--ink);">
               <div style="display: flex; justify-content: space-between; align-items: center;">
                 <div>
-                  <span class="tag tag-soft">VENTAS POR HORA</span>
+                  <span class="tag tag-soft">VENTAS POR HORA (MXN)</span>
                   <h3 class="brand-heading" style="font-size: 18px; margin-top: 4px;">CURVA DEL DÍA (7AM — 9PM)</h3>
                 </div>
                 <span class="tag tag-ink" id="admin-peak-hour-tag">PICO: 5:00 PM</span>
@@ -1575,7 +1634,7 @@
             </div>
 
             <div class="soho-card-flat" style="border-color: var(--ink);">
-              <span class="tag tag-soft">DESGLOSE FINANCIERO</span>
+              <span class="tag tag-soft">DESGLOSE FINANCIERO (MXN)</span>
               <h3 class="brand-heading" style="font-size: 18px; margin-top: 4px; margin-bottom: 12px;">MÉTODOS DE PAGO & TOP MIX</h3>
               <div id="admin-payment-breakdown" style="display: flex; flex-direction: column; gap: 10px;"></div>
               <div style="border-top: 1.5px dashed rgba(20,20,20,0.2); margin-top: 14px; padding-top: 12px;">
@@ -1586,59 +1645,189 @@
           </div>
         </div>
 
-        <!-- TAB 2: CORTE DE CAJA / Z-REPORT (POLOTAB & SQUARE SHIFTS) -->
+        <!-- TAB 2: HOJA DE CÁLCULO INGRESOS, EGRESOS & GASTOS (P&L EN MXN) -->
+        <div id="admin-tab-finances" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+            <div>
+              <span class="tag tag-red">HOJA DE CÁLCULO PROPIA · 100% PESOS MXN</span>
+              <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">INGRESOS, EGRESOS & GASTOS</h1>
+            </div>
+            <button class="btn btn-sm btn-red" onclick="exportFinanceSheetCsv()">DESCARGAR HOJA EN EXCEL (CSV) ↓</button>
+          </div>
+
+          <div class="kpi-grid-4" style="margin-bottom: 18px;">
+            <div class="kpi-tile">
+              <div class="kpi-label">INGRESOS TOTALES</div>
+              <div class="kpi-value" style="color: var(--ink);" id="fin-kpi-income">$0</div>
+              <div class="kpi-delta" style="color: var(--muted);">Ventas + Ingresos extra MXN</div>
+            </div>
+            <div class="kpi-tile" style="background: var(--red-soft); border-color: var(--red);">
+              <div class="kpi-label" style="color: var(--red);">EGRESOS & GASTOS</div>
+              <div class="kpi-value" style="color: var(--red);" id="fin-kpi-expenses">$0</div>
+              <div class="kpi-delta" style="color: var(--red);">Insumos, renta, nómina, servicios</div>
+            </div>
+            <div class="kpi-tile accent">
+              <div class="kpi-label">UTILIDAD NETA (MXN)</div>
+              <div class="kpi-value" id="fin-kpi-net">$0</div>
+              <div class="kpi-delta" id="fin-kpi-margin-pct">Margen Neto: 0%</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">COSTO RECETAS (COGS)</div>
+              <div class="kpi-value" style="color: var(--ink);" id="fin-kpi-cogs">$0</div>
+              <div class="kpi-delta" style="color: var(--muted);">Consumo real en g / ml / vasos</div>
+            </div>
+          </div>
+
+          <!-- FORMULARIO RÁPIDO PARA CAPTURAR INGRESO O GASTO -->
+          <div class="soho-card-flat" style="border-color: var(--ink); margin-bottom: 18px;">
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--red); font-weight: 700; margin-bottom: 10px;">+ AGREGAR MOVIMIENTO A LA HOJA DE CÁLCULO</div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end;">
+              <div>
+                <label style="font-size: 10px; font-weight: 800; color: var(--muted);">TIPO</label>
+                <select id="fin-type" class="input-field" style="padding: 8px 10px; font-size: 13px;">
+                  <option value="EGRESO">EGRESO / GASTO (-)</option>
+                  <option value="INGRESO">INGRESO (+)</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size: 10px; font-weight: 800; color: var(--muted);">CATEGORÍA</label>
+                <select id="fin-cat" class="input-field" style="padding: 8px 10px; font-size: 13px;">
+                  <option value="Insumos & Proveedores">Insumos & Proveedores</option>
+                  <option value="Empaques & Vasos">Empaques & Vasos</option>
+                  <option value="Nómina Baristas">Nómina Baristas</option>
+                  <option value="Renta Local Saltillo">Renta Local Saltillo</option>
+                  <option value="Luz / Agua / Internet">Luz / Agua / Internet</option>
+                  <option value="Marketing & Eventos">Marketing & Eventos</option>
+                  <option value="Ventas Barra / Web">Ventas Barra / Web</option>
+                  <option value="Catering / Evento Privado">Catering / Evento Privado</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size: 10px; font-weight: 800; color: var(--muted);">CONCEPTO</label>
+                <input type="text" id="fin-concept" placeholder="Ej. Lote Matcha Japón 1kg" class="input-field" style="padding: 8px 10px; font-size: 13px;">
+              </div>
+              <div>
+                <label style="font-size: 10px; font-weight: 800; color: var(--muted);">MONTO ($ MXN)</label>
+                <input type="number" id="fin-amount" placeholder="850" class="input-field" style="padding: 8px 10px; font-size: 13px;">
+              </div>
+              <button class="btn btn-red btn-sm" style="height: 40px;" onclick="addLedgerEntry()">+ REGISTRAR</button>
+            </div>
+          </div>
+
+          <!-- TABLA ESTILO EXCEL / GOOGLE SHEETS -->
+          <div class="sheet-table-wrap">
+            <table class="sheet-table">
+              <thead>
+                <tr>
+                  <th>FECHA / HORA</th>
+                  <th>TIPO</th>
+                  <th>CATEGORÍA</th>
+                  <th>CONCEPTO</th>
+                  <th>MÉTODO</th>
+                  <th style="text-align: right;">MONTO (MXN)</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="fin-ledger-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: CORTE DE CAJA / Z-REPORT -->
         <div id="admin-tab-corte" style="display: none;">
           <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
             <div>
-              <span class="tag tag-ink">SQUARE SHIFTS x POLOTAB Z-REPORT</span>
-              <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">CORTE DE CAJA & TURNO</h1>
+              <span class="tag tag-ink">SOHO OS · ARQUEO DIARIO EN PESOS MXN</span>
+              <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">CORTE DE CAJA & PROPINAS</h1>
             </div>
             <button class="btn btn-red btn-sm" onclick="exportShiftCsv()">DESCARGAR CORTE Z (CSV) ↓</button>
           </div>
 
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px;">
             <div class="soho-card" style="border-color: var(--ink); box-shadow: 4px 4px 0px var(--ink);">
-              <h3 class="brand-heading" style="font-size: 20px; margin-bottom: 14px;">ARQUEO EN VIVO</h3>
+              <h3 class="brand-heading" style="font-size: 20px; margin-bottom: 14px;">ARQUEO EN VIVO (MXN)</h3>
               <div id="admin-zreport-rows" style="display: flex; flex-direction: column; gap: 10px;"></div>
             </div>
 
             <div class="soho-card-flat" style="border-color: var(--ink);">
-              <h3 class="brand-heading" style="font-size: 20px; margin-bottom: 10px;">REGISTRAR GASTO / RETIRO DE CAJA</h3>
+              <h3 class="brand-heading" style="font-size: 20px; margin-bottom: 10px;">SALIDA DE CAJA & PROPINAS BARISTAS</h3>
               <p style="font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 12px;">
-                Ej. compra de hielo, fresas de emergencia o retiro parcial a caja fuerte. Se resta automáticamente del efectivo esperado.
+                Registra cualquier pago en efectivo de gaveta (también se guarda directo en tu Hoja de Ingresos y Egresos).
               </p>
               <div style="display: flex; flex-direction: column; gap: 10px;">
                 <input type="text" id="expense-concept" placeholder="Concepto (ej. Bolsas de hielo / Fresas)" class="input-field">
                 <input type="number" id="expense-amount" placeholder="Monto ($ MXN)" class="input-field">
-                <button class="btn btn-ink btn-sm" onclick="addCashExpense()">REGISTRAR SALIDA DE CAJA</button>
+                <button class="btn btn-ink btn-sm" onclick="addCashExpense()">REGISTRAR SALIDA DE GAVETA</button>
+              </div>
+              <div style="border-top: 1.5px dashed rgba(20,20,20,0.2); margin-top: 14px; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <div>
+                  <div style="font-family: var(--font-mono); font-size: 10px; color: var(--muted);">TIPS POOL DEL TURNO</div>
+                  <div style="font-size: 18px; font-weight: 900; color: var(--red);" id="zreport-tips-total">$340 MXN</div>
+                </div>
+                <button class="btn btn-soft btn-sm" onclick="addTipToPool()">+ AGREGAR PROPINA ($20)</button>
               </div>
               <div id="admin-expenses-list" style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px;"></div>
             </div>
           </div>
         </div>
 
-        <!-- TAB 3: INVENTARIO, COSTEO & MERMA (CONECTADO AL MENÚ) -->
+        <!-- TAB 4: INVENTARIO POR RECETA, RESTOCK INTELIGENTE & MERMA -->
         <div id="admin-tab-inventory" style="display: none;">
           <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
             <div>
-              <span class="tag tag-red">DESCUENTO AUTOMÁTICO POR RECETA + REGISTRO DE MERMA</span>
-              <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">INVENTARIO & MERMA</h1>
+              <span class="tag tag-red">BAJA AUTOMÁTICO EN GRAMOS / ML / PIEZAS POR RECETA</span>
+              <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">STOCK, RESTOCK & MERMA</h1>
             </div>
-            <button class="btn btn-sm btn-red" onclick="restockAllInventory()">REABASTECER TODO 100%</button>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn btn-sm btn-ink" onclick="copyRestockListForWhatsapp()">COPIAR PEDIDO PROVEEDOR (WHATSAPP)</button>
+              <button class="btn btn-sm btn-red" onclick="restockAllInventory()">APLICAR RESTOCK 100%</button>
+            </div>
           </div>
+
+          <!-- RESUMEN INTELIGENTE DE RESTOCK EN MXN -->
+          <div id="admin-restock-summary" class="soho-card-flat" style="border-color: var(--ink); background: var(--surface); margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;"></div>
 
           <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
             <button class="btn btn-sm btn-red" id="inv-flt-all" onclick="setInvFilter('all')">TODOS</button>
-            <button class="btn btn-sm" id="inv-flt-critical" onclick="setInvFilter('critical')">CRÍTICOS / AGOTADOS</button>
-            <button class="btn btn-sm" id="inv-flt-matcha" onclick="setInvFilter('Bases Matcha')">MATCHA</button>
-            <button class="btn btn-sm" id="inv-flt-foams" onclick="setInvFilter('Cold Foams')">COLD FOAMS</button>
-            <button class="btn btn-sm" id="inv-flt-food" onclick="setInvFilter('Food / Bakery')">FOOD</button>
+            <button class="btn btn-sm" id="inv-flt-critical" onclick="setInvFilter('critical')">PEDIR RESTOCK / 86</button>
+            <button class="btn btn-sm" id="inv-flt-matcha" onclick="setInvFilter('Bases Matcha')">MATCHA (g)</button>
+            <button class="btn btn-sm" id="inv-flt-foams" onclick="setInvFilter('Cold Foams')">COLD FOAMS (ml)</button>
+            <button class="btn btn-sm" id="inv-flt-milks" onclick="setInvFilter('Leches & Special Milk')">LECHES (ml)</button>
+            <button class="btn btn-sm" id="inv-flt-cups" onclick="setInvFilter('Vasos & Empaques')">VASOS (pzas)</button>
+            <button class="btn btn-sm" id="inv-flt-food" onclick="setInvFilter('Food / Bakery')">FOOD (pzas)</button>
           </div>
 
           <div id="admin-stock-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 14px;"></div>
         </div>
 
-        <!-- TAB 4: ÓRDENES PAGADAS EN VIVO -->
+        <!-- TAB 5: RECETAS & COSTEO AUTOMÁTICO (BOM EN GRAMOS / ML / MXN) -->
+        <div id="admin-tab-recipes" style="display: none;">
+          <div style="margin-bottom: 16px;">
+            <span class="tag tag-red">CADA VENTA DESCUENTA GRAMOS, ML Y VASO EXACTOS</span>
+            <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">RECETARIO & COSTEO (MXN)</h1>
+            <p style="font-size: 13px; color: var(--muted); font-weight: 600; margin-top: 4px;">
+              Calcula automáticamente el costo real por bebida en tamaño Pocket (12 oz), tu utilidad bruta en pesos MXN, tu margen % y cuántas bebidas alcanzas a preparar con el stock actual. En <strong>MED</strong> descuenta +30% de leche/base y en <strong>BAGGY</strong> +60%.
+            </p>
+          </div>
+          <div class="sheet-table-wrap">
+            <table class="sheet-table">
+              <thead>
+                <tr>
+                  <th>PRODUCTO</th>
+                  <th>RECETA BASE (POCKET 12oz)</th>
+                  <th style="text-align: right;">COSTO (MXN)</th>
+                  <th style="text-align: right;">PRECIO</th>
+                  <th style="text-align: right;">UTILIDAD</th>
+                  <th style="text-align: right;">MARGEN %</th>
+                  <th style="text-align: right;">ALCANZA PARA</th>
+                </tr>
+              </thead>
+              <tbody id="admin-recipes-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 6: ÓRDENES PAGADAS EN VIVO -->
         <div id="admin-tab-orders" style="display: none;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
             <div>
@@ -1650,14 +1839,14 @@
           <div id="admin-orders-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
         </div>
 
-        <!-- TAB 5: CATÁLOGO (MENÚ, DEALS, EVENTS, FUENTE) -->
+        <!-- TAB 7: CATÁLOGO (MENÚ, DEALS, EVENTS, FUENTE) -->
         <div id="admin-tab-catalog" style="display: none;">
           <h1 class="brand-heading" style="font-size: 30px; margin-bottom: 14px;">GESTIÓN DE MENÚ, DEALS & EVENTS</h1>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
             <div class="soho-card-flat" style="border-color: var(--ink);">
               <span class="tag tag-red">MENÚ OFICIAL</span>
               <h3 class="brand-heading" style="font-size: 20px; margin-top: 10px;">ALTA DE BEBIDA O FOOD</h3>
-              <p style="font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 6px;">Agrega bebidas de temporada o pastries conectados al stock automático.</p>
+              <p style="font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 6px;">Agrega bebidas de temporada o pastries conectados al descuento automático por receta.</p>
               <button class="btn btn-red btn-sm" style="width: 100%; margin-top: 14px;" onclick="openNewProductModal()">+ NUEVO PRODUCTO</button>
             </div>
             <div class="soho-card-flat" style="border-color: var(--ink);">
@@ -1675,7 +1864,7 @@
           </div>
         </div>
 
-        <!-- TAB 6: CRM CLIENTES & LOYALTY -->
+        <!-- TAB 8: CRM CLIENTES & LOYALTY -->
         <div id="admin-tab-crm" style="display: none;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
             <div>
@@ -1687,43 +1876,73 @@
           <div id="admin-customers-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
         </div>
 
-        <!-- TAB 7: INTEGRACIONES (POLOTAB POS + STRIPE / MERCADO PAGO) -->
-        <div id="admin-tab-integrations" style="display: none;">
-          <span class="tag tag-ink">CONECTORES LISTOS PARA PRODUCCIÓN</span>
-          <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px; margin-bottom: 16px;">POLOTAB POS & PASARELA DE PAGOS</h1>
+        <!-- TAB 9: COMMUNITY GOODS / ALFRED CONTROLS (DROPS, HORA PICO & PAGOS DIRECTOS) -->
+        <div id="admin-tab-community" style="display: none;">
+          <span class="tag tag-red">VIBES COMMUNITY GOODS & ALFRED COFFEE · 100% PROPIO</span>
+          <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px; margin-bottom: 16px;">DROPS, HORA PICO & PAGOS</h1>
 
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px;">
-            <div class="soho-card-flat" style="border-color: var(--ink);">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px;">
+            <!-- 1. SECRET MENU / LIMITED DROP -->
+            <div class="soho-card" style="border-color: var(--ink); box-shadow: 4px 4px 0px var(--ink);">
               <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h3 class="brand-heading" style="font-size: 20px;">POLOTAB POS API</h3>
-                <span class="tag tag-soft" id="polotab-status-tag">PENDIENTE DE LLAVES</span>
+                <span class="tag tag-red">LIMITED DROP DEL DÍA</span>
+                <span class="tag" id="admin-drop-status-tag">ACTIVO</span>
               </div>
+              <h3 class="brand-heading" style="font-size: 20px; margin-top: 10px;" id="admin-drop-name-preview">BANANA PUDDING MATCHA</h3>
               <p style="font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 6px; line-height: 1.45;">
-                Conecta tu Account API Key de <strong>developer.polotab.com</strong> para enviar cada orden pagada directo a tu caja/KDS de PoloTab y sincronizar productos agotados.
+                Estilo <strong>Community Goods</strong>: lanza una bebida secreta de edición limitada con contador de vasos reales en el menú del cliente para generar FOMO.
               </p>
-              <label style="font-size: 10px; font-weight: 800; color: var(--red); display: block; margin-top: 12px;">RESTAURANT ID (POLOTAB)</label>
-              <input type="text" id="int-polotab-rest" placeholder="Ej. rest_soho_saltillo_01" class="input-field">
-              <label style="font-size: 10px; font-weight: 800; color: var(--red); display: block; margin-top: 10px;">ACCOUNT API KEY</label>
-              <input type="password" id="int-polotab-key" placeholder="pt_live_••••••••••••••••" class="input-field">
-              <button class="btn btn-ink btn-sm" style="width: 100%; margin-top: 12px;" onclick="saveIntegrationConfig()">GUARDAR CONFIGURACIÓN POLOTAB</button>
+              <label style="font-size: 10px; font-weight: 800; color: var(--red); display: block; margin-top: 10px;">NOMBRE DEL DROP</label>
+              <input type="text" id="drop-name-input" value="BANANA PUDDING MATCHA" class="input-field">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
+                <div>
+                  <label style="font-size: 10px; font-weight: 800; color: var(--red);">PRECIO ($ MXN)</label>
+                  <input type="number" id="drop-price-input" value="120" class="input-field">
+                </div>
+                <div>
+                  <label style="font-size: 10px; font-weight: 800; color: var(--red);">VASOS DISPONIBLES</label>
+                  <input type="number" id="drop-qty-input" value="15" class="input-field">
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px; margin-top: 12px;">
+                <button class="btn btn-red btn-sm" style="flex: 1;" onclick="saveSecretDrop(true)">ACTIVAR / ACTUALIZAR DROP</button>
+                <button class="btn btn-sm" onclick="saveSecretDrop(false)">APAGAR</button>
+              </div>
             </div>
 
+            <!-- 2. MODO HORA PICO (ALFRED COFFEE ONLINE THROTTLE) -->
             <div class="soho-card-flat" style="border-color: var(--ink);">
               <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h3 class="brand-heading" style="font-size: 20px;">STRIPE / MERCADO PAGO</h3>
-                <span class="tag tag-soft" id="paygate-status-tag">MODO PRUEBA ACTIVO</span>
+                <span class="tag tag-ink">CONTROL DE FLUJO EN BARRA</span>
+                <span class="tag tag-soft" id="admin-rush-status-tag">NORMAL</span>
               </div>
+              <h3 class="brand-heading" style="font-size: 20px; margin-top: 10px;">MODO HORA PICO (PAUSA ONLINE)</h3>
               <p style="font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 6px; line-height: 1.45;">
-                Elige tu pasarela principal para cobros en línea (Pick-Up y Programados) con depósito hacia tu cuenta <strong>Santander</strong>.
+                Estilo <strong>Alfred Coffee</strong>: si tienes fila llena en el local de Saltillo, pausa temporalmente los Pick-Ups inmediatos por 15 min y redirige a Pedidos Programados para nunca saturar al barista.
               </p>
-              <label style="font-size: 10px; font-weight: 800; color: var(--red); display: block; margin-top: 12px;">PASARELA PREFERIDA</label>
+              <button class="btn btn-ink btn-sm" id="btn-toggle-rush-mode" style="width: 100%; margin-top: 16px;" onclick="toggleRushHourMode()">
+                ACTIVAR PAUSA HORA PICO (15 MIN)
+              </button>
+            </div>
+
+            <!-- 3. PASARELA DIRECTA SIN INTERMEDIARIOS (STRIPE / MERCADO PAGO -> SANTANDER) -->
+            <div class="soho-card-flat" style="border-color: var(--ink);">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="tag tag-soft">CERO RENTAS DE POS</span>
+                <span class="tag" id="paygate-status-tag">MODO PRUEBA</span>
+              </div>
+              <h3 class="brand-heading" style="font-size: 20px; margin-top: 10px;">COBRO DIRECTO A SANTANDER</h3>
+              <p style="font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 6px; line-height: 1.45;">
+                Tu sistema es 100% tuyo (sin rentas mensuales). Cuando actives tu cuenta de cobro, pega aquí tu Public Key para recibir pagos en <strong>pesos MXN</strong> directo a Santander.
+              </p>
+              <label style="font-size: 10px; font-weight: 800; color: var(--red); display: block; margin-top: 10px;">PASARELA DE COBRO</label>
               <select id="int-pay-provider" class="input-field">
                 <option value="stripe">Stripe México (Apple Pay + Depósito automático Santander)</option>
                 <option value="mercadopago">Mercado Pago México (SPEI gratis a Santander)</option>
               </select>
               <label style="font-size: 10px; font-weight: 800; color: var(--red); display: block; margin-top: 10px;">PUBLIC KEY / META PIXEL ID (OPCIONAL)</label>
-              <input type="text" id="int-pay-key" placeholder="pk_live_... o ID de Pixel" class="input-field">
-              <button class="btn btn-red btn-sm" style="width: 100%; margin-top: 12px;" onclick="saveIntegrationConfig()">GUARDAR PASARELA</button>
+              <input type="text" id="int-pay-key" placeholder="pk_live_... o ID de Meta Pixel" class="input-field">
+              <button class="btn btn-red btn-sm" style="width: 100%; margin-top: 12px;" onclick="saveIntegrationConfig()">GUARDAR CONFIGURACIÓN</button>
             </div>
           </div>
         </div>
@@ -2192,68 +2411,73 @@
 
   <script>
     // =========================================================================
-    // 1. MENÚ OFICIAL SOHO MATCHA BAR (EXACTO AL PDF) + STOCK CONECTADO
+    // 1. MENÚ OFICIAL SOHO + RECETAS EXACTAS EN GRAMOS / ML / PIEZAS (PESOS MXN)
     // =========================================================================
     const DEFAULT_MENU_ITEMS = [
       // MATCHA — IMPORTED FROM JAPAN!
-      { id: 'm1', category: 'matcha', name: 'MATCHA LATTE', desc: '(MATCHA)', price: 90, hasMilk: true, reqStock: ['matcha_jp'] },
-      { id: 'm2', category: 'matcha', name: 'ËINSPANNER', desc: '(SIGNATURE COLD FOAM + MATCHA)', price: 100, hasMilk: true, reqStock: ['matcha_jp', 'foam_signature'] },
-      { id: 'm3', category: 'matcha', name: 'BANANA CREAM', desc: '(BANANA COLD FOAM + MATCHA)', price: 100, hasMilk: true, reqStock: ['matcha_jp', 'foam_banana'] },
-      { id: 'm4', category: 'matcha', name: 'VERY STRAWBERRY', desc: '(STRAWBERRY COLD FOAM + MATCHA)', price: 100, hasMilk: true, reqStock: ['matcha_jp', 'foam_strawberry'] },
-      { id: 'm5', category: 'matcha', name: 'PISTACHIO', desc: '(PISTACHIO COLD FOAM + MATCHA)', price: 100, hasMilk: true, reqStock: ['matcha_jp', 'foam_pistachio'] },
-      { id: 'm6', category: 'matcha', name: 'BLUE MATCHA', desc: '(BANANA COLD FOAM + MATCHA)', price: 90, hasMilk: true, reqStock: ['blue_matcha', 'foam_banana'] },
-      { id: 'm7', category: 'matcha', name: 'MATCHA CLOUD', desc: '(COCONUT WATER + MATCHA)', price: 90, hasMilk: false, reqStock: ['matcha_jp', 'coconut_water'] },
-      { id: 'm8', category: 'matcha', name: 'MATCHA LEMONADE', desc: '(LEMONADE + HONEY + MINT SYRUP + MATCHA)', price: 100, hasMilk: false, reqStock: ['matcha_jp', 'lemonade_base', 'honey_mint'] },
+      { id: 'm1', category: 'matcha', name: 'MATCHA LATTE', desc: '(MATCHA)', price: 90, hasMilk: true, recipe: [{ id: 'matcha_jp', qty: 4 }, { id: 'milk_regular', qty: 180 }, { id: 'cup_pocket', qty: 1 }] },
+      { id: 'm2', category: 'matcha', name: 'ËINSPANNER', desc: '(SIGNATURE COLD FOAM + MATCHA)', price: 100, hasMilk: true, recipe: [{ id: 'matcha_jp', qty: 4 }, { id: 'foam_signature', qty: 60 }, { id: 'milk_regular', qty: 160 }, { id: 'cup_pocket', qty: 1 }] },
+      { id: 'm3', category: 'matcha', name: 'BANANA CREAM', desc: '(BANANA COLD FOAM + MATCHA)', price: 100, hasMilk: true, recipe: [{ id: 'matcha_jp', qty: 4 }, { id: 'foam_banana', qty: 60 }, { id: 'milk_regular', qty: 160 }, { id: 'cup_pocket', qty: 1 }] },
+      { id: 'm4', category: 'matcha', name: 'VERY STRAWBERRY', desc: '(STRAWBERRY COLD FOAM + MATCHA)', price: 100, hasMilk: true, recipe: [{ id: 'matcha_jp', qty: 4 }, { id: 'foam_strawberry', qty: 60 }, { id: 'milk_regular', qty: 160 }, { id: 'cup_pocket', qty: 1 }] },
+      { id: 'm5', category: 'matcha', name: 'PISTACHIO', desc: '(PISTACHIO COLD FOAM + MATCHA)', price: 100, hasMilk: true, recipe: [{ id: 'matcha_jp', qty: 4 }, { id: 'foam_pistachio', qty: 60 }, { id: 'milk_regular', qty: 160 }, { id: 'cup_pocket', qty: 1 }] },
+      { id: 'm6', category: 'matcha', name: 'BLUE MATCHA', desc: '(BANANA COLD FOAM + MATCHA)', price: 90, hasMilk: true, recipe: [{ id: 'blue_matcha', qty: 4 }, { id: 'foam_banana', qty: 60 }, { id: 'milk_regular', qty: 160 }, { id: 'cup_pocket', qty: 1 }] },
+      { id: 'm7', category: 'matcha', name: 'MATCHA CLOUD', desc: '(COCONUT WATER + MATCHA)', price: 90, hasMilk: false, recipe: [{ id: 'matcha_jp', qty: 4 }, { id: 'coconut_water', qty: 200 }, { id: 'cup_pocket', qty: 1 }] },
+      { id: 'm8', category: 'matcha', name: 'MATCHA LEMONADE', desc: '(LEMONADE + HONEY + MINT SYRUP + MATCHA)', price: 100, hasMilk: false, recipe: [{ id: 'matcha_jp', qty: 4 }, { id: 'lemonade_base', qty: 180 }, { id: 'honey_mint', qty: 25 }, { id: 'cup_pocket', qty: 1 }] },
 
       // COFFEE / MORE
-      { id: 'c1', category: 'coffee', name: 'AMERICANO', desc: '(CAFÉ + AGUA)', price: 55, hasMilk: false, reqStock: ['coffee_espresso'] },
-      { id: 'c2', category: 'coffee', name: 'LATTE', desc: '(CAFÉ + LECHE)', price: 70, hasMilk: true, reqStock: ['coffee_espresso'] },
-      { id: 'c3', category: 'coffee', name: 'HONEYBEE LATTE', desc: '(CAFÉ + LECHE + MIEL)', price: 80, hasMilk: true, reqStock: ['coffee_espresso', 'honey_mint'] },
-      { id: 'c4', category: 'coffee', name: 'CINNAMILK LATTE', desc: '(CAFÉ + LECHE + VAINILLA + CANELA EN POLVO)', price: 80, hasMilk: true, reqStock: ['coffee_espresso', 'syrup_vanilla', 'syrup_cinnamon'] },
-      { id: 'c5', category: 'coffee', name: 'CHAI LATTE', desc: '(CHAI ESPECIADO + LECHE)', price: 85, hasMilk: true, reqStock: ['chai_base'] },
+      { id: 'c1', category: 'coffee', name: 'AMERICANO', desc: '(CAFÉ + AGUA)', price: 55, hasMilk: false, recipe: [{ id: 'coffee_espresso', qty: 18 }, { id: 'cup_pocket', qty: 1 }] },
+      { id: 'c2', category: 'coffee', name: 'LATTE', desc: '(CAFÉ + LECHE)', price: 70, hasMilk: true, recipe: [{ id: 'coffee_espresso', qty: 18 }, { id: 'milk_regular', qty: 180 }, { id: 'cup_pocket', qty: 1 }] },
+      { id: 'c3', category: 'coffee', name: 'HONEYBEE LATTE', desc: '(CAFÉ + LECHE + MIEL)', price: 80, hasMilk: true, recipe: [{ id: 'coffee_espresso', qty: 18 }, { id: 'milk_regular', qty: 180 }, { id: 'honey_mint', qty: 20 }, { id: 'cup_pocket', qty: 1 }] },
+      { id: 'c4', category: 'coffee', name: 'CINNAMILK LATTE', desc: '(CAFÉ + LECHE + VAINILLA + CANELA EN POLVO)', price: 80, hasMilk: true, recipe: [{ id: 'coffee_espresso', qty: 18 }, { id: 'milk_regular', qty: 180 }, { id: 'syrup_vanilla', qty: 15 }, { id: 'syrup_cinnamon', qty: 10 }, { id: 'cup_pocket', qty: 1 }] },
+      { id: 'c5', category: 'coffee', name: 'CHAI LATTE', desc: '(CHAI ESPECIADO + LECHE)', price: 85, hasMilk: true, recipe: [{ id: 'chai_base', qty: 45 }, { id: 'milk_regular', qty: 180 }, { id: 'cup_pocket', qty: 1 }] },
 
       // LEMONADE
-      { id: 'l1', category: 'lemonade', name: 'YUZU LEMONADE', desc: '(YUZU + LIMONADA)', price: 70, hasMilk: false, reqStock: ['yuzu_base', 'lemonade_base'] },
-      { id: 'l2', category: 'lemonade', name: 'YUZU SPECIAL LEMONADE', desc: 'CHOOSE YOUR FAVORITE: FRESA O MARACUYÁ', price: 80, hasMilk: false, hasYuzuChoice: true, reqStock: ['yuzu_base', 'lemonade_base'] },
+      { id: 'l1', category: 'lemonade', name: 'YUZU LEMONADE', desc: '(YUZU + LIMONADA)', price: 70, hasMilk: false, recipe: [{ id: 'yuzu_base', qty: 30 }, { id: 'lemonade_base', qty: 180 }, { id: 'cup_pocket', qty: 1 }] },
+      { id: 'l2', category: 'lemonade', name: 'YUZU SPECIAL LEMONADE', desc: 'CHOOSE YOUR FAVORITE: FRESA O MARACUYÁ', price: 80, hasMilk: false, hasYuzuChoice: true, recipe: [{ id: 'yuzu_base', qty: 30 }, { id: 'lemonade_base', qty: 180 }, { id: 'foam_strawberry', qty: 25 }, { id: 'cup_pocket', qty: 1 }] },
 
       // FOOD — FRESHLY BAKED!
-      { id: 'f1', category: 'food', name: 'PASTRY', desc: 'FRESHLY BAKED!', price: 80, hasMilk: false, reqStock: ['food_pastry'] },
-      { id: 'f2', category: 'food', name: 'COOKIE', desc: 'FRESHLY BAKED!', price: 80, hasMilk: false, reqStock: ['food_cookie'] }
+      { id: 'f1', category: 'food', name: 'PASTRY', desc: 'FRESHLY BAKED!', price: 80, hasMilk: false, recipe: [{ id: 'food_pastry', qty: 1 }] },
+      { id: 'f2', category: 'food', name: 'COOKIE', desc: 'FRESHLY BAKED!', price: 80, hasMilk: false, recipe: [{ id: 'food_cookie', qty: 1 }] }
     ];
 
     const DEFAULT_INVENTORY = [
-      // Bases principales
-      { id: 'matcha_jp', name: 'Matcha Imported from Japan', group: 'Bases Matcha', count: 24, max: 30, lowAt: 6, unit: 'porciones' },
-      { id: 'blue_matcha', name: 'Blue Matcha (Butterfly Pea)', group: 'Bases Matcha', count: 12, max: 18, lowAt: 4, unit: 'porciones' },
-      { id: 'coffee_espresso', name: 'Café Espresso Especialidad', group: 'Coffee & Más', count: 28, max: 35, lowAt: 6, unit: 'shots' },
-      { id: 'chai_base', name: 'Concentrado Chai Latte', group: 'Coffee & Más', count: 14, max: 20, lowAt: 4, unit: 'porciones' },
-      { id: 'yuzu_base', name: 'Yuzu Concentrado', group: 'Lemonade', count: 15, max: 20, lowAt: 4, unit: 'porciones' },
-      { id: 'lemonade_base', name: 'Base Limonada Natural', group: 'Lemonade', count: 18, max: 25, lowAt: 5, unit: 'porciones' },
-      { id: 'coconut_water', name: 'Coconut Water', group: 'Bases Matcha', count: 10, max: 16, lowAt: 3, unit: 'porciones' },
-      { id: 'honey_mint', name: 'Miel & Mint Syrup', group: 'Jarabes', count: 14, max: 20, lowAt: 4, unit: 'porciones' },
+      // Bases principales (en gramos y ml reales con costo unitario en MXN)
+      { id: 'matcha_jp', name: 'Matcha Ceremonial Japón', group: 'Bases Matcha', count: 320, max: 500, lowAt: 80, unit: 'g', stepRestock: 100, unitCostMxn: 2.80 },
+      { id: 'blue_matcha', name: 'Blue Matcha Polvo', group: 'Bases Matcha', count: 90, max: 200, lowAt: 40, unit: 'g', stepRestock: 50, unitCostMxn: 2.10 },
+      { id: 'coffee_espresso', name: 'Café Grano Especialidad', group: 'Coffee & Más', count: 720, max: 1000, lowAt: 200, unit: 'g', stepRestock: 250, unitCostMxn: 0.55 },
+      { id: 'chai_base', name: 'Concentrado Chai', group: 'Coffee & Más', count: 800, max: 1500, lowAt: 250, unit: 'ml', stepRestock: 500, unitCostMxn: 0.14 },
+      { id: 'yuzu_base', name: 'Puré / Base Yuzu', group: 'Lemonade', count: 450, max: 1000, lowAt: 180, unit: 'ml', stepRestock: 250, unitCostMxn: 0.24 },
+      { id: 'lemonade_base', name: 'Base Limonada Natural', group: 'Lemonade', count: 3200, max: 5000, lowAt: 900, unit: 'ml', stepRestock: 1000, unitCostMxn: 0.04 },
+      { id: 'coconut_water', name: 'Coconut Water Natural', group: 'Bases Matcha', count: 1800, max: 4000, lowAt: 600, unit: 'ml', stepRestock: 1000, unitCostMxn: 0.07 },
+      { id: 'honey_mint', name: 'Miel & Mint Syrup', group: 'Jarabes', count: 420, max: 1000, lowAt: 150, unit: 'ml', stepRestock: 250, unitCostMxn: 0.14 },
 
-      // Foams oficiales (Add On +$10 y bebidas signature)
-      { id: 'foam_signature', name: 'Signature Cold Foam', group: 'Cold Foams', count: 14, max: 20, lowAt: 4, unit: 'porciones' },
-      { id: 'foam_banana', name: 'Banana Cold Foam', group: 'Cold Foams', count: 9, max: 16, lowAt: 4, unit: 'porciones' },
-      { id: 'foam_strawberry', name: 'Strawberry Cold Foam', group: 'Cold Foams', count: 8, max: 16, lowAt: 4, unit: 'porciones' },
-      { id: 'foam_pistachio', name: 'Pistacchio Cold Foam', group: 'Cold Foams', count: 6, max: 14, lowAt: 4, unit: 'porciones' },
-      { id: 'foam_lavender', name: 'Lavanda Cold Foam', group: 'Cold Foams', count: 8, max: 14, lowAt: 3, unit: 'porciones' },
+      // Cold Foams (ml)
+      { id: 'foam_signature', name: 'Signature Cold Foam', group: 'Cold Foams', count: 960, max: 1800, lowAt: 300, unit: 'ml', stepRestock: 600, unitCostMxn: 0.15 },
+      { id: 'foam_banana', name: 'Banana Cold Foam', group: 'Cold Foams', count: 600, max: 1500, lowAt: 300, unit: 'ml', stepRestock: 500, unitCostMxn: 0.16 },
+      { id: 'foam_strawberry', name: 'Strawberry Cold Foam', group: 'Cold Foams', count: 480, max: 1500, lowAt: 300, unit: 'ml', stepRestock: 500, unitCostMxn: 0.17 },
+      { id: 'foam_pistachio', name: 'Pistacchio Cold Foam', group: 'Cold Foams', count: 240, max: 1200, lowAt: 300, unit: 'ml', stepRestock: 500, unitCostMxn: 0.25 },
+      { id: 'foam_lavender', name: 'Lavanda Cold Foam', group: 'Cold Foams', count: 540, max: 1200, lowAt: 240, unit: 'ml', stepRestock: 400, unitCostMxn: 0.16 },
 
-      // Jarabes oficiales (Add On +$10)
-      { id: 'syrup_vanilla', name: 'Jarabe Vainilla', group: 'Jarabes', count: 14, max: 20, lowAt: 4, unit: 'shots' },
-      { id: 'syrup_caramel', name: 'Jarabe Caramelo', group: 'Jarabes', count: 12, max: 20, lowAt: 4, unit: 'shots' },
-      { id: 'syrup_cinnamon', name: 'Jarabe / Canela', group: 'Jarabes', count: 12, max: 20, lowAt: 4, unit: 'shots' },
-      { id: 'syrup_lavender_sf', name: 'Lavanda Sugar Free', group: 'Jarabes', count: 10, max: 16, lowAt: 3, unit: 'shots' },
+      // Jarabes (ml)
+      { id: 'syrup_vanilla', name: 'Jarabe Vainilla', group: 'Jarabes', count: 550, max: 1000, lowAt: 150, unit: 'ml', stepRestock: 250, unitCostMxn: 0.18 },
+      { id: 'syrup_caramel', name: 'Jarabe Caramelo', group: 'Jarabes', count: 480, max: 1000, lowAt: 150, unit: 'ml', stepRestock: 250, unitCostMxn: 0.18 },
+      { id: 'syrup_cinnamon', name: 'Jarabe / Canela', group: 'Jarabes', count: 460, max: 1000, lowAt: 150, unit: 'ml', stepRestock: 250, unitCostMxn: 0.16 },
+      { id: 'syrup_lavender_sf', name: 'Lavanda Sugar Free', group: 'Jarabes', count: 400, max: 1000, lowAt: 150, unit: 'ml', stepRestock: 250, unitCostMxn: 0.20 },
 
-      // Leches & Special Milk (+$15)
-      { id: 'milk_regular', name: 'Leche Entera / Deslactosada', group: 'Leches', count: 22, max: 30, lowAt: 5, unit: 'porciones' },
-      { id: 'milk_oat', name: 'Special Milk: Avena', group: 'Special Milk', count: 15, max: 24, lowAt: 5, unit: 'porciones' },
-      { id: 'milk_almond', name: 'Special Milk: Almendra', group: 'Special Milk', count: 10, max: 18, lowAt: 4, unit: 'porciones' },
-      { id: 'milk_coconut', name: 'Special Milk: Coco', group: 'Special Milk', count: 9, max: 16, lowAt: 3, unit: 'porciones' },
+      // Leches & Special Milks (ml)
+      { id: 'milk_regular', name: 'Leche Entera / Deslactosada', group: 'Leches & Special Milk', count: 4200, max: 8000, lowAt: 1200, unit: 'ml', stepRestock: 2000, unitCostMxn: 0.032 },
+      { id: 'milk_oat', name: 'Special Milk: Avena Barista', group: 'Leches & Special Milk', count: 2400, max: 6000, lowAt: 1000, unit: 'ml', stepRestock: 2000, unitCostMxn: 0.068 },
+      { id: 'milk_almond', name: 'Special Milk: Almendra', group: 'Leches & Special Milk', count: 1600, max: 4000, lowAt: 800, unit: 'ml', stepRestock: 1000, unitCostMxn: 0.062 },
+      { id: 'milk_coconut', name: 'Special Milk: Coco', group: 'Leches & Special Milk', count: 1500, max: 4000, lowAt: 800, unit: 'ml', stepRestock: 1000, unitCostMxn: 0.065 },
 
-      // Food — Freshly Baked!
-      { id: 'food_pastry', name: 'Pastry (Freshly Baked)', group: 'Food / Bakery', count: 6, max: 14, lowAt: 3, unit: 'piezas' },
-      { id: 'food_cookie', name: 'Cookie (Freshly Baked)', group: 'Food / Bakery', count: 8, max: 16, lowAt: 3, unit: 'piezas' }
+      // Vasos & Tapas por tamaño (pzas)
+      { id: 'cup_pocket', name: 'Vaso + Tapa POCKET (12oz)', group: 'Vasos & Empaques', count: 48, max: 100, lowAt: 15, unit: 'pzas', stepRestock: 50, unitCostMxn: 3.40 },
+      { id: 'cup_med', name: 'Vaso + Tapa MED (16oz)', group: 'Vasos & Empaques', count: 35, max: 100, lowAt: 15, unit: 'pzas', stepRestock: 50, unitCostMxn: 4.10 },
+      { id: 'cup_baggy', name: 'Vaso + Tapa BAGGY (20oz)', group: 'Vasos & Empaques', count: 22, max: 80, lowAt: 12, unit: 'pzas', stepRestock: 40, unitCostMxn: 4.90 },
+
+      // Food — Freshly Baked! (pzas)
+      { id: 'food_pastry', name: 'Pastry (Freshly Baked)', group: 'Food / Bakery', count: 6, max: 16, lowAt: 3, unit: 'pzas', stepRestock: 6, unitCostMxn: 28.00 },
+      { id: 'food_cookie', name: 'Cookie (Freshly Baked)', group: 'Food / Bakery', count: 8, max: 18, lowAt: 4, unit: 'pzas', stepRestock: 6, unitCostMxn: 22.00 }
     ];
 
     const DEFAULT_DEALS = [
@@ -2364,11 +2588,23 @@
       'PARA LLEVAR EN BOLSA'
     ];
 
-    // Persistencia versión v7 (Loyalty Card 5/10 pts + Menú oficial PDF)
-    let MENU_ITEMS = JSON.parse(localStorage.getItem('soho_menu_v7')) || DEFAULT_MENU_ITEMS;
-    let INVENTORY_ITEMS = JSON.parse(localStorage.getItem('soho_inventory_v7')) || DEFAULT_INVENTORY;
-    let DEALS_ITEMS = JSON.parse(localStorage.getItem('soho_deals_v7')) || DEFAULT_DEALS;
-    let EVENTS_ITEMS = JSON.parse(localStorage.getItem('soho_events_v7')) || DEFAULT_EVENTS;
+    // Persistencia versión v8 (SOHO OS Propio: Recetas g/ml + Hoja Finanzas MXN + Drops)
+    let MENU_ITEMS = JSON.parse(localStorage.getItem('soho_menu_v8')) || DEFAULT_MENU_ITEMS;
+    let INVENTORY_ITEMS = JSON.parse(localStorage.getItem('soho_inventory_v8')) || DEFAULT_INVENTORY;
+    let DEALS_ITEMS = JSON.parse(localStorage.getItem('soho_deals_v8')) || DEFAULT_DEALS;
+    let EVENTS_ITEMS = JSON.parse(localStorage.getItem('soho_events_v8')) || DEFAULT_EVENTS;
+
+    const DEFAULT_LEDGER = [
+      { id: 101, date: 'Hoy · 07:30 AM', type: 'EGRESO', category: 'Insumos & Proveedores', concept: 'Lote Matcha Ceremonial Japón + Avena Barista', method: 'Transferencia', amount: 1850 },
+      { id: 102, date: 'Hoy · 08:10 AM', type: 'EGRESO', category: 'Empaques & Vasos', concept: 'Vasos Pocket/Med/Baggy + Tapas con logo', method: 'Tarjeta Débito', amount: 620 },
+      { id: 103, date: 'Hoy · 10:15 AM', type: 'EGRESO', category: 'Insumos & Proveedores', concept: 'Bolsas de hielo cristal (OXXO)', method: 'Efectivo Caja', amount: 140 },
+      { id: 104, date: 'Hoy · 11:40 AM', type: 'INGRESO', category: 'Ventas Barra / Web', concept: 'Corte matutino ventas bebidas y food', method: 'Digital / Caja', amount: 4330 },
+      { id: 105, date: 'Hoy · 12:15 PM', type: 'INGRESO', category: 'Ventas Barra / Web', concept: 'Orden #1040 · Carlos Mendoza', method: 'Tarjeta Terminal', amount: 180 },
+      { id: 106, date: 'Hoy · 12:30 PM', type: 'INGRESO', category: 'Ventas Barra / Web', concept: 'Orden #1041 · Valeria Torres', method: 'Tarjeta Online', amount: 210 },
+      { id: 107, date: 'Hoy · 12:42 PM', type: 'INGRESO', category: 'Ventas Barra / Web', concept: 'Orden #1042 · Ana García', method: 'Apple Pay', amount: 130 }
+    ];
+
+    let LEDGER_ENTRIES = JSON.parse(localStorage.getItem('soho_ledger_v8')) || DEFAULT_LEDGER;
 
     const state = {
       activeCategory: 'all',
@@ -2388,6 +2624,17 @@
       salesToday: 4850,
       ordersToday: 42,
       pointsToday: 48,
+      cogsTodayMxn: 1480,
+      tipsPoolMxn: 340,
+      rushHourMode: false,
+      secretDrop: {
+        active: true,
+        name: 'BANANA PUDDING MATCHA',
+        desc: 'EDICIÓN LIMITADA · CREMA DE PLÁTANO + GALLETA VAINILLA + MATCHA JAPÓN',
+        price: 120,
+        remaining: 12,
+        total: 15
+      },
       nextOrderNum: 1043,
       editingImageTarget: null,
       tempUploadedDataUrl: '',
@@ -2450,10 +2697,11 @@
 
     function saveCustomAssets() {
       try {
-        localStorage.setItem('soho_menu_v7', JSON.stringify(MENU_ITEMS));
-        localStorage.setItem('soho_inventory_v7', JSON.stringify(INVENTORY_ITEMS));
-        localStorage.setItem('soho_deals_v7', JSON.stringify(DEALS_ITEMS));
-        localStorage.setItem('soho_events_v7', JSON.stringify(EVENTS_ITEMS));
+        localStorage.setItem('soho_menu_v8', JSON.stringify(MENU_ITEMS));
+        localStorage.setItem('soho_inventory_v8', JSON.stringify(INVENTORY_ITEMS));
+        localStorage.setItem('soho_deals_v8', JSON.stringify(DEALS_ITEMS));
+        localStorage.setItem('soho_events_v8', JSON.stringify(EVENTS_ITEMS));
+        localStorage.setItem('soho_ledger_v8', JSON.stringify(LEDGER_ENTRIES));
       } catch (e) {}
     }
 
@@ -2694,32 +2942,66 @@
     }
 
     // =========================================================================
-    // 3. MOTOR DE STOCK CONECTADO A DISPONIBILIDAD DE BEBIDAS Y PASTRIES
+    // 3. MOTOR DE RECETAS (GRAMOS / ML / PIEZAS) & STOCK EN PESOS MXN
     // =========================================================================
     function getStockItem(stockId) {
       return INVENTORY_ITEMS.find(s => s.id === stockId);
     }
 
-    function getProductStockStatus(item) {
-      const reqs = item.reqStock || [];
-      if (reqs.length === 0) return { available: true, remaining: 20, low: false, missingNames: [] };
+    function getItemRecipe(item) {
+      if (item.recipe && item.recipe.length > 0) return item.recipe;
+      return (item.reqStock || []).map(id => ({ id, qty: 1 }));
+    }
 
-      let minRem = Infinity;
+    function computeRecipeCostMxn(item) {
+      const rec = getItemRecipe(item);
+      let cost = 0;
+      rec.forEach(r => {
+        const st = getStockItem(r.id);
+        if (st) cost += (st.unitCostMxn || 0) * r.qty;
+      });
+      return Math.round(cost * 100) / 100;
+    }
+
+    function getProductStockStatus(item) {
+      const rec = getItemRecipe(item);
+      if (rec.length === 0) return { available: true, remaining: 20, low: false, missingNames: [] };
+
+      let minDrinks = Infinity;
       const missingNames = [];
-      reqs.forEach(id => {
-        const st = getStockItem(id);
+      rec.forEach(r => {
+        const st = getStockItem(r.id);
         if (st) {
-          if (st.count < minRem) minRem = st.count;
-          if (st.count <= 0) missingNames.push(st.name);
+          const possible = Math.floor(st.count / r.qty);
+          if (possible < minDrinks) minDrinks = possible;
+          if (possible <= 0) missingNames.push(st.name);
         }
       });
-      if (minRem === Infinity) minRem = 20;
+      if (minDrinks === Infinity) minDrinks = 20;
       return {
-        available: minRem > 0,
-        remaining: minRem,
-        low: minRem > 0 && minRem <= 4,
+        available: minDrinks > 0,
+        remaining: minDrinks,
+        low: minDrinks > 0 && minDrinks <= 5,
         missingNames
       };
+    }
+
+    function deductRecipeStock(deductions) {
+      const depleted = [];
+      let totalCostMxn = 0;
+      (deductions || []).forEach(entry => {
+        const id = typeof entry === 'string' ? entry : entry.id;
+        const qty = typeof entry === 'string' ? 1 : (entry.qty || 1);
+        const st = getStockItem(id);
+        if (st) {
+          const taken = Math.min(st.count, qty);
+          st.count = Math.max(0, Math.round((st.count - taken) * 10) / 10);
+          totalCostMxn += taken * (st.unitCostMxn || 0);
+          if (st.count <= 0 && !depleted.includes(st.name)) depleted.push(st.name);
+        }
+      });
+      state.cogsTodayMxn = Math.round(state.cogsTodayMxn + totalCostMxn);
+      return { depleted, totalCostMxn };
     }
 
     function adjustStockCount(stockId, delta) {
@@ -2727,10 +3009,11 @@
       if (!st) return;
       if (delta === 'zero') st.count = 0;
       else if (delta === 'full') st.count = st.max;
+      else if (delta === 'step') st.count = Math.min(st.max, st.count + (st.stepRestock || 5));
       else st.count = Math.max(0, st.count + delta);
 
       if (st.count === 0) {
-        state.stockAlertMessage = `Agotado en barra: ${st.name}. El menú del cliente bloqueó los productos dependientes.`;
+        state.stockAlertMessage = `Agotado en barra (86): ${st.name}. El menú del cliente bloqueó las bebidas que lo usan.`;
       }
       saveCustomAssets();
       renderAll();
@@ -2738,21 +3021,65 @@
     }
 
     function restockAllInventory() {
-      INVENTORY_ITEMS.forEach(s => { s.count = s.max; });
+      let restockCost = 0;
+      INVENTORY_ITEMS.forEach(s => {
+        const missing = Math.max(0, s.max - s.count);
+        restockCost += missing * (s.unitCostMxn || 0);
+        s.count = s.max;
+      });
+      restockCost = Math.round(restockCost);
+      if (restockCost > 0) {
+        const nowStr = 'Hoy · ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+        LEDGER_ENTRIES.unshift({
+          id: Date.now(),
+          date: nowStr,
+          type: 'EGRESO',
+          category: 'Insumos & Proveedores',
+          concept: 'Restock completo de inventario de barra (100%)',
+          method: 'Transferencia',
+          amount: restockCost
+        });
+      }
       state.stockAlertMessage = '';
       saveCustomAssets();
       renderAll();
-      showToast('Todo el inventario fue reabastecido al 100%.');
+      showToast(`Restock al 100% aplicado (costo est. $${restockCost.toLocaleString()} MXN registrado en Egresos).`);
+    }
+
+    function copyRestockListForWhatsapp() {
+      const needed = INVENTORY_ITEMS.filter(s => s.count <= s.lowAt || s.count < s.max * 0.65);
+      if (needed.length === 0) {
+        showToast('Tu inventario está arriba del 65%, no necesitas pedir nada todavía.');
+        return;
+      }
+      let totalEst = 0;
+      const lines = ['*PEDIDO RESTOCK SOHO MATCHA BAR (SALTILLO)*', ''];
+      needed.forEach(s => {
+        const missing = Math.max(0, Math.round(s.max - s.count));
+        const cost = Math.round(missing * (s.unitCostMxn || 0));
+        totalEst += cost;
+        lines.push(`- ${s.name}: pedir ${missing} ${s.unit} (est. $${cost} MXN)`);
+      });
+      lines.push('', `*Total estimado restock: $${totalEst.toLocaleString()} MXN*`);
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Lista de restock copiada para pegar en WhatsApp.')).catch(() => alert(text));
+      } else {
+        alert(text);
+      }
     }
 
     function logInventoryWaste(stockId) {
       const st = getStockItem(stockId);
       if (!st || st.count <= 0) return;
-      st.count = Math.max(0, st.count - 1);
-      state.wasteTotalMxn += 28;
+      const wasteQty = st.unit === 'g' ? 10 : (st.unit === 'ml' ? 100 : 1);
+      const taken = Math.min(st.count, wasteQty);
+      st.count = Math.max(0, Math.round((st.count - taken) * 10) / 10);
+      const wasteCost = Math.max(1, Math.round(taken * (st.unitCostMxn || 10)));
+      state.wasteTotalMxn += wasteCost;
       saveCustomAssets();
       renderAll();
-      showToast(`Merma registrada: -1 ${st.name} ($28 MXN costo est.)`);
+      showToast(`Merma registrada: -${taken}${st.unit} de ${st.name} ($${wasteCost} MXN)`);
     }
 
     function setInvFilter(flt) {
@@ -2762,6 +3089,8 @@
         critical: 'inv-flt-critical',
         'Bases Matcha': 'inv-flt-matcha',
         'Cold Foams': 'inv-flt-foams',
+        'Leches & Special Milk': 'inv-flt-milks',
+        'Vasos & Empaques': 'inv-flt-cups',
         'Food / Bakery': 'inv-flt-food'
       };
       Object.entries(map).forEach(([key, id]) => {
@@ -2774,6 +3103,27 @@
     function renderInventoryCards(containerId, applyFilter) {
       const el = document.getElementById(containerId);
       if (!el) return;
+
+      // Actualizar banner de Restock Inteligente en Admin
+      const restockEl = document.getElementById('admin-restock-summary');
+      if (restockEl) {
+        const lowList = INVENTORY_ITEMS.filter(s => s.count <= s.lowAt);
+        let estRestockMxn = 0;
+        INVENTORY_ITEMS.forEach(s => {
+          if (s.count < s.max) estRestockMxn += (s.max - s.count) * (s.unitCostMxn || 0);
+        });
+        restockEl.innerHTML = `
+          <div>
+            <span class="tag ${lowList.length > 0 ? 'tag-red' : 'tag-ink'}">${lowList.length} INSUMOS BAJO PUNTO DE REORDEN</span>
+            <div style="font-size: 13px; font-weight: 800; margin-top: 6px;">
+              Costo estimado para llevar tu barra al 100% de stock: <strong style="color: var(--red);">$${Math.round(estRestockMxn).toLocaleString()} MXN</strong>
+            </div>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--muted);">
+            Descuento automático activo en g / ml / pzas
+          </div>
+        `;
+      }
 
       let list = INVENTORY_ITEMS;
       if (applyFilter && state.invFilter !== 'all') {
@@ -2793,13 +3143,14 @@
         const isOut = st.count <= 0;
         const isLow = st.count > 0 && st.count <= st.lowAt;
         const pct = Math.min(100, Math.round((st.count / st.max) * 100));
-
-        const affected = MENU_ITEMS.filter(m => (m.reqStock || []).includes(st.id)).map(m => m.name);
+        const affected = MENU_ITEMS.filter(m => getItemRecipe(m).some(r => r.id === st.id)).map(m => m.name);
+        const missingQty = Math.max(0, Math.round(st.max - st.count));
+        const restockCost = Math.round(missingQty * (st.unitCostMxn || 0));
 
         let tagCls = 'tag';
-        let label = 'DISPONIBLE';
+        let label = 'OK';
         if (isOut) { tagCls = 'tag-ink'; label = '86 · AGOTADO'; }
-        else if (isLow) { tagCls = 'tag-red'; label = 'CRÍTICO'; }
+        else if (isLow) { tagCls = 'tag-red'; label = 'PEDIR RESTOCK'; }
 
         return `
           <div style="background: ${isOut ? 'var(--red-soft)' : 'var(--surface)'}; border: 2px solid ${isOut ? 'var(--red)' : 'var(--ink)'}; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;">
@@ -2809,22 +3160,25 @@
                 <span class="tag ${tagCls}" style="font-size: 9px; padding: 2px 7px;">${label}</span>
               </div>
               <div style="font-weight: 800; font-size: 14px; margin-top: 6px; color: var(--ink);">${st.name}</div>
-              <div style="font-family: var(--font-display); font-size: 22px; color: var(--red); margin-top: 3px;">
-                ${st.count} <span style="font-family: var(--font-sans); font-size: 11px; color: var(--muted); font-weight: 700;">/ ${st.max} ${st.unit}</span>
+              <div style="font-family: var(--font-display); font-size: 21px; color: var(--red); margin-top: 3px;">
+                ${st.count}${st.unit} <span style="font-family: var(--font-sans); font-size: 11px; color: var(--muted); font-weight: 700;">/ ${st.max}${st.unit}</span>
               </div>
               <div class="progress-track" style="height: 7px; border-color: var(--ink); background: var(--bg);">
                 <div class="progress-fill" style="width: ${pct}%; background: ${isOut ? 'var(--ink)' : 'var(--red)'};"></div>
               </div>
-              <div style="font-size: 10px; color: var(--muted); margin-top: 8px; font-weight: 700; line-height: 1.35;">
-                ${affected.length > 0 ? `Bloquea en menú: <strong style="color: var(--ink);">${affected.join(', ')}</strong>` : 'Opción Add On / Leche en personalizador'}
+              <div style="font-size: 10px; color: var(--muted); margin-top: 6px; font-weight: 700;">
+                Costo: $${(st.unitCostMxn || 0).toFixed(2)} MXN/${st.unit} ${missingQty > 0 ? `· Restock: $${restockCost} MXN` : '· Stock lleno'}
+              </div>
+              <div style="font-size: 10px; color: var(--muted); margin-top: 4px; font-weight: 700; line-height: 1.3;">
+                ${affected.length > 0 ? `Recetas: <strong style="color: var(--ink);">${affected.slice(0, 4).join(', ')}${affected.length > 4 ? ' +' + (affected.length - 4) : ''}</strong>` : 'Modificador / Add On en barra'}
               </div>
             </div>
             <div style="display: flex; gap: 4px; margin-top: 12px; flex-wrap: wrap;">
               <button class="btn btn-sm" style="flex: 1; padding: 5px 5px;" onclick="logInventoryWaste('${st.id}')">MERMA</button>
-              <button class="btn btn-sm" style="flex: 0.8; padding: 5px 5px;" onclick="adjustStockCount('${st.id}', 5)">+5</button>
+              <button class="btn btn-sm" style="flex: 1; padding: 5px 5px;" onclick="adjustStockCount('${st.id}', 'step')">+${st.stepRestock || 5}${st.unit}</button>
               ${isOut
-                ? `<button class="btn btn-sm btn-red" style="flex: 1.4; padding: 5px 5px;" onclick="adjustStockCount('${st.id}', 'full')">RELLENAR</button>`
-                : `<button class="btn btn-sm btn-ink" style="flex: 1.4; padding: 5px 5px;" onclick="adjustStockCount('${st.id}', 'zero')">86 AGOTAR</button>`
+                ? `<button class="btn btn-sm btn-red" style="flex: 1.3; padding: 5px 5px;" onclick="adjustStockCount('${st.id}', 'full')">LLENAR</button>`
+                : `<button class="btn btn-sm btn-ink" style="flex: 1.3; padding: 5px 5px;" onclick="adjustStockCount('${st.id}', 'zero')">86</button>`
               }
             </div>
           </div>
@@ -2911,6 +3265,52 @@
           </div>
         `).join('');
       }
+
+      // Renderizar Banner de Hora Pico (Alfred Coffee) + Limited Drop (Community Goods)
+      const rushBanner = document.getElementById('client-rush-banner');
+      if (rushBanner) rushBanner.style.display = state.rushHourMode ? 'block' : 'none';
+
+      const dropBanner = document.getElementById('client-drop-banner');
+      if (dropBanner) {
+        const d = state.secretDrop;
+        if (d && d.active && d.remaining > 0) {
+          dropBanner.style.display = 'block';
+          dropBanner.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;">
+              <div>
+                <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+                  <span class="tag" style="background: var(--surface); color: var(--red); border-color: var(--surface);">SECRET DROP DEL DÍA</span>
+                  <span class="tag tag-ink">QUEDAN ${d.remaining} DE ${d.total} VASOS</span>
+                </div>
+                <div style="font-family: var(--font-display); font-size: 22px; margin-top: 8px; line-height: 1.05;">${d.name}</div>
+                <div style="font-size: 11px; font-weight: 700; opacity: 0.92; margin-top: 4px;">${d.desc}</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="font-size: 22px; font-weight: 900;">$${d.price} MXN</div>
+                <button class="btn btn-sm" style="background: var(--surface); color: var(--red); border-color: var(--ink); box-shadow: 2px 2px 0px var(--ink);" onclick="orderSecretDrop()">PEDIR DROP →</button>
+              </div>
+            </div>
+          `;
+        } else {
+          dropBanner.style.display = 'none';
+        }
+      }
+    }
+
+    function orderSecretDrop() {
+      const d = state.secretDrop;
+      if (!d || !d.active || d.remaining <= 0) { showToast('El Drop de hoy ya se agotó.'); return; }
+      d.remaining -= 1;
+      state.cart.push({
+        id: 'drop_' + Date.now(),
+        name: `SECRET DROP: ${d.name}`,
+        customDetails: 'EDICIÓN LIMITADA · MED 16oz · ICED',
+        price: d.price,
+        bonusPts: 1,
+        stockDeductions: [{ id: 'matcha_jp', qty: 5 }, { id: 'foam_banana', qty: 60 }, { id: 'milk_oat', qty: 200 }, { id: 'cup_med', qty: 1 }]
+      });
+      renderAll();
+      showToast(`Drop ${d.name} agregado al pedido (+1 PTO al pagar).`);
     }
 
     // =========================================================================
@@ -3047,13 +3447,32 @@
       const isFood = product.category === 'food';
       const notes = document.getElementById('cust-notes-input').value.trim();
       const finalPrice = computeCustomizedPrice(product);
-      const stockDeductions = [...(product.reqStock || [])];
+      const sizeIdx = state.customOpts.sizeIdx;
+      const sizeMultiplier = sizeIdx === 2 ? 1.5 : (sizeIdx === 1 ? 1.25 : 1);
+      const cupId = sizeIdx === 2 ? 'cup_baggy' : (sizeIdx === 1 ? 'cup_med' : 'cup_pocket');
+
+      // Calcular descuento exacto en gramos, ml y vaso según receta + personalización
+      const stockDeductions = [];
+      getItemRecipe(product).forEach(r => {
+        if (r.id === 'cup_pocket') {
+          stockDeductions.push({ id: cupId, qty: 1 });
+        } else if (r.id === 'milk_regular' && product.hasMilk) {
+          const chosenMilk = CUSTOM_MILKS[state.customOpts.milkIdx];
+          if (chosenMilk.id !== 'none') {
+            stockDeductions.push({ id: chosenMilk.id, qty: Math.round(r.qty * sizeMultiplier) });
+          }
+        } else {
+          const scaledQty = r.id.startsWith('food_') ? r.qty : Math.round(r.qty * sizeMultiplier);
+          stockDeductions.push({ id: r.id, qty: scaledQty });
+        }
+      });
+
       let details = '';
 
       if (isFood) {
         details = CUSTOM_FOOD_PREPS[state.customOpts.foodPrepIdx];
       } else {
-        const sizeObj = CUSTOM_SIZES[state.customOpts.sizeIdx];
+        const sizeObj = CUSTOM_SIZES[sizeIdx];
         const tempStr = CUSTOM_TEMPS[state.customOpts.tempIdx];
         const parts = [sizeObj.short, tempStr];
 
@@ -3063,17 +3482,16 @@
         if (product.hasMilk) {
           const milkObj = CUSTOM_MILKS[state.customOpts.milkIdx];
           parts.push(milkObj.label);
-          if (milkObj.id !== 'none') stockDeductions.push(milkObj.id);
         }
         const syrupObj = CUSTOM_SYRUPS[state.customOpts.syrupIdx];
         if (syrupObj.id !== 'none') {
           parts.push(`+ JARABE ${syrupObj.label}`);
-          stockDeductions.push(syrupObj.id);
+          stockDeductions.push({ id: syrupObj.id, qty: 20 });
         }
         const foamObj = CUSTOM_FOAMS[state.customOpts.foamIdx];
         if (foamObj.id !== 'none') {
           parts.push(`+ ${foamObj.label}`);
-          stockDeductions.push(foamObj.id);
+          stockDeductions.push({ id: foamObj.id, qty: 60 });
         }
         details = parts.join(' · ');
       }
@@ -3091,7 +3509,7 @@
 
       closeModals();
       renderCart();
-      showToast(`${product.name} agregado al pedido (+1 punto Loyalty)`);
+      showToast(`${product.name} agregado al pedido (+1 punto Loyalty al pagar)`);
     }
 
     // =========================================================================
@@ -3171,12 +3589,16 @@
       document.getElementById('pay-card-exp').value = '';
       document.getElementById('pay-card-cvv').value = '';
 
-      setCheckoutPickupMode('now');
+      setCheckoutPickupMode(state.rushHourMode ? 'schedule' : 'now');
       setPaymentMethod('card');
       document.getElementById('modal-checkout').classList.add('open');
     }
 
     function setCheckoutPickupMode(mode) {
+      if (mode === 'now' && state.rushHourMode) {
+        showCheckoutError('Barra en Modo Hora Pico (15 min): selecciona "Programar Pedido" para elegir tu hora.');
+        mode = 'schedule';
+      }
       state.checkoutPickupMode = mode;
       document.getElementById('chk-mode-now').classList.toggle('active', mode === 'now');
       document.getElementById('chk-mode-schedule').classList.toggle('active', mode === 'schedule');
@@ -3255,20 +3677,27 @@
         const itemsSummary = state.cart.map(i => i.customDetails ? `${i.name} [${i.customDetails}]` : i.name).join(' + ');
         const paymentRef = 'PAY-' + Math.floor(10000 + Math.random() * 90000);
 
-        const depleted = [];
+        const allDeductions = [];
         state.cart.forEach(item => {
-          (item.stockDeductions || []).forEach(stId => {
-            const st = getStockItem(stId);
-            if (st && st.count > 0) {
-              st.count = Math.max(0, st.count - 1);
-              if (st.count === 0 && !depleted.includes(st.name)) depleted.push(st.name);
-            }
-          });
+          (item.stockDeductions || []).forEach(d => allDeductions.push(d));
         });
+        const { depleted } = deductRecipeStock(allDeductions);
 
         if (depleted.length > 0) {
-          state.stockAlertMessage = `Se agotó en barra tras pedido pagado: ${depleted.join(', ')}. Menú actualizado.`;
+          state.stockAlertMessage = `Se agotó por receta tras pedido pagado: ${depleted.join(', ')}. Menú actualizado.`;
         }
+
+        // Registrar ingreso automático en la Hoja de Ingresos & Egresos (MXN)
+        const nowStr = 'Hoy · ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+        LEDGER_ENTRIES.unshift({
+          id: Date.now(),
+          date: nowStr,
+          type: 'INGRESO',
+          category: 'Ventas Barra / Web',
+          concept: `Orden #${state.nextOrderNum} · ${customer.name} (${pickupLabel})`,
+          method: methodDisplay,
+          amount: total
+        });
 
         // Acreditar puntos Loyalty ÚNICAMENTE porque el pago ya fue aprobado
         customer.points += earnedPoints;
@@ -3493,13 +3922,13 @@
       const desc = (document.getElementById('np-desc').value.trim() || '(SPECIAL EDITION)').toUpperCase();
       if (!name) { alert('Escribe el nombre del producto.'); return; }
 
-      let reqStock = ['matcha_jp'];
-      if (category === 'coffee') reqStock = ['coffee_espresso'];
-      else if (category === 'lemonade') reqStock = ['lemonade_base'];
+      let recipe = [{ id: 'matcha_jp', qty: 4 }, { id: 'milk_regular', qty: 180 }, { id: 'cup_pocket', qty: 1 }];
+      if (category === 'coffee') recipe = [{ id: 'coffee_espresso', qty: 18 }, { id: 'milk_regular', qty: 180 }, { id: 'cup_pocket', qty: 1 }];
+      else if (category === 'lemonade') recipe = [{ id: 'lemonade_base', qty: 180 }, { id: 'cup_pocket', qty: 1 }];
       else if (category === 'food') {
         const newStId = 'food_' + Date.now();
-        INVENTORY_ITEMS.push({ id: newStId, name, group: 'Food / Bakery', count: 10, max: 14, lowAt: 3, unit: 'piezas' });
-        reqStock = [newStId];
+        INVENTORY_ITEMS.push({ id: newStId, name, group: 'Food / Bakery', count: 10, max: 16, lowAt: 3, unit: 'pzas', stepRestock: 6, unitCostMxn: 24 });
+        recipe = [{ id: newStId, qty: 1 }];
       }
 
       MENU_ITEMS.push({
@@ -3509,7 +3938,7 @@
         desc,
         price,
         hasMilk: category === 'matcha' || category === 'coffee',
-        reqStock
+        recipe
       });
 
       saveCustomAssets();
@@ -3711,13 +4140,22 @@
       if (!st.available) { showToast(`${p.name} está en 86 / Agotado.`); return; }
       const isFood = p.category === 'food';
       const sz = CUSTOM_SIZES[state.posSizeIdx];
+      const mult = state.posSizeIdx === 2 ? 1.5 : (state.posSizeIdx === 1 ? 1.25 : 1);
+      const cupId = state.posSizeIdx === 2 ? 'cup_baggy' : (state.posSizeIdx === 1 ? 'cup_med' : 'cup_pocket');
       const finalPrice = isFood ? p.price : (p.price + sz.extra);
+
+      const recipeDeductions = getItemRecipe(p).map(r => {
+        if (r.id === 'cup_pocket') return { id: cupId, qty: 1 };
+        if (r.id.startsWith('food_')) return { id: r.id, qty: r.qty };
+        return { id: r.id, qty: Math.round(r.qty * mult) };
+      });
+
       state.posTicket.push({
         id: p.id,
         name: p.name,
         sizeLabel: isFood ? 'FRESHLY BAKED' : sz.short,
         price: finalPrice,
-        reqStock: [...(p.reqStock || [])]
+        recipeDeductions
       });
       renderBaristaPos();
     }
@@ -3742,13 +4180,13 @@
       const itemsText = state.posTicket.map(i => `${i.name} [${i.sizeLabel}]`).join(' + ');
       const payRef = 'CAJA-' + Math.floor(10000 + Math.random() * 90000);
 
-      // Descontar stock
-      state.posTicket.forEach(item => {
-        (item.reqStock || []).forEach(stId => {
-          const inv = getStockItem(stId);
-          if (inv && inv.count > 0) inv.count -= 1;
-        });
-      });
+      // Descontar insumos exactos por receta (g / ml / vaso)
+      const allDed = [];
+      state.posTicket.forEach(item => (item.recipeDeductions || []).forEach(d => allDed.push(d)));
+      const { depleted } = deductRecipeStock(allDed);
+      if (depleted.length > 0) {
+        state.stockAlertMessage = `Se agotó por receta en mostrador: ${depleted.join(', ')}.`;
+      }
 
       if (customer) {
         customer.points += pts;
@@ -3764,6 +4202,17 @@
       state.hourlySales[10].v += total;
 
       const orderId = state.nextOrderNum++;
+      const nowStr = 'Hoy · ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+      LEDGER_ENTRIES.unshift({
+        id: Date.now(),
+        date: nowStr,
+        type: 'INGRESO',
+        category: 'Ventas Barra / Web',
+        concept: `Orden #${orderId} · ${customer ? customer.name : 'Mostrador'}`,
+        method: state.posPayMethod,
+        amount: total
+      });
+
       state.orders.unshift({
         id: orderId,
         customerName: customer ? customer.name : 'Cliente Mostrador',
@@ -3783,7 +4232,7 @@
       saveCustomAssets();
       renderAll();
       switchBaristaTab('kds');
-      showToast(`Cobro ${payRef} confirmado ($${total} MXN). Orden #${orderId} en KDS.`);
+      showToast(`Cobro ${payRef} confirmado ($${total} MXN). Receta descontada y orden #${orderId} en KDS.`);
     }
 
     function renderBaristaPos() {
@@ -3988,17 +4437,75 @@
     function dismissStockAlert() { state.stockAlertMessage = ''; renderAll(); }
 
     // =========================================================================
-    // 8C. DASHBOARD ADMIN HQ (SQUARE ANALYTICS + POLOTAB Z-REPORT + CSV)
+    // 8C. DASHBOARD ADMIN HQ (SOHO OS PROPIO: HOJA MXN + RECETAS + DROPS)
     // =========================================================================
     function switchAdminTab(tab) {
       state.activeAdminTab = tab;
-      ['overview', 'corte', 'inventory', 'orders', 'catalog', 'crm', 'integrations'].forEach(t => {
+      ['overview', 'finances', 'corte', 'inventory', 'recipes', 'orders', 'catalog', 'crm', 'community'].forEach(t => {
         const panel = document.getElementById(`admin-tab-${t}`);
         const nav = document.getElementById(`anav-${t}`);
         if (panel) panel.style.display = (t === tab ? 'block' : 'none');
         if (nav) nav.classList.toggle('active', t === tab);
       });
       renderAdmin();
+    }
+
+    function addLedgerEntry() {
+      const type = document.getElementById('fin-type').value;
+      const category = document.getElementById('fin-cat').value;
+      const concept = document.getElementById('fin-concept').value.trim();
+      const amount = parseFloat(document.getElementById('fin-amount').value);
+      if (!concept || !amount || amount <= 0) {
+        showToast('Escribe un concepto y un monto válido en pesos MXN.');
+        return;
+      }
+      const nowStr = 'Hoy · ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+      LEDGER_ENTRIES.unshift({
+        id: Date.now(),
+        date: nowStr,
+        type,
+        category,
+        concept,
+        method: type === 'EGRESO' ? 'Caja / Banco' : 'Registro Admin',
+        amount: Math.round(amount)
+      });
+      document.getElementById('fin-concept').value = '';
+      document.getElementById('fin-amount').value = '';
+      saveCustomAssets();
+      renderAdmin();
+      showToast(`${type} de $${Math.round(amount).toLocaleString()} MXN registrado en la hoja.`);
+    }
+
+    function deleteLedgerEntry(id) {
+      LEDGER_ENTRIES = LEDGER_ENTRIES.filter(e => e.id !== id);
+      saveCustomAssets();
+      renderAdmin();
+      showToast('Movimiento eliminado de la hoja de cálculo.');
+    }
+
+    function exportFinanceSheetCsv() {
+      const rows = [
+        ['FECHA', 'TIPO', 'CATEGORIA', 'CONCEPTO', 'METODO', 'MONTO_MXN'],
+        ...LEDGER_ENTRIES.map(e => [
+          '"' + e.date + '"',
+          e.type,
+          '"' + e.category + '"',
+          '"' + e.concept.replace(/"/g, '""') + '"',
+          '"' + e.method + '"',
+          e.type === 'EGRESO' ? -e.amount : e.amount
+        ])
+      ];
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SOHO-Saltillo-Ingresos-Egresos-MXN-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Hoja de Ingresos y Egresos descargada en CSV para Excel.');
     }
 
     function addCashExpense() {
@@ -4012,10 +4519,48 @@
       }
       const time = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
       state.cashExpenses.unshift({ id: Date.now(), concept, amount, time });
+      LEDGER_ENTRIES.unshift({
+        id: Date.now() + 1,
+        date: `Hoy · ${time}`,
+        type: 'EGRESO',
+        category: 'Insumos & Proveedores',
+        concept: `${concept} (Salida Gaveta)`,
+        method: 'Efectivo Caja',
+        amount: Math.round(amount)
+      });
       conceptEl.value = '';
       amountEl.value = '';
+      saveCustomAssets();
       renderAdmin();
-      showToast(`Salida de caja registrada: -$${amount} MXN`);
+      showToast(`Salida de caja registrada: -$${amount} MXN (sincronizada en Hoja de Finanzas).`);
+    }
+
+    function addTipToPool() {
+      state.tipsPoolMxn += 20;
+      renderAdmin();
+      showToast(`+$20 MXN agregados al Tips Pool del equipo (Total: $${state.tipsPoolMxn} MXN).`);
+    }
+
+    function saveSecretDrop(isActive) {
+      const name = document.getElementById('drop-name-input').value.trim().toUpperCase() || 'BANANA PUDDING MATCHA';
+      const price = parseInt(document.getElementById('drop-price-input').value) || 120;
+      const qty = parseInt(document.getElementById('drop-qty-input').value) || 15;
+      state.secretDrop = {
+        active: isActive,
+        name,
+        desc: 'EDICIÓN LIMITADA DEL DÍA · SALTILLO SECRET MENU',
+        price,
+        remaining: qty,
+        total: qty
+      };
+      renderAll();
+      showToast(isActive ? `Secret Drop "${name}" activado en el menú público (${qty} vasos).` : 'Secret Drop desactivado.');
+    }
+
+    function toggleRushHourMode() {
+      state.rushHourMode = !state.rushHourMode;
+      renderAll();
+      showToast(state.rushHourMode ? 'Modo Hora Pico ACTIVADO: Pick-Up inmediato pausado 15 min.' : 'Modo Hora Pico desactivado: Pick-Up normal.');
     }
 
     function exportShiftCsv() {
@@ -4047,22 +4592,90 @@
     }
 
     function saveIntegrationConfig() {
-      const restId = document.getElementById('int-polotab-rest').value.trim();
-      const ptKey = document.getElementById('int-polotab-key').value.trim();
       const provider = document.getElementById('int-pay-provider').value;
       const payKey = document.getElementById('int-pay-key').value.trim();
       try {
-        localStorage.setItem('soho_integrations_v1', JSON.stringify({ restId, ptKeySet: !!ptKey, provider, payKey }));
+        localStorage.setItem('soho_integrations_v2', JSON.stringify({ provider, payKey }));
       } catch (e) {}
-      if (restId || ptKey) {
-        document.getElementById('polotab-status-tag').textContent = 'LLAVES GUARDADAS';
-        document.getElementById('polotab-status-tag').className = 'tag tag-red';
-      }
       if (payKey) {
-        document.getElementById('paygate-status-tag').textContent = provider.toUpperCase() + ' CONFIGURADO';
+        document.getElementById('paygate-status-tag').textContent = provider.toUpperCase() + ' LISTO';
         document.getElementById('paygate-status-tag').className = 'tag tag-red';
       }
-      showToast('Configuración de integraciones guardada.');
+      showToast('Configuración de pasarela directa guardada.');
+    }
+
+    function renderFinanceLedger() {
+      const totalIncome = LEDGER_ENTRIES.filter(e => e.type === 'INGRESO').reduce((s, e) => s + e.amount, 0);
+      const totalExpenses = LEDGER_ENTRIES.filter(e => e.type === 'EGRESO').reduce((s, e) => s + e.amount, 0);
+      const netProfit = totalIncome - totalExpenses;
+      const netPct = totalIncome > 0 ? Math.round((netProfit / totalIncome) * 100) : 0;
+
+      const incEl = document.getElementById('fin-kpi-income');
+      const expEl = document.getElementById('fin-kpi-expenses');
+      const netEl = document.getElementById('fin-kpi-net');
+      const pctEl = document.getElementById('fin-kpi-margin-pct');
+      const cogsEl = document.getElementById('fin-kpi-cogs');
+
+      if (incEl) incEl.textContent = `$${totalIncome.toLocaleString()}`;
+      if (expEl) expEl.textContent = `$${totalExpenses.toLocaleString()}`;
+      if (netEl) netEl.textContent = `${netProfit >= 0 ? '$' : '-$'}${Math.abs(netProfit).toLocaleString()}`;
+      if (pctEl) pctEl.textContent = `Margen Neto: ${netPct}%`;
+      if (cogsEl) cogsEl.textContent = `$${state.cogsTodayMxn.toLocaleString()}`;
+
+      const marginOverview = document.getElementById('admin-kpi-margin');
+      if (marginOverview) marginOverview.textContent = `Utilidad Neta: $${netProfit.toLocaleString()} MXN (${netPct}%)`;
+
+      const tbody = document.getElementById('fin-ledger-tbody');
+      if (!tbody) return;
+
+      tbody.innerHTML = LEDGER_ENTRIES.map(e => `
+        <tr>
+          <td style="font-family: var(--font-mono); font-size: 10px; color: var(--muted); white-space: nowrap;">${e.date}</td>
+          <td><span class="tag ${e.type === 'INGRESO' ? 'tag-ink' : 'tag-red'}">${e.type}</span></td>
+          <td>${e.category}</td>
+          <td>${e.concept}</td>
+          <td style="font-size: 11px; color: var(--muted);">${e.method}</td>
+          <td style="text-align: right; font-family: var(--font-mono); font-size: 13px; color: ${e.type === 'INGRESO' ? 'var(--ink)' : 'var(--red)'}; white-space: nowrap;">
+            ${e.type === 'INGRESO' ? '+' : '-'}$${e.amount.toLocaleString()} MXN
+          </td>
+          <td style="text-align: right;">
+            <button type="button" onclick="deleteLedgerEntry(${e.id})" style="background:none;border:none;color:var(--muted);font-weight:900;cursor:pointer;font-size:11px;">X</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderRecipesTable() {
+      const tbody = document.getElementById('admin-recipes-tbody');
+      if (!tbody) return;
+
+      tbody.innerHTML = MENU_ITEMS.map(item => {
+        const rec = getItemRecipe(item);
+        const cost = computeRecipeCostMxn(item);
+        const profit = Math.round((item.price - cost) * 100) / 100;
+        const margin = item.price > 0 ? Math.round((profit / item.price) * 100) : 0;
+        const st = getProductStockStatus(item);
+
+        const recText = rec.map(r => {
+          const inv = getStockItem(r.id);
+          return inv ? `${r.qty}${inv.unit} ${inv.name}` : r.id;
+        }).join(' + ');
+
+        return `
+          <tr>
+            <td>
+              <div style="font-weight: 900; color: var(--red);">${item.name}</div>
+              <div style="font-size: 10px; color: var(--muted);">${item.category.toUpperCase()}</div>
+            </td>
+            <td style="font-size: 11px; color: var(--ink); line-height: 1.4;">${recText}</td>
+            <td style="text-align: right; font-family: var(--font-mono);">$${cost.toFixed(2)}</td>
+            <td style="text-align: right; font-family: var(--font-mono); font-weight: 900;">$${item.price}</td>
+            <td style="text-align: right; font-family: var(--font-mono); color: var(--ink);">+$${profit.toFixed(2)}</td>
+            <td style="text-align: right;"><span class="tag ${margin >= 65 ? 'tag-ink' : 'tag-red'}">${margin}%</span></td>
+            <td style="text-align: right;"><span class="tag ${st.available ? 'tag-soft' : 'tag-red'}">${st.available ? st.remaining + ' uds' : '86 AGOTADO'}</span></td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function renderAdmin() {
@@ -4074,9 +4687,26 @@
       const avgEl = document.getElementById('admin-kpi-avg');
       if (avgEl) avgEl.textContent = `$${avgTicket}`;
 
-      const estProfit = Math.round(state.salesToday * 0.68);
-      const marginEl = document.getElementById('admin-kpi-margin');
-      if (marginEl) marginEl.textContent = `Margen Est. 68% ($${estProfit.toLocaleString()})`;
+      const tipsKpi = document.getElementById('admin-kpi-tips');
+      if (tipsKpi) tipsKpi.textContent = `$${state.tipsPoolMxn} MXN`;
+      const tipsZ = document.getElementById('zreport-tips-total');
+      if (tipsZ) tipsZ.textContent = `$${state.tipsPoolMxn} MXN`;
+
+      // Actualizar badges de Drop & Rush Hour en Admin
+      const dropTag = document.getElementById('admin-drop-status-tag');
+      const dropNamePrev = document.getElementById('admin-drop-name-preview');
+      if (dropTag) dropTag.textContent = state.secretDrop.active ? `ACTIVO (${state.secretDrop.remaining} VASOS)` : 'APAGADO';
+      if (dropNamePrev) dropNamePrev.textContent = state.secretDrop.name;
+
+      const rushTag = document.getElementById('admin-rush-status-tag');
+      const rushBtn = document.getElementById('btn-toggle-rush-mode');
+      if (rushTag) {
+        rushTag.textContent = state.rushHourMode ? 'PAUSA ACTIVA (15 MIN)' : 'NORMAL';
+        rushTag.className = state.rushHourMode ? 'tag tag-red' : 'tag tag-soft';
+      }
+      if (rushBtn) {
+        rushBtn.textContent = state.rushHourMode ? 'REANUDAR PICK-UP INMEDIATO →' : 'ACTIVAR PAUSA HORA PICO (15 MIN)';
+      }
 
       const lowOrOutCount = INVENTORY_ITEMS.filter(s => s.count <= s.lowAt).length;
       document.getElementById('admin-kpi-lowstock').textContent = lowOrOutCount;
@@ -4087,6 +4717,9 @@
 
       const baristaStatusPill = document.getElementById('admin-barista-status-pill');
       if (baristaStatusPill) baristaStatusPill.textContent = state.baristaClockedIn ? `Barista: En turno (${state.baristaClockTime})` : `Barista: Descanso`;
+
+      renderFinanceLedger();
+      renderRecipesTable();
 
       // Gráfica Ventas por Hora (Square style)
       const chartEl = document.getElementById('admin-hourly-chart');
@@ -4303,12 +4936,19 @@
         alert(`${p.name} está agotado (${st.missingNames.join(', ')}). Reabastece el stock primero.`);
         return;
       }
-      (p.reqStock || []).forEach(id => {
-        const inv = getStockItem(id);
-        if (inv && inv.count > 0) inv.count = Math.max(0, inv.count - 1);
-      });
+      deductRecipeStock(getItemRecipe(p));
 
       const posRef = 'CAJA-' + Math.floor(10000 + Math.random() * 90000);
+      const nowStr = 'Hoy · ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+      LEDGER_ENTRIES.unshift({
+        id: Date.now(),
+        date: nowStr,
+        type: 'INGRESO',
+        category: 'Ventas Barra / Web',
+        concept: `Cobro Caja ${posRef} · ${c.name} (${p.name})`,
+        method: payMethod,
+        amount: p.price
+      });
       c.points += 1;
       c.visits += 1;
       c.spent += p.price;
