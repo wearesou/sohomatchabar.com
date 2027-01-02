@@ -1013,6 +1013,397 @@
     .sheet-table tr:hover td {
       background: var(--bg);
     }
+
+    /* ==========================================================================
+       SOHO TASKS HQ (CLICKUP x NOTION PROPIO — ADMIN HQ & BARISTA)
+       ========================================================================== */
+    .modal-box {
+      overscroll-behavior: contain;
+    }
+    .btn:focus-visible,
+    .ops-nav-btn:focus-visible,
+    .input-field:focus-visible,
+    .opt-pill:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 2px;
+    }
+    .team-score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(182px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .team-score-card {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 13px 14px;
+      box-shadow: 3px 3px 0px var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .team-score-card:hover {
+      transform: translate(-1px, -1px);
+      background: var(--bg);
+    }
+    .team-score-card.selected {
+      border-color: var(--red);
+      box-shadow: 4px 4px 0px var(--red);
+      background: var(--red-soft);
+    }
+    .team-score-card.has-overdue {
+      border-color: var(--red);
+    }
+    .tasks-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+    .tasks-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .tasks-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(240px, 1fr));
+      gap: 14px;
+      align-items: start;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    @media (max-width: 1180px) {
+      .tasks-board {
+        grid-template-columns: repeat(2, minmax(250px, 1fr));
+      }
+    }
+    @media (max-width: 680px) {
+      .tasks-board {
+        grid-template-columns: 1fr;
+      }
+    }
+    .tasks-col {
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-block-size: 260px;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 260px auto 520px;
+    }
+    @supports not (content-visibility: auto) {
+      .tasks-col {
+        contain: layout style paint;
+      }
+    }
+    .tasks-col-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .tasks-col-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .tasks-col.col-review {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+    .tasks-col.col-review .tasks-col-head {
+      border-bottom-color: var(--red);
+    }
+    .task-card {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 3px 3px 0px var(--ink);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-inline-size: 0;
+    }
+    .task-card.overdue {
+      border-color: var(--red);
+      box-shadow: 4px 4px 0px var(--red);
+      background: #FFF7F7;
+    }
+    .task-card.rejected {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+    .task-card.done {
+      opacity: 0.86;
+      background: var(--bg);
+      box-shadow: 2px 2px 0px rgba(20, 20, 20, 0.35);
+    }
+    .task-card-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .task-card-desc {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .task-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .task-evidence-box {
+      background: var(--bg);
+      border: 1.5px dashed var(--ink);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .task-evidence-thumb {
+      display: block;
+      inline-size: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink);
+      margin-top: 6px;
+      cursor: pointer;
+    }
+    .task-reject-banner {
+      background: var(--red);
+      color: var(--surface);
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .task-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .task-actions-row .btn {
+      min-block-size: 34px;
+      padding: 6px 10px;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+    .sheet-table .tag {
+      white-space: nowrap;
+    }
+    .barista-task-card {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 4px 4px 0px var(--ink);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .barista-task-card.overdue {
+      border-color: var(--red);
+      box-shadow: 4px 4px 0px var(--red);
+      background: #FFF7F7;
+    }
+    .barista-task-card.rejected {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+    .barista-task-card.done {
+      opacity: 0.78;
+      background: var(--bg);
+    }
+    .barista-task-btn {
+      min-block-size: 48px;
+      font-size: 13px;
+      flex: 1 1 150px;
+    }
+    .task-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-block-size: 180px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
+      padding-right: 4px;
+    }
+    .task-timeline-item {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 9px;
+      background: var(--bg);
+      border-left: 3px solid var(--red);
+      border-radius: 6px;
+    }
+    .task-preset-pill {
+      background: var(--bg);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .task-preset-pill:hover {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* ==========================================================================
+       SOHO BIG ASS CALENDAR (VISTA ANUAL 12 MESES x 31 DÍAS — SOLO ADMIN)
+       ========================================================================== */
+    .bigcal-shell {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 6px 6px 0px var(--ink);
+      overflow: hidden;
+    }
+    .bigcal-scroll {
+      overflow-x: auto;
+      width: 100%;
+    }
+    .bigcal-table {
+      width: 100%;
+      min-width: 1280px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .bigcal-table thead th {
+      background: var(--ink);
+      color: var(--surface);
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      padding: 11px 4px;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 4;
+    }
+    .bigcal-table thead th.bigcal-day-col {
+      width: 38px;
+      background: var(--red);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+    .bigcal-table tbody td {
+      border-right: 1px solid rgba(20, 20, 20, 0.15);
+      border-bottom: 1px solid rgba(20, 20, 20, 0.14);
+      padding: 3px 4px;
+      vertical-align: top;
+      height: 36px;
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+    .bigcal-table tbody td:hover:not(.bigcal-invalid):not(.bigcal-row-num) {
+      background: var(--red-soft);
+    }
+    .bigcal-row-num {
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--ink);
+      text-align: center;
+      vertical-align: middle !important;
+      cursor: default !important;
+      border-right: 2px solid var(--ink) !important;
+    }
+    .bigcal-weekend {
+      background: #ECECE6;
+    }
+    .bigcal-invalid {
+      background: repeating-linear-gradient(-45deg, #F1F2EE, #F1F2EE 4px, #E2E3DC 4px, #E2E3DC 8px);
+      cursor: default !important;
+    }
+    .bigcal-today {
+      outline: 2.5px solid var(--red);
+      outline-offset: -2px;
+      background: #FFF2F2 !important;
+    }
+    .bigcal-cell-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      color: var(--muted);
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+    .bigcal-pill {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.15;
+      padding: 2px 4px;
+      border-radius: 4px;
+      margin-top: 2px;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.01em;
+    }
+    .bigcal-cat-event { background: #E51B1F; }
+    .bigcal-cat-drop { background: #141414; }
+    .bigcal-cat-restock { background: #C95B2B; }
+    .bigcal-cat-finance { background: #B07D12; }
+    .bigcal-cat-marketing { background: #2E6F40; }
+
+    .bigcal-legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    @media print {
+      @page { size: landscape; margin: 8mm; }
+      body * { visibility: hidden; }
+      #admin-tab-calendar, #admin-tab-calendar * { visibility: visible; }
+      #admin-tab-calendar {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        padding: 0 !important;
+      }
+      .bigcal-no-print { display: none !important; }
+      .bigcal-table { min-width: 100% !important; font-size: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -1369,6 +1760,10 @@
           <span>KDS Comandas</span>
           <span class="tag tag-red" id="barista-nav-pending-count" style="font-size: 9px; padding: 2px 7px;">0</span>
         </button>
+        <button class="ops-nav-btn" id="bnav-tasks" onclick="switchBaristaTab('tasks')">
+          <span>Tasks del Día</span>
+          <span class="tag tag-red" id="barista-nav-tasks-count" style="font-size: 9px; padding: 2px 7px;">0</span>
+        </button>
         <button class="ops-nav-btn" id="bnav-pos" onclick="switchBaristaTab('pos')">
           <span>Caja Rápida (POS)</span>
           <span style="font-family: var(--font-mono); font-size: 10px;">$</span>
@@ -1391,6 +1786,15 @@
 
       <!-- MAIN BARISTA WORKSPACE -->
       <main class="ops-main">
+
+        <!-- ALERTA EN VIVO DE TASKS URGENTES / DEVUELTAS POR ADMIN -->
+        <div id="barista-task-alert-banner" class="soho-card" style="background: var(--red-soft); border-color: var(--red); margin-bottom: 16px; display: none; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <div>
+            <span class="tag tag-red" id="barista-task-alert-tag">ATENCIÓN TASKS</span>
+            <strong style="font-size: 13px; margin-left: 8px; color: var(--red);" id="barista-task-alert-text">Tienes tareas pendientes o devueltas por Admin HQ.</strong>
+          </div>
+          <button type="button" class="btn btn-sm btn-red" onclick="switchBaristaTab('tasks')">VER MIS TASKS →</button>
+        </div>
 
         <!-- TAB 1: KDS COMANDAS EN VIVO (ESTILO SQUARE KDS / POLOTAB) -->
         <div id="barista-tab-kds">
@@ -1505,6 +1909,59 @@
           </div>
         </div>
 
+        <!-- TAB 5: TASKS DEL DÍA (VISTA EQUIPO / BARISTA CON EVIDENCIA OBLIGATORIA) -->
+        <div id="barista-tab-tasks" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+            <div>
+              <span class="tag tag-red">SOHO TASKS · EVIDENCIA OBLIGATORIA · SIN EXCUSAS</span>
+              <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">MIS TASKS DEL DÍA</h1>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <label for="barista-member-select" style="font-family: var(--font-mono); font-size: 10px; font-weight: 800; color: var(--muted);">PERFIL ACTIVO:</label>
+              <select id="barista-member-select" class="input-field" style="width: auto; min-width: 210px; padding: 8px 12px; font-size: 12px;" onchange="setActiveBaristaMember(this.value)"></select>
+            </div>
+          </div>
+
+          <!-- KPIs DEL TURNO PARA EL COLABORADOR -->
+          <div class="kpi-grid-4" style="margin-bottom: 16px;">
+            <div class="kpi-tile accent">
+              <div class="kpi-label">TU CUMPLIMIENTO HOY</div>
+              <div class="kpi-value" id="btask-kpi-pct">0%</div>
+              <div class="kpi-delta" id="btask-kpi-sub">0/0 aprobadas por Admin</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">POR HACER / EN PROCESO</div>
+              <div class="kpi-value" style="color: var(--ink);" id="btask-kpi-open">0</div>
+              <div class="kpi-delta" style="color: var(--muted);">Mueve a Empezar al iniciar</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">EN REVISIÓN ADMIN</div>
+              <div class="kpi-value" style="color: var(--red);" id="btask-kpi-review">0</div>
+              <div class="kpi-delta" style="color: var(--muted);">Evidencia enviada</div>
+            </div>
+            <div class="kpi-tile" id="btask-kpi-overdue-tile" style="background: var(--red-soft); border-color: var(--red);">
+              <div class="kpi-label" style="color: var(--red);">ATRASADAS / DEVUELTAS</div>
+              <div class="kpi-value" style="color: var(--red);" id="btask-kpi-overdue">0</div>
+              <div class="kpi-delta" style="color: var(--red);">Prioridad máxima</div>
+            </div>
+          </div>
+
+          <!-- FILTROS RÁPIDOS BARISTA -->
+          <div class="tasks-filter-bar">
+            <div class="tasks-filter-group">
+              <button type="button" class="btn btn-sm btn-red" id="btask-flt-mine" onclick="setBaristaTaskFilter('mine')">MIS TASKS</button>
+              <button type="button" class="btn btn-sm" id="btask-flt-barra" onclick="setBaristaTaskFilter('barra')">TODA LA BARRA</button>
+              <button type="button" class="btn btn-sm" id="btask-flt-overdue" onclick="setBaristaTaskFilter('overdue')">ATRASADAS / DEVUELTAS</button>
+              <button type="button" class="btn btn-sm" id="btask-flt-done" onclick="setBaristaTaskFilter('done')">APROBADAS ✓</button>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 10px; font-weight: 800; color: var(--muted);">
+              REGLA: SIN EVIDENCIA NO SE CIERRA · ADMIN APRUEBA
+            </div>
+          </div>
+
+          <div id="barista-tasks-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px;"></div>
+        </div>
+
       </main>
     </div>
   </section>
@@ -1520,7 +1977,8 @@
       </div>
 
       <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <button class="btn btn-sm btn-red" onclick="openAdminSaleModal()">+ COBRO CAJA</button>
+        <button class="btn btn-sm btn-red" onclick="openNewTaskModal()">+ ASIGNAR TASK</button>
+        <button class="btn btn-sm" onclick="openAdminSaleModal()">+ COBRO CAJA</button>
         <button class="btn btn-sm" onclick="requestProfileAccess('barista')">BARISTA KDS</button>
         <button class="btn btn-sm" onclick="requestProfileAccess('client')">MENÚ PÚBLICO</button>
         <button class="btn btn-sm" onclick="logoutCurrentProfile('admin')">SALIR</button>
@@ -1530,6 +1988,12 @@
     <div class="ops-shell">
       <!-- SIDEBAR ADMIN (SOHO OS 100% PROPIO — PESOS MXN) -->
       <aside class="ops-sidebar">
+        <div class="ops-sidebar-label">EQUIPO & TASKS HQ</div>
+        <button class="ops-nav-btn" id="anav-tasks" onclick="switchAdminTab('tasks')">
+          <span>Tasks del Día (Equipo)</span>
+          <span class="tag tag-red" id="admin-nav-tasks-badge" style="font-size: 9px; padding: 2px 7px;">0</span>
+        </button>
+
         <div class="ops-sidebar-label">ANALÍTICA & FINANZAS (MXN)</div>
         <button class="ops-nav-btn active" id="anav-overview" onclick="switchAdminTab('overview')">
           <span>Resumen & Ventas</span>
@@ -1564,6 +2028,10 @@
         <button class="ops-nav-btn" id="anav-community" onclick="switchAdminTab('community')">
           <span>Drops, Rush & Pagos</span>
         </button>
+        <button class="ops-nav-btn" id="anav-calendar" onclick="switchAdminTab('calendar')">
+          <span>Big Ass Calendar</span>
+          <span class="tag tag-red" style="font-size: 8px; padding: 2px 6px;">AÑO</span>
+        </button>
 
         <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.14);">
           <div style="font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.55);">SISTEMA PROPIO</div>
@@ -1592,6 +2060,7 @@
               <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">RESUMEN EJECUTIVO DE HOY</h1>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn btn-sm btn-ink" onclick="switchAdminTab('tasks')">EQUIPO & TASKS HQ (<span id="overview-tasks-pill">0</span>)</button>
               <button class="btn btn-sm" onclick="switchAdminTab('finances')">HOJA INGRESOS / EGRESOS</button>
               <button class="btn btn-sm btn-red" onclick="exportShiftCsv()">EXPORTAR VENTAS CSV ↓</button>
             </div>
@@ -1947,6 +2416,187 @@
           </div>
         </div>
 
+        <!-- TAB 10: EQUIPO & TASKS HQ (CLICKUP x NOTION 100% PROPIO) -->
+        <div id="admin-tab-tasks" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+            <div>
+              <span class="tag tag-red">SOHO TASKS HQ · CLICKUP × NOTION PROPIO · ANTI-EXCUSAS</span>
+              <h1 class="brand-heading" style="font-size: 30px; margin-top: 6px;">CONTROL DE TASKS & EQUIPO</h1>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-sm btn-red" onclick="openNewTaskModal()">+ ASIGNAR TASK</button>
+              <button type="button" class="btn btn-sm btn-ink" onclick="loadDailyRoutineTasks()">CARGAR RUTINA DE HOY</button>
+              <button type="button" class="btn btn-sm" onclick="sendDailyTasksWhatsApp()">WHATSAPP EQUIPO ↗</button>
+              <button type="button" class="btn btn-sm" onclick="openManageTeamModal()">GESTIONAR EQUIPO</button>
+            </div>
+          </div>
+
+          <!-- KPIs GLOBALES DEL EQUIPO -->
+          <div class="kpi-grid-4" style="margin-bottom: 16px;">
+            <div class="kpi-tile accent">
+              <div class="kpi-label">CUMPLIMIENTO HOY</div>
+              <div class="kpi-value" id="atask-kpi-pct">0%</div>
+              <div class="kpi-delta" id="atask-kpi-ratio">0 / 0 tasks aprobadas</div>
+            </div>
+            <div class="kpi-tile" style="border-color: var(--red);">
+              <div class="kpi-label" style="color: var(--red);">POR REVISAR (TU FIRMA)</div>
+              <div class="kpi-value" style="color: var(--red);" id="atask-kpi-review">0</div>
+              <div class="kpi-delta" style="color: var(--muted);">Esperando tu aprobación</div>
+            </div>
+            <div class="kpi-tile" style="background: var(--red-soft); border-color: var(--red);">
+              <div class="kpi-label" style="color: var(--red);">ATRASADAS EN ROJO</div>
+              <div class="kpi-value" style="color: var(--red);" id="atask-kpi-overdue">0</div>
+              <div class="kpi-delta" style="color: var(--red);">Vencieron hora límite</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">EN PROCESO AHORA</div>
+              <div class="kpi-value" style="color: var(--ink);" id="atask-kpi-doing">0</div>
+              <div class="kpi-delta" style="color: var(--muted);">Equipo trabajando ahorita</div>
+            </div>
+          </div>
+
+          <!-- SCOREBOARD POR PERSONA (CLIC PARA FILTRAR) -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
+            <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: var(--ink);">SCOREBOARD DE RENDIMIENTO POR PERSONA (TOCA UNA TARJETA PARA FILTRAR)</span>
+            <button type="button" class="btn btn-sm" id="atask-clear-assignee-btn" style="display: none; padding: 4px 10px; font-size: 10px;" onclick="setTasksAssigneeFilter('all')">VER TODO EL EQUIPO ✕</button>
+          </div>
+          <div class="team-score-grid" id="admin-team-scoreboard"></div>
+
+          <!-- BARRA DE VISTAS Y FILTROS (CLICKUP BOARD / NOTION LIST) -->
+          <search>
+            <div class="tasks-filter-bar">
+              <div class="tasks-filter-group">
+                <button type="button" class="btn btn-sm btn-ink" id="tview-board" onclick="setTasksViewMode('board')">TABLERO (4 COLS)</button>
+                <button type="button" class="btn btn-sm" id="tview-list" onclick="setTasksViewMode('list')">LISTA (NOTION)</button>
+                <span style="opacity: 0.25;">|</span>
+                <button type="button" class="btn btn-sm btn-red" id="tscope-all" onclick="setTasksScopeFilter('all')">TODOS</button>
+                <button type="button" class="btn btn-sm" id="tscope-admin" onclick="setTasksScopeFilter('admin')">TEAM ADMIN</button>
+                <button type="button" class="btn btn-sm" id="tscope-barista" onclick="setTasksScopeFilter('barista')">BARISTAS</button>
+                <span style="opacity: 0.25;">|</span>
+                <button type="button" class="btn btn-sm" id="tquick-overdue" onclick="toggleTasksQuickFilter('overdue')">SOLO ATRASADAS</button>
+                <button type="button" class="btn btn-sm" id="tquick-review" onclick="toggleTasksQuickFilter('review')">POR REVISAR</button>
+              </div>
+              <div class="tasks-filter-group" style="flex: 1 1 200px; justify-content: flex-end;">
+                <label for="admin-tasks-search" class="visually-hidden" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;">Buscar task</label>
+                <input type="search" id="admin-tasks-search" class="input-field" placeholder="Buscar task, área o persona..." style="max-width: 240px; padding: 7px 11px; font-size: 12px;" oninput="setTasksSearch(this.value)">
+              </div>
+            </div>
+          </search>
+
+          <!-- VISTA 1: TABLERO CLICKUP (4 COLUMNAS) -->
+          <div id="admin-tasks-board" class="tasks-board"></div>
+
+          <!-- VISTA 2: LISTA / TABLA NOTION -->
+          <div id="admin-tasks-list-wrap" class="sheet-table-wrap" style="display: none;">
+            <table class="sheet-table">
+              <thead>
+                <tr>
+                  <th>TASK & INSTRUCCIÓN</th>
+                  <th>RESPONSABLE</th>
+                  <th>ÁREA</th>
+                  <th>LÍMITE</th>
+                  <th>ESTADO</th>
+                  <th>EVIDENCIA</th>
+                  <th style="text-align: right;">ACCIÓN ADMIN</th>
+                </tr>
+              </thead>
+              <tbody id="admin-tasks-list-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 11: SOHO BIG ASS CALENDAR (VISTA ANUAL 12 MESES — SOLO ADMIN) -->
+        <div id="admin-tab-calendar" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+            <div>
+              <span class="tag tag-red">SOLO ADMIN HQ · PLAN ANUAL DE PARED (12 MESES × 31 DÍAS)</span>
+              <h1 class="brand-heading" style="font-size: 32px; margin-top: 6px;">
+                <span class="soho-word">SOHO</span> BIG ASS CALENDAR <span id="bigcal-year-heading">2027</span>
+              </h1>
+            </div>
+            <div class="bigcal-no-print" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <select id="bigcal-year-select" class="input-field" style="width: auto; margin-top: 0; padding: 8px 12px; font-size: 12px;" onchange="setBigCalYear(parseInt(this.value, 10))">
+                <option value="2026">AÑO 2026</option>
+                <option value="2027" selected>AÑO 2027</option>
+                <option value="2028">AÑO 2028</option>
+              </select>
+              <button type="button" class="btn btn-sm btn-red" onclick="openBigCalModal(null)">+ AGREGAR FECHA</button>
+              <button type="button" class="btn btn-sm btn-ink" onclick="window.print()">IMPRIMIR POSTER / PDF</button>
+              <button type="button" class="btn btn-sm" onclick="exportBigCalCsv()">EXPORTAR CSV ↓</button>
+            </div>
+          </div>
+
+          <!-- KPIs ANUALES DEL CALENDARIO -->
+          <div class="kpi-grid-4 bigcal-no-print" style="margin-bottom: 14px;">
+            <div class="kpi-tile accent">
+              <div class="kpi-label">HITOS EN EL AÑO</div>
+              <div class="kpi-value" id="bigcal-kpi-total">0</div>
+              <div class="kpi-delta">Toca cualquier día para editar</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">EVENTOS & POP-UPS</div>
+              <div class="kpi-value" style="color: var(--red);" id="bigcal-kpi-events">0</div>
+              <div class="kpi-delta" style="color: var(--muted);">Run Club, Vinyl, Workshops</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">DROPS & TEMPORADAS</div>
+              <div class="kpi-value" style="color: var(--ink);" id="bigcal-kpi-drops">0</div>
+              <div class="kpi-delta" style="color: var(--muted);">Lanzamientos de menú</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">IMPORTACIONES JAPÓN</div>
+              <div class="kpi-value" style="color: #C95B2B;" id="bigcal-kpi-restock">0</div>
+              <div class="kpi-delta" style="color: var(--muted);">Matcha & Vasos SOHO</div>
+            </div>
+          </div>
+
+          <!-- FILTROS / CÓDIGO DE COLORES (IGUAL AL BIG ASS CALENDAR) -->
+          <div class="bigcal-no-print" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 14px;">
+            <button type="button" class="btn btn-sm btn-red" id="bigcal-flt-all" onclick="setBigCalFilter('all')">VER TODO</button>
+            <button type="button" class="btn btn-sm" id="bigcal-flt-event" onclick="setBigCalFilter('event')">
+              <span class="bigcal-legend-dot bigcal-cat-event"></span> EVENTO / POP-UP
+            </button>
+            <button type="button" class="btn btn-sm" id="bigcal-flt-drop" onclick="setBigCalFilter('drop')">
+              <span class="bigcal-legend-dot bigcal-cat-drop"></span> DROP / MENÚ
+            </button>
+            <button type="button" class="btn btn-sm" id="bigcal-flt-restock" onclick="setBigCalFilter('restock')">
+              <span class="bigcal-legend-dot bigcal-cat-restock"></span> IMPORTACIÓN / RESTOCK
+            </button>
+            <button type="button" class="btn btn-sm" id="bigcal-flt-finance" onclick="setBigCalFilter('finance')">
+              <span class="bigcal-legend-dot bigcal-cat-finance"></span> RENTA / SAT / FINANZAS
+            </button>
+            <button type="button" class="btn btn-sm" id="bigcal-flt-marketing" onclick="setBigCalFilter('marketing')">
+              <span class="bigcal-legend-dot bigcal-cat-marketing"></span> MARKETING / SHOOT
+            </button>
+          </div>
+
+          <!-- SÁBANA GIGANTE ANUAL: 12 MESES x 31 DÍAS -->
+          <div class="bigcal-shell">
+            <div class="bigcal-scroll">
+              <table class="bigcal-table">
+                <thead>
+                  <tr>
+                    <th class="bigcal-day-col">DÍA</th>
+                    <th>ENE</th>
+                    <th>FEB</th>
+                    <th>MAR</th>
+                    <th>ABR</th>
+                    <th>MAY</th>
+                    <th>JUN</th>
+                    <th>JUL</th>
+                    <th>AGO</th>
+                    <th>SEP</th>
+                    <th>OCT</th>
+                    <th>NOV</th>
+                    <th>DIC</th>
+                  </tr>
+                </thead>
+                <tbody id="bigcal-grid-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
       </main>
     </div>
   </section>
@@ -2244,6 +2894,61 @@
   </div>
 
   <!-- ==========================================================================
+       MODAL BIG ASS CALENDAR: EDITAR / AGREGAR EVENTO EN UN DÍA (SOLO ADMIN)
+       ========================================================================== -->
+  <div id="modal-bigcal-day" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 500px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px;">
+        <div>
+          <span class="tag tag-red">SOHO BIG ASS CALENDAR · SOLO ADMIN</span>
+          <h3 class="brand-heading" style="font-size: 22px; margin-top: 6px;" id="bigcal-modal-date-title">PLANEAR FECHA</h3>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModals()">CERRAR</button>
+      </div>
+
+      <!-- Eventos ya programados ese día -->
+      <div id="bigcal-modal-existing" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;"></div>
+
+      <div style="border-top: 2px solid var(--red); padding-top: 14px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="font-family: var(--font-mono); font-size: 10px; color: var(--red); font-weight: 700;">+ AGREGAR HITO / EVENTO A ESTE DÍA</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <div>
+            <label style="font-size: 10px; font-weight: 800; color: var(--red);">FECHA (AAAA-MM-DD)</label>
+            <input type="date" id="bigcal-input-date" class="input-field" style="padding: 8px 10px; font-size: 13px;">
+          </div>
+          <div>
+            <label style="font-size: 10px; font-weight: 800; color: var(--red);">CATEGORÍA / COLOR</label>
+            <select id="bigcal-input-cat" class="input-field" style="padding: 8px 10px; font-size: 13px;">
+              <option value="event">ROJO · Evento / Pop-Up</option>
+              <option value="drop">NEGRO · Drop / Menú Temporada</option>
+              <option value="restock">TERRACOTA · Importación Japón / Restock</option>
+              <option value="finance">DORADO · Renta / SAT / Finanzas</option>
+              <option value="marketing">VERDE · Marketing / Shooting</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label style="font-size: 10px; font-weight: 800; color: var(--red);">TÍTULO CORTO (SE VE EN EL CALENDARIO)</label>
+          <input type="text" id="bigcal-input-title" placeholder="Ej. DROP SAKURA MATCHA / PEDIDO JAPÓN 5KG" class="input-field">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 130px; gap: 8px;">
+          <div>
+            <label style="font-size: 10px; font-weight: 800; color: var(--red);">NOTAS / RESPONSABLE</label>
+            <input type="text" id="bigcal-input-notes" placeholder="Detalles, proveedor o encargado..." class="input-field">
+          </div>
+          <div>
+            <label style="font-size: 10px; font-weight: 800; color: var(--red);">PRESUP. MXN</label>
+            <input type="number" id="bigcal-input-budget" placeholder="0" class="input-field">
+          </div>
+        </div>
+        <button type="button" class="btn btn-red" style="width: 100%; margin-top: 4px;" onclick="saveBigCalItem()">
+          GUARDAR EN BIG ASS CALENDAR →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
        MODAL 9: CHECKOUT Y PAGO OBLIGATORIO (PICK-UP AHORA O PROGRAMAR PEDIDO)
        ========================================================================== -->
   <div id="modal-checkout" class="modal-backdrop">
@@ -2401,6 +3106,166 @@
 
         <button class="btn btn-red" style="width: 100%; margin-top: 18px;" onclick="closeModals()">LISTO, VER MI PEDIDO</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL 10: ASIGNAR NUEVA TASK (ADMIN HQ) -->
+  <div id="modal-new-task" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 540px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <div>
+          <span class="tag tag-red">SOHO TASKS HQ · ASIGNACIÓN DIRECTA</span>
+          <h3 class="brand-heading" style="font-size: 22px; margin-top: 4px;" id="new-task-heading">ASIGNAR TASK DEL DÍA</h3>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModals()">CERRAR</button>
+      </div>
+
+      <!-- PLANTILLAS RÁPIDAS 1 CLIC -->
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;">
+        <button type="button" class="task-preset-pill" onclick="applyTaskPreset('Corte + Facturas MXN', 'Finanzas & Facturas', 'URGENTE', '13:00', 'admin', 'Cuadrar Corte Z y subir comprobantes a la Hoja MXN.')">⚡ Facturas & Corte</button>
+        <button type="button" class="task-preset-pill" onclick="applyTaskPreset('Pedido Matcha & Leches', 'Compras & Proveedores', 'URGENTE', '12:00', 'admin', 'Confirmar orden con proveedor y subir folio/captura.')">⚡ Pedido Proveedor</button>
+        <button type="button" class="task-preset-pill" onclick="applyTaskPreset('Reponer Cold Foams & Hielo', 'Operación Barra', 'URGENTE', '14:00', 'barista', 'Preparar lotes frescos y subir foto de estación lista.')">⚡ Lotes Barra</button>
+        <button type="button" class="task-preset-pill" onclick="applyTaskPreset('Publicar Stories & DMs', 'Marketing & Redes', 'HOY', '16:00', 'admin', 'Subir 3 stories del menú y confirmar DMs respondidos.')">⚡ Stories IG</button>
+      </div>
+
+      <form id="form-new-task" aria-labelledby="new-task-heading" onsubmit="submitNewTaskForm(event)" style="display: flex; flex-direction: column; gap: 10px;">
+        <div>
+          <label for="nt-title" style="font-size: 11px; font-weight: 800; color: var(--red); display: block; margin-bottom: 4px;">TÍTULO DE LA TASK *</label>
+          <input type="text" id="nt-title" name="title" required maxlength="120" placeholder="Ej. Pagar factura proveedor de vasos y subir PDF" class="input-field">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div>
+            <label for="nt-assignee" style="font-size: 11px; font-weight: 800; color: var(--red); display: block; margin-bottom: 4px;">RESPONSABLE ÚNICO *</label>
+            <select id="nt-assignee" name="assignee" required class="input-field"></select>
+          </div>
+          <div>
+            <label for="nt-due" style="font-size: 11px; font-weight: 800; color: var(--red); display: block; margin-bottom: 4px;">HORA LÍMITE HOY *</label>
+            <input type="time" id="nt-due" name="dueTime" required value="15:00" class="input-field">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div>
+            <label for="nt-area" style="font-size: 11px; font-weight: 800; color: var(--red); display: block; margin-bottom: 4px;">ÁREA</label>
+            <select id="nt-area" name="area" class="input-field">
+              <option value="Compras & Proveedores">Compras & Proveedores</option>
+              <option value="Finanzas & Facturas">Finanzas & Facturas</option>
+              <option value="Operación Barra">Operación Barra</option>
+              <option value="Marketing & Redes">Marketing & Redes</option>
+              <option value="RH & Nómina">RH & Nómina</option>
+              <option value="Pendientes Generales">Pendientes Generales</option>
+            </select>
+          </div>
+          <div>
+            <label for="nt-priority" style="font-size: 11px; font-weight: 800; color: var(--red); display: block; margin-bottom: 4px;">PRIORIDAD</label>
+            <select id="nt-priority" name="priority" class="input-field">
+              <option value="URGENTE">URGENTE (HOY PRIORIDAD)</option>
+              <option value="HOY" selected>HOY (NORMAL)</option>
+              <option value="SEMANA">ESTA SEMANA</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="nt-desc" style="font-size: 11px; font-weight: 800; color: var(--red); display: block; margin-bottom: 4px;">INSTRUCCIONES & QUÉ EVIDENCIA SUBIR</label>
+          <textarea id="nt-desc" name="description" rows="2" placeholder="Ej. Subir foto del ticket o captura del comprobante SPEI." class="input-field" style="resize: vertical;"></textarea>
+        </div>
+
+        <label style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--red-soft); border: 1.5px solid var(--red); border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer;">
+          <input type="checkbox" id="nt-req-evidence" checked style="width: 16px; height: 16px; accent-color: var(--red);">
+          <span>Candado Anti-Excusas: exigir evidencia (foto o nota/folio) antes de marcar entregada</span>
+        </label>
+
+        <button type="submit" class="btn btn-red" style="width: 100%; min-height: 48px; margin-top: 4px;">ASIGNAR TASK AHORA →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 11: ENTREGAR TASK CON EVIDENCIA (VISTA BARISTA / EQUIPO) -->
+  <div id="modal-task-evidence" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 500px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <div>
+          <span class="tag tag-red">CANDADO DE ENTREGA · COMPROBANTE</span>
+          <h3 class="brand-heading" style="font-size: 21px; margin-top: 4px;" id="ev-modal-heading">ENTREGAR CON EVIDENCIA</h3>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModals()">CERRAR</button>
+      </div>
+
+      <div id="ev-task-summary" style="background: var(--bg); border: 1.5px solid var(--ink); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; font-weight: 800;"></div>
+
+      <form id="form-task-evidence" aria-labelledby="ev-modal-heading" onsubmit="submitTaskEvidenceForm(event)" style="display: flex; flex-direction: column; gap: 10px;">
+        <div>
+          <label for="ev-note" style="font-size: 11px; font-weight: 800; color: var(--red); display: block; margin-bottom: 4px;">NOTA DE ENTREGA / FOLIO / LINK *</label>
+          <textarea id="ev-note" name="evidenceNote" rows="3" placeholder="Ej. Transferencia enviada folio #SPEI-9921 / Barra limpia y foams listos." class="input-field" style="resize: vertical;"></textarea>
+        </div>
+
+        <div>
+          <label for="ev-photo" style="font-size: 11px; font-weight: 800; color: var(--red); display: block; margin-bottom: 4px;">FOTO O CAPTURA DE EVIDENCIA (OPCIONAL O RECOMENDADO)</label>
+          <input type="file" id="ev-photo" accept="image/*" capture="environment" class="input-field" onchange="handleEvidencePhotoUpload(event)">
+          <div id="ev-photo-preview-wrap" style="display: none; margin-top: 8px;">
+            <img id="ev-photo-preview" src="" alt="Vista previa evidencia" class="task-evidence-thumb">
+            <button type="button" class="btn btn-sm" style="margin-top: 6px;" onclick="clearEvidencePhoto()">QUITAR FOTO</button>
+          </div>
+        </div>
+
+        <div id="ev-error-box" role="alert" style="display: none; background: var(--red-soft); border: 1.5px solid var(--red); border-radius: 10px; padding: 9px 11px; font-size: 12px; font-weight: 800; color: var(--red);"></div>
+
+        <button type="submit" class="btn btn-red" style="width: 100%; min-height: 48px;">ENVIAR A REVISIÓN DE ADMIN →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 12: DETALLE, EVIDENCIA & BITÁCORA DE TASK (NOTION INSPECTOR) -->
+  <div id="modal-task-detail" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 560px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
+        <div>
+          <div id="td-tags" class="task-meta-row"></div>
+          <h3 class="brand-heading" style="font-size: 22px; margin-top: 6px;" id="td-title">DETALLE DE TASK</h3>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModals()">CERRAR</button>
+      </div>
+
+      <div id="td-body" style="display: flex; flex-direction: column; gap: 12px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 13: GESTIONAR EQUIPO (ADMIN & BARISTAS) -->
+  <div id="modal-manage-team" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 500px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <div>
+          <span class="tag tag-ink">EQUIPO SOHO SALTILLO</span>
+          <h3 class="brand-heading" style="font-size: 21px; margin-top: 4px;" id="manage-team-heading">EQUIPO ADMIN & BARRA</h3>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModals()">CERRAR</button>
+      </div>
+
+      <div id="manage-team-list" style="display: flex; flex-direction: column; gap: 8px; max-block-size: 220px; overflow-y: auto; margin-bottom: 14px;"></div>
+
+      <form id="form-add-member" aria-labelledby="manage-team-heading" onsubmit="submitAddTeamMember(event)" style="border-top: 2px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+        <div style="font-size: 11px; font-weight: 800; color: var(--red);">+ AGREGAR INTEGRANTE AL EQUIPO</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <div>
+            <label for="tm-name" style="font-size: 10px; font-weight: 800; color: var(--muted);">NOMBRE *</label>
+            <input type="text" id="tm-name" required placeholder="Ej. Mariana P." class="input-field">
+          </div>
+          <div>
+            <label for="tm-scope" style="font-size: 10px; font-weight: 800; color: var(--muted);">VISTA / ÁREA *</label>
+            <select id="tm-scope" class="input-field">
+              <option value="admin">Equipo Admin</option>
+              <option value="barista">Barra / Barista</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="tm-role" style="font-size: 10px; font-weight: 800; color: var(--muted);">PUESTO *</label>
+          <input type="text" id="tm-role" required placeholder="Ej. Compras & Inventarios" class="input-field">
+        </div>
+        <button type="submit" class="btn btn-red btn-sm" style="width: 100%; min-height: 44px;">GUARDAR INTEGRANTE</button>
+      </form>
     </div>
   </div>
 
@@ -2606,6 +3471,243 @@
 
     let LEDGER_ENTRIES = JSON.parse(localStorage.getItem('soho_ledger_v8')) || DEFAULT_LEDGER;
 
+    // =========================================================================
+    // SOHO TASKS HQ (CLICKUP x NOTION PROPIO — EQUIPO ADMIN + BARISTA)
+    // =========================================================================
+    const DEFAULT_TEAM_MEMBERS = [
+      { id: 'daniel', name: 'Daniel M.', role: 'Barista Líder · Barra 01', scope: 'barista', initials: 'DM' },
+      { id: 'valeria_b', name: 'Fer G.', role: 'Barista Apoyo · Barra', scope: 'barista', initials: 'FG' },
+      { id: 'sofia', name: 'Sofía R.', role: 'Admin & Proveedores', scope: 'admin', initials: 'SR' },
+      { id: 'diego', name: 'Diego L.', role: 'Finanzas & Facturación', scope: 'admin', initials: 'DL' },
+      { id: 'camila', name: 'Camila V.', role: 'Marketing & Comunidad', scope: 'admin', initials: 'CV' }
+    ];
+
+    const DEFAULT_DAILY_ROUTINES = [
+      {
+        routineKey: 'rt_bar_foams',
+        title: 'Preparar lotes de Cold Foams & tamizar Matcha Japón',
+        description: 'Batir Signature, Banana, Pistacchio y Strawberry Foam; revisar agua filtrada y foto de estación lista.',
+        assigneeId: 'daniel',
+        scope: 'barista',
+        area: 'Operación Barra',
+        priority: 'URGENTE',
+        dueTime: '09:30',
+        requireEvidence: true
+      },
+      {
+        routineKey: 'rt_bar_milks',
+        title: 'Conteo físico de Special Milks, Vasos y Pastry',
+        description: 'Verificar Avena, Almendra, Coco, vasos Pocket/Med/Baggy y actualizar 86 si falta algo.',
+        assigneeId: 'daniel',
+        scope: 'barista',
+        area: 'Operación Barra',
+        priority: 'HOY',
+        dueTime: '11:00',
+        requireEvidence: true
+      },
+      {
+        routineKey: 'rt_bar_cierre',
+        title: 'Limpieza profunda de barra, molino y purga de vapor',
+        description: 'Subir foto de barra limpia, refrigeradores cerrados y reporte de merma antes de cerrar turno.',
+        assigneeId: 'valeria_b',
+        scope: 'barista',
+        area: 'Operación Barra',
+        priority: 'HOY',
+        dueTime: '20:30',
+        requireEvidence: true
+      },
+      {
+        routineKey: 'rt_adm_proveedores',
+        title: 'Confirmar pedido semanal de Matcha, Leches y Vasos',
+        description: 'Revisar alerta de Restock en SOHO OS, mandar orden a proveedores y subir folio o captura de confirmación.',
+        assigneeId: 'sofia',
+        scope: 'admin',
+        area: 'Compras & Proveedores',
+        priority: 'URGENTE',
+        dueTime: '12:00',
+        requireEvidence: true
+      },
+      {
+        routineKey: 'rt_adm_facturas',
+        title: 'Conciliar Corte Z de ayer + subir facturas a Hoja MXN',
+        description: 'Cuadrar depósitos Santander (Stripe/Terminal/Efectivo), cargar gastos y dejar nota de cuadre.',
+        assigneeId: 'diego',
+        scope: 'admin',
+        area: 'Finanzas & Facturas',
+        priority: 'URGENTE',
+        dueTime: '13:30',
+        requireEvidence: true
+      },
+      {
+        routineKey: 'rt_adm_ig',
+        title: 'Publicar Stories del Drop del día + responder DMs Saltillo',
+        description: 'Subir 3 stories del Banana Pudding Matcha y confirmar que no queden mensajes sin responder.',
+        assigneeId: 'camila',
+        scope: 'admin',
+        area: 'Marketing & Redes',
+        priority: 'HOY',
+        dueTime: '15:00',
+        requireEvidence: true
+      }
+    ];
+
+    const DEFAULT_TASKS = [
+      {
+        id: 'TSK-101',
+        routineKey: 'rt_bar_foams',
+        title: 'Preparar lotes de Cold Foams & tamizar Matcha Japón',
+        description: 'Batir Signature, Banana, Pistacchio y Strawberry Foam; revisar agua filtrada y subir foto de barra lista.',
+        assigneeId: 'daniel',
+        scope: 'barista',
+        area: 'Operación Barra',
+        priority: 'URGENTE',
+        dueTime: '09:30',
+        status: 'done',
+        requireEvidence: true,
+        evidenceNote: '4 foams listos, matcha tamizado 120g y agua filtrada revisada.',
+        evidenceImage: '',
+        rejectionReason: '',
+        isRoutine: true,
+        createdAt: '08:45 AM',
+        startedAt: '08:52 AM',
+        submittedAt: '09:18 AM',
+        approvedAt: '09:24 AM',
+        history: [
+          { time: '08:45 AM', actor: 'Admin HQ', text: 'Asignó rutina diaria (límite 09:30).' },
+          { time: '08:52 AM', actor: 'Daniel M.', text: 'Inició ejecución.' },
+          { time: '09:18 AM', actor: 'Daniel M.', text: 'Entregó con evidencia para revisión.' },
+          { time: '09:24 AM', actor: 'Admin HQ', text: 'Aprobó entrega ✓.' }
+        ]
+      },
+      {
+        id: 'TSK-102',
+        routineKey: 'rt_bar_milks',
+        title: 'Conteo físico de Special Milks, Vasos y Pastry',
+        description: 'Verificar Avena, Almendra, Coco, vasos Pocket/Med/Baggy y subir nota con existencias reales.',
+        assigneeId: 'daniel',
+        scope: 'barista',
+        area: 'Operación Barra',
+        priority: 'HOY',
+        dueTime: '14:00',
+        status: 'doing',
+        requireEvidence: true,
+        evidenceNote: '',
+        evidenceImage: '',
+        rejectionReason: '',
+        isRoutine: true,
+        createdAt: '09:00 AM',
+        startedAt: '10:15 AM',
+        submittedAt: '',
+        approvedAt: '',
+        history: [
+          { time: '09:00 AM', actor: 'Admin HQ', text: 'Asignó rutina diaria (límite 14:00).' },
+          { time: '10:15 AM', actor: 'Daniel M.', text: 'Marcó EN PROCESO.' }
+        ]
+      },
+      {
+        id: 'TSK-103',
+        routineKey: 'rt_adm_proveedores',
+        title: 'Confirmar pedido semanal de Matcha, Leches y Vasos',
+        description: 'Revisar alerta de Restock en SOHO OS, mandar orden a proveedores y subir captura o folio de pedido.',
+        assigneeId: 'sofia',
+        scope: 'admin',
+        area: 'Compras & Proveedores',
+        priority: 'URGENTE',
+        dueTime: '12:00',
+        status: 'review',
+        requireEvidence: true,
+        evidenceNote: 'Pedido confirmado folio #PRV-8841 (entrega mañana 8:30 AM en local Saltillo).',
+        evidenceImage: '',
+        rejectionReason: '',
+        isRoutine: true,
+        createdAt: '08:50 AM',
+        startedAt: '09:30 AM',
+        submittedAt: '11:42 AM',
+        approvedAt: '',
+        history: [
+          { time: '08:50 AM', actor: 'Admin HQ', text: 'Asignó tarea urgente (límite 12:00).' },
+          { time: '09:30 AM', actor: 'Sofía R.', text: 'Inició gestión con proveedores.' },
+          { time: '11:42 AM', actor: 'Sofía R.', text: 'Subió folio #PRV-8841 y envió a POR REVISAR.' }
+        ]
+      },
+      {
+        id: 'TSK-104',
+        routineKey: 'rt_adm_facturas',
+        title: 'Conciliar Corte Z de ayer + subir facturas a Hoja MXN',
+        description: 'Cuadrar depósitos Santander (Stripe/Terminal/Efectivo), cargar egresos y adjuntar comprobante.',
+        assigneeId: 'diego',
+        scope: 'admin',
+        area: 'Finanzas & Facturas',
+        priority: 'URGENTE',
+        dueTime: '13:30',
+        status: 'todo',
+        requireEvidence: true,
+        evidenceNote: '',
+        evidenceImage: '',
+        rejectionReason: '',
+        isRoutine: true,
+        createdAt: '08:55 AM',
+        startedAt: '',
+        submittedAt: '',
+        approvedAt: '',
+        history: [
+          { time: '08:55 AM', actor: 'Admin HQ', text: 'Asignó tarea urgente (límite 13:30).' }
+        ]
+      },
+      {
+        id: 'TSK-105',
+        routineKey: 'rt_adm_ig',
+        title: 'Publicar Stories del Drop del día + responder DMs Saltillo',
+        description: 'Subir 3 stories del Banana Pudding Matcha y confirmar bandeja en cero.',
+        assigneeId: 'camila',
+        scope: 'admin',
+        area: 'Marketing & Redes',
+        priority: 'HOY',
+        dueTime: '16:00',
+        status: 'doing',
+        requireEvidence: true,
+        evidenceNote: '',
+        evidenceImage: '',
+        rejectionReason: '',
+        isRoutine: true,
+        createdAt: '09:10 AM',
+        startedAt: '11:00 AM',
+        submittedAt: '',
+        approvedAt: '',
+        history: [
+          { time: '09:10 AM', actor: 'Admin HQ', text: 'Asignó tarea del día (límite 16:00).' },
+          { time: '11:00 AM', actor: 'Camila V.', text: 'Empezó grabación y edición de stories.' }
+        ]
+      },
+      {
+        id: 'TSK-106',
+        routineKey: 'rt_bar_cierre',
+        title: 'Limpieza profunda de barra, molino y purga de vapor',
+        description: 'Subir foto de barra limpia, refrigeradores cerrados y reporte de merma antes de cerrar turno.',
+        assigneeId: 'valeria_b',
+        scope: 'barista',
+        area: 'Operación Barra',
+        priority: 'HOY',
+        dueTime: '20:30',
+        status: 'todo',
+        requireEvidence: true,
+        evidenceNote: '',
+        evidenceImage: '',
+        rejectionReason: '',
+        isRoutine: true,
+        createdAt: '09:00 AM',
+        startedAt: '',
+        submittedAt: '',
+        approvedAt: '',
+        history: [
+          { time: '09:00 AM', actor: 'Admin HQ', text: 'Asignó rutina de cierre (límite 20:30).' }
+        ]
+      }
+    ];
+
+    let TEAM_MEMBERS = JSON.parse(localStorage.getItem('soho_team_v9')) || DEFAULT_TEAM_MEMBERS;
+    let TASKS_LIST = JSON.parse(localStorage.getItem('soho_tasks_v9')) || DEFAULT_TASKS;
+
     const state = {
       activeCategory: 'all',
       activeClientSection: 'menu',
@@ -2663,6 +3765,15 @@
       checkoutPaymentMethod: 'card',
       activeBaristaTab: 'kds',
       activeAdminTab: 'overview',
+      tasksViewMode: 'board',
+      tasksScopeFilter: 'all',
+      tasksAssigneeFilter: 'all',
+      tasksQuickFilter: 'all',
+      tasksSearch: '',
+      activeBaristaMemberId: 'daniel',
+      activeEvidenceTaskId: null,
+      activeDetailTaskId: null,
+      tempEvidenceImage: '',
       kdsFilter: 'active',
       posCategory: 'all',
       posSizeIdx: 0,
@@ -2702,6 +3813,8 @@
         localStorage.setItem('soho_deals_v8', JSON.stringify(DEALS_ITEMS));
         localStorage.setItem('soho_events_v8', JSON.stringify(EVENTS_ITEMS));
         localStorage.setItem('soho_ledger_v8', JSON.stringify(LEDGER_ENTRIES));
+        localStorage.setItem('soho_team_v9', JSON.stringify(TEAM_MEMBERS));
+        localStorage.setItem('soho_tasks_v9', JSON.stringify(TASKS_LIST));
       } catch (e) {}
     }
 
@@ -4144,7 +5257,7 @@
     // =========================================================================
     function switchBaristaTab(tab) {
       state.activeBaristaTab = tab;
-      ['kds', 'pos', '86', 'loyalty'].forEach(t => {
+      ['kds', 'tasks', 'pos', '86', 'loyalty'].forEach(t => {
         const panel = document.getElementById(`barista-tab-${t}`);
         const nav = document.getElementById(`bnav-${t}`);
         if (panel) panel.style.display = (t === tab ? 'block' : 'none');
@@ -4453,6 +5566,7 @@
       }
 
       renderInventoryCards('barista-stock-grid', false);
+      renderBaristaTasks();
     }
 
     function renderBaristaCustomerCard() {
@@ -4511,7 +5625,7 @@
     // =========================================================================
     function switchAdminTab(tab) {
       state.activeAdminTab = tab;
-      ['overview', 'finances', 'corte', 'inventory', 'recipes', 'orders', 'catalog', 'crm', 'community'].forEach(t => {
+      ['overview', 'tasks', 'finances', 'corte', 'inventory', 'recipes', 'orders', 'catalog', 'crm', 'community', 'calendar'].forEach(t => {
         const panel = document.getElementById(`admin-tab-${t}`);
         const nav = document.getElementById(`anav-${t}`);
         if (panel) panel.style.display = (t === tab ? 'block' : 'none');
@@ -4790,6 +5904,7 @@
 
       renderFinanceLedger();
       renderRecipesTable();
+      renderBigAssCalendar();
 
       // Gráfica Ventas por Hora (Square style)
       const chartEl = document.getElementById('admin-hourly-chart');
@@ -4928,6 +6043,892 @@
       `).join('');
 
       renderInventoryCards('admin-stock-grid', true);
+      renderAdminTasks();
+    }
+
+    // =========================================================================
+    // 8D. SOHO TASKS HQ (CLICKUP x NOTION PROPIO — ADMIN HQ & BARISTA SYNC)
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getNowTimeLabel() {
+      return new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function formatDueTime12h(hhmm) {
+      if (!hhmm || !hhmm.includes(':')) return hhmm || 'Hoy';
+      const [hRaw, mRaw] = hhmm.split(':').map(Number);
+      const ampm = hRaw >= 12 ? 'PM' : 'AM';
+      const h12 = hRaw % 12 || 12;
+      return `${String(h12).padStart(2, '0')}:${String(mRaw).padStart(2, '0')} ${ampm}`;
+    }
+
+    function getTaskOverdueInfo(task) {
+      if (!task || task.status === 'done' || task.status === 'review' || !task.dueTime) {
+        return { isOverdue: false, label: '' };
+      }
+      const parts = task.dueTime.split(':').map(Number);
+      if (parts.length < 2 || Number.isNaN(parts[0])) return { isOverdue: false, label: '' };
+      const now = new Date();
+      const due = new Date();
+      due.setHours(parts[0], parts[1], 0, 0);
+      const diffMins = Math.floor((now.getTime() - due.getTime()) / 60000);
+      if (diffMins <= 0) return { isOverdue: false, label: '' };
+      const hrs = Math.floor(diffMins / 60);
+      const mins = diffMins % 60;
+      const label = hrs > 0 ? `+${hrs}h ${mins}m` : `+${mins}m`;
+      return { isOverdue: true, diffMins, label };
+    }
+
+    function getTeamMember(memberId) {
+      return TEAM_MEMBERS.find(m => m.id === memberId) || { id: memberId || 'unassigned', name: 'Sin asignar', role: 'Equipo', scope: 'admin', initials: '??' };
+    }
+
+    function getTaskStatusLabel(status) {
+      return ({
+        todo: 'POR HACER',
+        doing: 'EN PROCESO',
+        review: 'POR REVISAR',
+        done: 'APROBADO ✓'
+      })[status] || status;
+    }
+
+    function pushTaskHistory(task, actor, text) {
+      if (!Array.isArray(task.history)) task.history = [];
+      task.history.unshift({ time: getNowTimeLabel(), actor, text });
+    }
+
+    // --- CONTROLES DE VISTA ADMIN HQ ---
+    function setTasksViewMode(mode) {
+      state.tasksViewMode = mode;
+      renderAdminTasks();
+    }
+
+    function setTasksScopeFilter(scope) {
+      state.tasksScopeFilter = scope;
+      renderAdminTasks();
+    }
+
+    function setTasksAssigneeFilter(memberId) {
+      state.tasksAssigneeFilter = (state.tasksAssigneeFilter === memberId && memberId !== 'all') ? 'all' : memberId;
+      renderAdminTasks();
+    }
+
+    function toggleTasksQuickFilter(flt) {
+      state.tasksQuickFilter = state.tasksQuickFilter === flt ? 'all' : flt;
+      renderAdminTasks();
+    }
+
+    function setTasksSearch(q) {
+      state.tasksSearch = (q || '').trim().toLowerCase();
+      renderAdminTasks();
+    }
+
+    function renderAdminTasks() {
+      const total = TASKS_LIST.length;
+      const doneCount = TASKS_LIST.filter(t => t.status === 'done').length;
+      const reviewCount = TASKS_LIST.filter(t => t.status === 'review').length;
+      const doingCount = TASKS_LIST.filter(t => t.status === 'doing').length;
+      const overdueCount = TASKS_LIST.filter(t => getTaskOverdueInfo(t).isOverdue).length;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+      const attentionCount = reviewCount + overdueCount;
+      const navBadge = document.getElementById('admin-nav-tasks-badge');
+      if (navBadge) navBadge.textContent = attentionCount;
+      const overviewPill = document.getElementById('overview-tasks-pill');
+      if (overviewPill) overviewPill.textContent = `${doneCount}/${total} · ${attentionCount} ALERTAS`;
+
+      const kPct = document.getElementById('atask-kpi-pct');
+      const kRatio = document.getElementById('atask-kpi-ratio');
+      const kRev = document.getElementById('atask-kpi-review');
+      const kOver = document.getElementById('atask-kpi-overdue');
+      const kDoing = document.getElementById('atask-kpi-doing');
+      if (kPct) kPct.textContent = `${pct}%`;
+      if (kRatio) kRatio.textContent = `${doneCount} / ${total} tasks aprobadas`;
+      if (kRev) kRev.textContent = reviewCount;
+      if (kOver) kOver.textContent = overdueCount;
+      if (kDoing) kDoing.textContent = doingCount;
+
+      // Botones activos de filtros
+      const vBoard = document.getElementById('tview-board');
+      const vList = document.getElementById('tview-list');
+      if (vBoard) vBoard.classList.toggle('btn-ink', state.tasksViewMode === 'board');
+      if (vList) vList.classList.toggle('btn-ink', state.tasksViewMode === 'list');
+      ['all', 'admin', 'barista'].forEach(sc => {
+        const b = document.getElementById(`tscope-${sc}`);
+        if (b) b.classList.toggle('btn-red', state.tasksScopeFilter === sc);
+      });
+      const qOver = document.getElementById('tquick-overdue');
+      const qRev = document.getElementById('tquick-review');
+      if (qOver) qOver.classList.toggle('btn-red', state.tasksQuickFilter === 'overdue');
+      if (qRev) qRev.classList.toggle('btn-red', state.tasksQuickFilter === 'review');
+
+      const clearBtn = document.getElementById('atask-clear-assignee-btn');
+      if (clearBtn) clearBtn.style.display = state.tasksAssigneeFilter === 'all' ? 'none' : 'inline-flex';
+
+      // Scoreboard por Persona
+      const scoreEl = document.getElementById('admin-team-scoreboard');
+      if (scoreEl) {
+        scoreEl.innerHTML = TEAM_MEMBERS.map(m => {
+          const mine = TASKS_LIST.filter(t => t.assigneeId === m.id);
+          const mDone = mine.filter(t => t.status === 'done').length;
+          const mRev = mine.filter(t => t.status === 'review').length;
+          const mOver = mine.filter(t => getTaskOverdueInfo(t).isOverdue).length;
+          const mPct = mine.length > 0 ? Math.round((mDone / mine.length) * 100) : 100;
+          const selected = state.tasksAssigneeFilter === m.id;
+          return `
+            <button type="button" class="team-score-card ${selected ? 'selected' : ''} ${mOver > 0 ? 'has-overdue' : ''}" onclick="setTasksAssigneeFilter('${escapeHtml(m.id)}')">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                <span class="tag ${m.scope === 'barista' ? 'tag-ink' : 'tag-soft'}">${m.scope === 'barista' ? 'BARRA' : 'ADMIN'}</span>
+                ${mOver > 0
+                  ? `<span class="tag tag-red">${mOver} ATRASADA${mOver > 1 ? 'S' : ''}</span>`
+                  : (mRev > 0 ? `<span class="tag tag-red">${mRev} POR REVISAR</span>` : `<span class="tag">${mPct}% AL DÍA</span>`)
+                }
+              </div>
+              <div style="font-size: 15px; font-weight: 900; color: var(--ink); margin-top: 8px;">${escapeHtml(m.name)}</div>
+              <div style="font-size: 11px; font-weight: 700; color: var(--muted);">${escapeHtml(m.role)}</div>
+              <div class="progress-track" style="height: 6px; border-color: var(--ink); background: var(--bg); margin-top: 8px;">
+                <div class="progress-fill" style="width: ${mPct}%; background: ${mOver > 0 ? 'var(--red)' : 'var(--ink)'};"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; font-weight: 700; margin-top: 5px; color: var(--muted);">
+                <span>${mDone}/${mine.length} APROBADAS</span>
+                <span>${mPct}%</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Aplicar filtros
+      const filtered = TASKS_LIST.filter(t => {
+        if (state.tasksScopeFilter !== 'all' && t.scope !== state.tasksScopeFilter) return false;
+        if (state.tasksAssigneeFilter !== 'all' && t.assigneeId !== state.tasksAssigneeFilter) return false;
+        if (state.tasksQuickFilter === 'overdue' && !getTaskOverdueInfo(t).isOverdue) return false;
+        if (state.tasksQuickFilter === 'review' && t.status !== 'review') return false;
+        if (state.tasksSearch) {
+          const m = getTeamMember(t.assigneeId);
+          const hay = `${t.title} ${t.description} ${t.area} ${m.name} ${t.id}`.toLowerCase();
+          if (!hay.includes(state.tasksSearch)) return false;
+        }
+        return true;
+      });
+
+      const boardEl = document.getElementById('admin-tasks-board');
+      const listWrap = document.getElementById('admin-tasks-list-wrap');
+      const listTbody = document.getElementById('admin-tasks-list-tbody');
+      if (!boardEl || !listWrap || !listTbody) return;
+
+      if (state.tasksViewMode === 'board') {
+        boardEl.style.display = 'grid';
+        listWrap.style.display = 'none';
+
+        const cols = [
+          { key: 'todo', title: '1. POR HACER', cls: '' },
+          { key: 'doing', title: '2. EN PROCESO', cls: '' },
+          { key: 'review', title: '3. POR REVISAR', cls: 'col-review' },
+          { key: 'done', title: '4. APROBADO ✓', cls: '' }
+        ];
+
+        boardEl.innerHTML = cols.map(col => {
+          const items = filtered.filter(t => t.status === col.key);
+          return `
+            <div class="tasks-col ${col.cls}">
+              <div class="tasks-col-head">
+                <span class="tasks-col-title">${col.title}</span>
+                <span class="tag ${col.key === 'review' && items.length > 0 ? 'tag-red' : 'tag-ink'}">${items.length}</span>
+              </div>
+              ${items.length === 0
+                ? `<div style="font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; padding: 24px 8px; border: 1.5px dashed rgba(20,20,20,0.2); border-radius: 10px;">Sin tasks aquí.</div>`
+                : items.map(t => renderAdminTaskCardHtml(t)).join('')
+              }
+            </div>
+          `;
+        }).join('');
+      } else {
+        boardEl.style.display = 'none';
+        listWrap.style.display = 'block';
+
+        if (filtered.length === 0) {
+          listTbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 24px; color: var(--muted);">Sin tasks con estos filtros.</td></tr>`;
+        } else {
+          listTbody.innerHTML = filtered.map(t => {
+            const m = getTeamMember(t.assigneeId);
+            const ov = getTaskOverdueInfo(t);
+            return `
+              <tr>
+                <td>
+                  <button type="button" onclick="openTaskDetailModal('${escapeHtml(t.id)}')" style="background:none;border:none;padding:0;text-align:left;cursor:pointer;font-weight:900;color:var(--ink);font-size:13px;">
+                    ${escapeHtml(t.title)}
+                  </button>
+                  <div style="font-size: 10px; color: var(--muted); margin-top: 2px;">${escapeHtml(t.id)} · ${escapeHtml(t.priority)}</div>
+                </td>
+                <td>
+                  <span style="font-weight: 800;">${escapeHtml(m.name)}</span>
+                  <div style="font-size: 10px; color: var(--muted);">${m.scope === 'barista' ? 'BARRA' : 'ADMIN'}</div>
+                </td>
+                <td><span class="tag tag-soft">${escapeHtml(t.area)}</span></td>
+                <td style="white-space: nowrap;">
+                  <div style="font-family: var(--font-mono); font-size: 11px;">${formatDueTime12h(t.dueTime)}</div>
+                  ${ov.isOverdue ? `<span class="tag tag-red" style="margin-top: 3px;">ATRASADA ${ov.label}</span>` : ''}
+                </td>
+                <td><span class="tag ${t.status === 'review' ? 'tag-red' : (t.status === 'done' ? 'tag-ink' : '')}">${getTaskStatusLabel(t.status)}</span></td>
+                <td style="font-size: 11px; max-width: 210px;">
+                  ${t.evidenceNote || t.evidenceImage
+                    ? `<span style="color: var(--ink);">${escapeHtml(t.evidenceNote || 'Foto adjunta')}</span>`
+                    : `<span style="color: var(--muted);">Pendiente</span>`
+                  }
+                </td>
+                <td style="text-align: right; white-space: nowrap;">
+                  ${t.status === 'review'
+                    ? `<button type="button" class="btn btn-sm btn-red" onclick="approveTaskAdmin('${escapeHtml(t.id)}')">APROBAR ✓</button>
+                       <button type="button" class="btn btn-sm" onclick="rejectTaskAdmin('${escapeHtml(t.id)}')">DEVOLVER</button>`
+                    : `<button type="button" class="btn btn-sm" onclick="openTaskDetailModal('${escapeHtml(t.id)}')">VER</button>`
+                  }
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    function renderAdminTaskCardHtml(t) {
+      const m = getTeamMember(t.assigneeId);
+      const ov = getTaskOverdueInfo(t);
+      const cardCls = t.status === 'done' ? 'done' : (ov.isOverdue ? 'overdue' : (t.rejectionReason ? 'rejected' : ''));
+      const prioTag = t.priority === 'URGENTE' ? 'tag-red' : (t.priority === 'HOY' ? 'tag-ink' : 'tag-soft');
+
+      return `
+        <article class="task-card ${cardCls}">
+          <div class="task-meta-row" style="justify-content: space-between;">
+            <div class="task-meta-row">
+              <span class="tag ${prioTag}" style="font-size: 9px;">${escapeHtml(t.priority)}</span>
+              <span class="tag tag-soft" style="font-size: 9px;">${m.scope === 'barista' ? 'BARRA' : 'ADMIN'}</span>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 10px; font-weight: 800; color: ${ov.isOverdue ? 'var(--red)' : 'var(--muted)'};">
+              ${ov.isOverdue ? `ATRASADA ${ov.label}` : formatDueTime12h(t.dueTime)}
+            </span>
+          </div>
+
+          <div class="task-card-title">${escapeHtml(t.title)}</div>
+          ${t.description ? `<div class="task-card-desc">${escapeHtml(t.description)}</div>` : ''}
+
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-top: 4px; border-top: 1px dashed rgba(20,20,20,0.16); font-size: 11px; font-weight: 800;">
+            <span>${escapeHtml(m.name)}</span>
+            <span style="font-size: 10px; color: var(--muted);">${escapeHtml(t.area)}</span>
+          </div>
+
+          ${t.rejectionReason && t.status !== 'done' ? `
+            <div class="task-reject-banner">DEVUELTA: ${escapeHtml(t.rejectionReason)}</div>
+          ` : ''}
+
+          ${(t.evidenceNote || t.evidenceImage) ? `
+            <div class="task-evidence-box">
+              <div style="font-family: var(--font-mono); font-size: 9px; color: var(--red);">EVIDENCIA ${t.submittedAt ? '· ' + escapeHtml(t.submittedAt) : ''}</div>
+              ${t.evidenceNote ? `<div style="margin-top: 3px;">${escapeHtml(t.evidenceNote)}</div>` : ''}
+              ${t.evidenceImage ? `<img src="${t.evidenceImage}" alt="Evidencia de entrega" class="task-evidence-thumb" onclick="openTaskDetailModal('${escapeHtml(t.id)}')">` : ''}
+            </div>
+          ` : ''}
+
+          <div class="task-actions-row">
+            ${t.status === 'review' ? `
+              <button type="button" class="btn btn-sm btn-red" style="flex: 1;" onclick="approveTaskAdmin('${escapeHtml(t.id)}')">APROBAR ✓</button>
+              <button type="button" class="btn btn-sm" onclick="rejectTaskAdmin('${escapeHtml(t.id)}')">DEVOLVER ↩</button>
+            ` : (t.status === 'todo' ? `
+              <button type="button" class="btn btn-sm btn-ink" style="flex: 1;" onclick="moveTaskStatusAdmin('${escapeHtml(t.id)}', 'doing')">EN PROCESO →</button>
+              <button type="button" class="btn btn-sm" onclick="openTaskDetailModal('${escapeHtml(t.id)}')">VER</button>
+            ` : (t.status === 'doing' ? `
+              <button type="button" class="btn btn-sm btn-red" style="flex: 1;" onclick="openEvidenceModal('${escapeHtml(t.id)}')">EVIDENCIA</button>
+              <button type="button" class="btn btn-sm" onclick="openTaskDetailModal('${escapeHtml(t.id)}')">VER</button>
+            ` : `
+              <button type="button" class="btn btn-sm" style="flex: 1;" onclick="openTaskDetailModal('${escapeHtml(t.id)}')">BITÁCORA</button>
+              <button type="button" class="btn btn-sm" onclick="moveTaskStatusAdmin('${escapeHtml(t.id)}', 'doing')">REABRIR</button>
+            `))}
+          </div>
+        </article>
+      `;
+    }
+
+    // --- VISTA BARISTA / EQUIPO: MIS TASKS DEL DÍA ---
+    function setActiveBaristaMember(memberId) {
+      state.activeBaristaMemberId = memberId;
+      renderBaristaTasks();
+    }
+
+    function setBaristaTaskFilter(flt) {
+      state.baristaTaskFilter = flt;
+      ['mine', 'barra', 'overdue', 'done'].forEach(k => {
+        const b = document.getElementById(`btask-flt-${k}`);
+        if (b) b.classList.toggle('btn-red', k === flt);
+      });
+      renderBaristaTasks();
+    }
+
+    function renderBaristaTasks() {
+      if (!state.baristaTaskFilter) state.baristaTaskFilter = 'mine';
+      const activeMember = getTeamMember(state.activeBaristaMemberId);
+
+      // Llenar selector de colaborador en vista Barista/Equipo
+      const memberSel = document.getElementById('barista-member-select');
+      if (memberSel) {
+        memberSel.innerHTML = TEAM_MEMBERS.map(m =>
+          `<option value="${escapeHtml(m.id)}" ${m.id === state.activeBaristaMemberId ? 'selected' : ''}>${escapeHtml(m.name)} (${m.scope === 'barista' ? 'BARRA' : 'ADMIN'})</option>`
+        ).join('');
+      }
+
+      // Tasks del perfil activo (o de toda la barra para badges)
+      const myTasks = TASKS_LIST.filter(t => t.assigneeId === state.activeBaristaMemberId);
+      const myOpen = myTasks.filter(t => t.status === 'todo' || t.status === 'doing');
+      const myReview = myTasks.filter(t => t.status === 'review');
+      const myDone = myTasks.filter(t => t.status === 'done');
+      const myOverdueOrRejected = myTasks.filter(t => getTaskOverdueInfo(t).isOverdue || (t.rejectionReason && t.status !== 'done'));
+      const myPct = myTasks.length > 0 ? Math.round((myDone.length / myTasks.length) * 100) : 100;
+
+      // Badge en sidebar Barista (cuenta pendientes de barra + del colaborador activo)
+      const navTasksCount = document.getElementById('barista-nav-tasks-count');
+      if (navTasksCount) navTasksCount.textContent = myOpen.length;
+
+      // Banner de alerta en vivo en vista Barista si hay devueltas, atrasadas o urgentes
+      const alertBanner = document.getElementById('barista-task-alert-banner');
+      const alertTag = document.getElementById('barista-task-alert-tag');
+      const alertText = document.getElementById('barista-task-alert-text');
+      const returnedTasks = myTasks.filter(t => t.rejectionReason && t.status !== 'done');
+      const urgentOpen = myOpen.filter(t => t.priority === 'URGENTE');
+
+      if (alertBanner && alertTag && alertText) {
+        if (returnedTasks.length > 0) {
+          alertBanner.style.display = 'flex';
+          alertTag.textContent = `DEVUELTA POR ADMIN (${returnedTasks.length})`;
+          alertText.textContent = `"${returnedTasks[0].title}" — Motivo: ${returnedTasks[0].rejectionReason}`;
+        } else if (myOverdueOrRejected.length > 0) {
+          alertBanner.style.display = 'flex';
+          alertTag.textContent = `${myOverdueOrRejected.length} TASK ATRASADA`;
+          alertText.textContent = `${activeMember.name}, venció la hora límite de "${myOverdueOrRejected[0].title}". Entrégala con evidencia.`;
+        } else if (urgentOpen.length > 0) {
+          alertBanner.style.display = 'flex';
+          alertTag.textContent = `${urgentOpen.length} URGENTE HOY`;
+          alertText.textContent = `Admin HQ asignó: "${urgentOpen[0].title}" (límite ${formatDueTime12h(urgentOpen[0].dueTime)}).`;
+        } else {
+          alertBanner.style.display = 'none';
+        }
+      }
+
+      // KPIs Barista Tasks
+      const elPct = document.getElementById('btask-kpi-pct');
+      const elSub = document.getElementById('btask-kpi-sub');
+      const elOpen = document.getElementById('btask-kpi-open');
+      const elRev = document.getElementById('btask-kpi-review');
+      const elOver = document.getElementById('btask-kpi-overdue');
+      if (elPct) elPct.textContent = `${myPct}%`;
+      if (elSub) elSub.textContent = `${myDone.length}/${myTasks.length} aprobadas por Admin`;
+      if (elOpen) elOpen.textContent = myOpen.length;
+      if (elRev) elRev.textContent = myReview.length;
+      if (elOver) elOver.textContent = myOverdueOrRejected.length;
+
+      // Lista filtrada
+      let list = myTasks;
+      if (state.baristaTaskFilter === 'barra') {
+        list = TASKS_LIST.filter(t => t.scope === 'barista');
+      } else if (state.baristaTaskFilter === 'overdue') {
+        list = myOverdueOrRejected;
+      } else if (state.baristaTaskFilter === 'done') {
+        list = myDone;
+      }
+
+      // Ordenar: devueltas/atrasadas primero, luego todo/doing, luego review, luego done
+      const statusRank = { doing: 1, todo: 2, review: 3, done: 4 };
+      list = [...list].sort((a, b) => {
+        const aUrg = (a.rejectionReason && a.status !== 'done') || getTaskOverdueInfo(a).isOverdue ? 0 : 1;
+        const bUrg = (b.rejectionReason && b.status !== 'done') || getTaskOverdueInfo(b).isOverdue ? 0 : 1;
+        if (aUrg !== bUrg) return aUrg - bUrg;
+        return (statusRank[a.status] || 5) - (statusRank[b.status] || 5);
+      });
+
+      const container = document.getElementById('barista-tasks-list');
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="soho-card-flat" style="grid-column: 1 / -1; text-align: center; padding: 34px; font-weight: 800; color: var(--muted);">Sin tasks en esta vista. ¡Todo al puro pedo!</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(t => {
+        const m = getTeamMember(t.assigneeId);
+        const ov = getTaskOverdueInfo(t);
+        const cls = t.status === 'done' ? 'done' : (ov.isOverdue ? 'overdue' : (t.rejectionReason ? 'rejected' : ''));
+        return `
+          <article class="barista-task-card ${cls}">
+            <div class="task-meta-row" style="justify-content: space-between;">
+              <div class="task-meta-row">
+                <span class="tag ${t.priority === 'URGENTE' ? 'tag-red' : 'tag-ink'}">${escapeHtml(t.priority)}</span>
+                <span class="tag tag-soft">${escapeHtml(t.area)}</span>
+              </div>
+              <span class="tag ${ov.isOverdue ? 'tag-red' : ''}">
+                ${ov.isOverdue ? `ATRASADA ${ov.label}` : `LÍMITE ${formatDueTime12h(t.dueTime)}`}
+              </span>
+            </div>
+
+            <div>
+              <div style="font-size: 16px; font-weight: 900; color: var(--ink); line-height: 1.3;">${escapeHtml(t.title)}</div>
+              ${t.description ? `<p style="font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 5px; line-height: 1.45;">${escapeHtml(t.description)}</p>` : ''}
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 800; color: var(--muted);">
+              <span>Responsable: <strong style="color: var(--ink);">${escapeHtml(m.name)}</strong></span>
+              <span>Estado: <strong style="color: ${t.status === 'done' ? 'var(--ink)' : 'var(--red)'};">${getTaskStatusLabel(t.status)}</strong></span>
+            </div>
+
+            ${t.rejectionReason && t.status !== 'done' ? `
+              <div class="task-reject-banner">DEVUELTA POR ADMIN HQ: ${escapeHtml(t.rejectionReason)}</div>
+            ` : ''}
+
+            ${(t.evidenceNote || t.evidenceImage) ? `
+              <div class="task-evidence-box">
+                <div style="font-family: var(--font-mono); font-size: 9px; color: var(--red);">TU EVIDENCIA ENVIADA ${t.submittedAt ? '· ' + escapeHtml(t.submittedAt) : ''}</div>
+                ${t.evidenceNote ? `<div style="margin-top: 3px;">${escapeHtml(t.evidenceNote)}</div>` : ''}
+                ${t.evidenceImage ? `<img src="${t.evidenceImage}" alt="Foto evidencia" class="task-evidence-thumb" onclick="openTaskDetailModal('${escapeHtml(t.id)}')">` : ''}
+              </div>
+            ` : ''}
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px;">
+              ${t.status === 'todo' ? `
+                <button type="button" class="btn btn-ink barista-task-btn" onclick="startTaskFromBarista('${escapeHtml(t.id)}')">EMPEZAR AHORA →</button>
+                <button type="button" class="btn barista-task-btn" style="flex: 0 1 auto;" onclick="reportTaskBlocker('${escapeHtml(t.id)}')">BLOQUEO</button>
+              ` : (t.status === 'doing' ? `
+                <button type="button" class="btn btn-red barista-task-btn" onclick="openEvidenceModal('${escapeHtml(t.id)}')">ENTREGAR CON EVIDENCIA →</button>
+                <button type="button" class="btn barista-task-btn" style="flex: 0 1 auto;" onclick="reportTaskBlocker('${escapeHtml(t.id)}')">BLOQUEO</button>
+              ` : (t.status === 'review' ? `
+                <button type="button" class="btn barista-task-btn" onclick="openEvidenceModal('${escapeHtml(t.id)}')">EDITAR EVIDENCIA</button>
+                <button type="button" class="btn btn-sm" onclick="openTaskDetailModal('${escapeHtml(t.id)}')">BITÁCORA</button>
+              ` : `
+                <span class="tag tag-ink" style="width: 100%; justify-content: center; padding: 10px;">APROBADA POR ADMIN ✓ ${t.approvedAt ? '· ' + escapeHtml(t.approvedAt) : ''}</span>
+              `))}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // --- ACCIONES DE FLUJO DE TASKS ---
+    function startTaskFromBarista(taskId) {
+      const t = TASKS_LIST.find(x => x.id === taskId);
+      if (!t) return;
+      const actor = getTeamMember(state.activeBaristaMemberId).name;
+      t.status = 'doing';
+      t.startedAt = getNowTimeLabel();
+      pushTaskHistory(t, actor, 'Inició ejecución (EN PROCESO).');
+      saveCustomAssets();
+      renderAll();
+      showToast(`"${t.title}" en proceso (${t.startedAt}).`);
+    }
+
+    function reportTaskBlocker(taskId) {
+      const t = TASKS_LIST.find(x => x.id === taskId);
+      if (!t) return;
+      const reason = prompt(`¿Qué está bloqueando "${t.title}"? (Se avisará directo a Admin HQ)`, 'Falta respuesta de proveedor / insumo');
+      if (!reason || !reason.trim()) return;
+      const actor = getTeamMember(state.activeBaristaMemberId).name;
+      pushTaskHistory(t, actor, `REPORTÓ BLOQUEO: ${reason.trim()}`);
+      state.stockAlertMessage = `BLOQUEO EN TASK (${actor}): ${t.title} — ${reason.trim()}`;
+      saveCustomAssets();
+      renderAll();
+      showToast('Bloqueo reportado a Admin HQ con hora exacta.');
+    }
+
+    function openEvidenceModal(taskId) {
+      const t = TASKS_LIST.find(x => x.id === taskId);
+      if (!t) return;
+      state.activeEvidenceTaskId = taskId;
+      state.tempEvidenceImage = t.evidenceImage || '';
+
+      const sum = document.getElementById('ev-task-summary');
+      const noteEl = document.getElementById('ev-note');
+      const fileEl = document.getElementById('ev-photo');
+      const prevWrap = document.getElementById('ev-photo-preview-wrap');
+      const prevImg = document.getElementById('ev-photo-preview');
+      const errBox = document.getElementById('ev-error-box');
+
+      if (sum) {
+        sum.innerHTML = `<div style="color: var(--red);">${escapeHtml(t.title)}</div><div style="font-size: 11px; color: var(--muted); margin-top: 3px;">${escapeHtml(t.description || 'Sube nota/folio o foto comprobatoria para revisión de Admin.')}</div>`;
+      }
+      if (noteEl) noteEl.value = t.evidenceNote || '';
+      if (fileEl) fileEl.value = '';
+      if (errBox) errBox.style.display = 'none';
+      if (prevWrap && prevImg) {
+        if (state.tempEvidenceImage) {
+          prevImg.src = state.tempEvidenceImage;
+          prevWrap.style.display = 'block';
+        } else {
+          prevImg.src = '';
+          prevWrap.style.display = 'none';
+        }
+      }
+      document.getElementById('modal-task-evidence').classList.add('open');
+      if (noteEl) setTimeout(() => noteEl.focus(), 50);
+    }
+
+    function handleEvidencePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 720;
+          const scale = img.width > maxW ? (maxW / img.width) : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL('image/jpeg', 0.72);
+          state.tempEvidenceImage = compressed;
+          const prevWrap = document.getElementById('ev-photo-preview-wrap');
+          const prevImg = document.getElementById('ev-photo-preview');
+          if (prevImg) prevImg.src = compressed;
+          if (prevWrap) prevWrap.style.display = 'block';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearEvidencePhoto() {
+      state.tempEvidenceImage = '';
+      const fileEl = document.getElementById('ev-photo');
+      const prevWrap = document.getElementById('ev-photo-preview-wrap');
+      const prevImg = document.getElementById('ev-photo-preview');
+      if (fileEl) fileEl.value = '';
+      if (prevImg) prevImg.src = '';
+      if (prevWrap) prevWrap.style.display = 'none';
+    }
+
+    function submitTaskEvidenceForm(event) {
+      event.preventDefault();
+      const t = TASKS_LIST.find(x => x.id === state.activeEvidenceTaskId);
+      if (!t) return;
+      const note = document.getElementById('ev-note').value.trim();
+      const errBox = document.getElementById('ev-error-box');
+
+      if (t.requireEvidence && !note && !state.tempEvidenceImage) {
+        if (errBox) {
+          errBox.textContent = 'CANDADO ANTI-EXCUSAS: Escribe el folio/nota de entrega o sube una foto antes de enviar a revisión.';
+          errBox.style.display = 'block';
+        }
+        return;
+      }
+
+      const actor = getTeamMember(t.assigneeId).name;
+      t.evidenceNote = note || (state.tempEvidenceImage ? 'Foto de evidencia adjunta.' : 'Entregada sin nota.');
+      t.evidenceImage = state.tempEvidenceImage || '';
+      t.status = 'review';
+      t.submittedAt = getNowTimeLabel();
+      t.rejectionReason = '';
+      pushTaskHistory(t, actor, `Envió a POR REVISAR con evidencia: "${t.evidenceNote}"${t.evidenceImage ? ' (+ foto)' : ''}.`);
+
+      saveCustomAssets();
+      closeModals();
+      renderAll();
+      showToast(`Evidencia enviada. "${t.title}" está en POR REVISAR para Admin HQ.`);
+    }
+
+    function approveTaskAdmin(taskId) {
+      const t = TASKS_LIST.find(x => x.id === taskId);
+      if (!t) return;
+      t.status = 'done';
+      t.approvedAt = getNowTimeLabel();
+      t.rejectionReason = '';
+      pushTaskHistory(t, 'Admin HQ', 'Aprobó entrega y cerró task ✓.');
+      saveCustomAssets();
+      closeModals();
+      renderAll();
+      showToast(`Task "${t.title}" APROBADA ✓.`);
+    }
+
+    function rejectTaskAdmin(taskId) {
+      const t = TASKS_LIST.find(x => x.id === taskId);
+      if (!t) return;
+      const reason = prompt(`¿Por qué devuelves "${t.title}"? (Le aparecerá en rojo al responsable)`, 'Falta comprobante / completar pendiente');
+      if (!reason || !reason.trim()) return;
+      t.status = 'doing';
+      t.rejectionReason = reason.trim();
+      pushTaskHistory(t, 'Admin HQ', `DEVOLVIÓ task: ${reason.trim()}`);
+      saveCustomAssets();
+      closeModals();
+      renderAll();
+      showToast(`Task devuelta a ${getTeamMember(t.assigneeId).name} con motivo.`);
+    }
+
+    function moveTaskStatusAdmin(taskId, nextStatus) {
+      const t = TASKS_LIST.find(x => x.id === taskId);
+      if (!t) return;
+      t.status = nextStatus;
+      if (nextStatus === 'doing' && !t.startedAt) t.startedAt = getNowTimeLabel();
+      if (nextStatus === 'done') t.approvedAt = getNowTimeLabel();
+      pushTaskHistory(t, 'Admin HQ', `Movió estado a ${getTaskStatusLabel(nextStatus)}.`);
+      saveCustomAssets();
+      renderAll();
+      showToast(`"${t.title}" → ${getTaskStatusLabel(nextStatus)}.`);
+    }
+
+    function deleteTaskAdmin(taskId) {
+      const t = TASKS_LIST.find(x => x.id === taskId);
+      if (!t) return;
+      if (!confirm(`¿Eliminar la task "${t.title}"?`)) return;
+      TASKS_LIST = TASKS_LIST.filter(x => x.id !== taskId);
+      saveCustomAssets();
+      closeModals();
+      renderAll();
+      showToast('Task eliminada.');
+    }
+
+    function openNewTaskModal() {
+      const sel = document.getElementById('nt-assignee');
+      if (sel) {
+        sel.innerHTML = TEAM_MEMBERS.map(m =>
+          `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} — ${m.scope === 'barista' ? 'BARRA' : 'ADMIN'} (${escapeHtml(m.role)})</option>`
+        ).join('');
+      }
+      document.getElementById('form-new-task').reset();
+      document.getElementById('nt-req-evidence').checked = true;
+      document.getElementById('modal-new-task').classList.add('open');
+      setTimeout(() => document.getElementById('nt-title').focus(), 50);
+    }
+
+    function applyTaskPreset(title, area, priority, dueTime, scopePref, desc) {
+      document.getElementById('nt-title').value = title;
+      document.getElementById('nt-area').value = area;
+      document.getElementById('nt-priority').value = priority;
+      document.getElementById('nt-due').value = dueTime;
+      document.getElementById('nt-desc').value = desc;
+      const match = TEAM_MEMBERS.find(m => m.scope === scopePref);
+      if (match) document.getElementById('nt-assignee').value = match.id;
+    }
+
+    function submitNewTaskForm(event) {
+      event.preventDefault();
+      const title = document.getElementById('nt-title').value.trim();
+      const assigneeId = document.getElementById('nt-assignee').value;
+      const dueTime = document.getElementById('nt-due').value || '16:00';
+      const area = document.getElementById('nt-area').value;
+      const priority = document.getElementById('nt-priority').value;
+      const description = document.getElementById('nt-desc').value.trim();
+      const requireEvidence = document.getElementById('nt-req-evidence').checked;
+
+      if (!title || !assigneeId) return;
+      const member = getTeamMember(assigneeId);
+      const newTask = {
+        id: 'TSK-' + Math.floor(200 + Math.random() * 799),
+        routineKey: '',
+        title,
+        description,
+        assigneeId,
+        scope: member.scope,
+        area,
+        priority,
+        dueTime,
+        status: 'todo',
+        requireEvidence,
+        evidenceNote: '',
+        evidenceImage: '',
+        rejectionReason: '',
+        isRoutine: false,
+        createdAt: getNowTimeLabel(),
+        startedAt: '',
+        submittedAt: '',
+        approvedAt: '',
+        history: [
+          { time: getNowTimeLabel(), actor: 'Admin HQ', text: `Asignó a ${member.name} (límite ${formatDueTime12h(dueTime)}).` }
+        ]
+      };
+
+      TASKS_LIST.unshift(newTask);
+      saveCustomAssets();
+      closeModals();
+      switchAdminTab('tasks');
+      renderAll();
+      showToast(`Task asignada a ${member.name} (límite ${formatDueTime12h(dueTime)}).`);
+    }
+
+    function openTaskDetailModal(taskId) {
+      const t = TASKS_LIST.find(x => x.id === taskId);
+      if (!t) return;
+      state.activeDetailTaskId = taskId;
+      const m = getTeamMember(t.assigneeId);
+      const ov = getTaskOverdueInfo(t);
+
+      document.getElementById('td-tags').innerHTML = `
+        <span class="tag tag-ink">${escapeHtml(t.id)}</span>
+        <span class="tag ${t.priority === 'URGENTE' ? 'tag-red' : 'tag-soft'}">${escapeHtml(t.priority)}</span>
+        <span class="tag ${t.status === 'review' ? 'tag-red' : ''}">${getTaskStatusLabel(t.status)}</span>
+        ${ov.isOverdue ? `<span class="tag tag-red">ATRASADA ${ov.label}</span>` : ''}
+      `;
+      document.getElementById('td-title').textContent = t.title;
+
+      const histHtml = (t.history || []).map(h => `
+        <div class="task-timeline-item">
+          <span style="font-family: var(--font-mono); color: var(--red);">${escapeHtml(h.time)}</span> ·
+          <strong>${escapeHtml(h.actor)}:</strong> ${escapeHtml(h.text)}
+        </div>
+      `).join('');
+
+      document.getElementById('td-body').innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; background: var(--bg); border: 1.5px solid var(--ink); border-radius: 12px; padding: 10px 12px; font-size: 12px;">
+          <div><div style="font-family: var(--font-mono); font-size: 9px; color: var(--muted);">RESPONSABLE</div><strong>${escapeHtml(m.name)} (${m.scope === 'barista' ? 'BARRA' : 'ADMIN'})</strong></div>
+          <div><div style="font-family: var(--font-mono); font-size: 9px; color: var(--muted);">ÁREA</div><strong>${escapeHtml(t.area)}</strong></div>
+          <div><div style="font-family: var(--font-mono); font-size: 9px; color: var(--muted);">HORA LÍMITE</div><strong>${formatDueTime12h(t.dueTime)}</strong></div>
+        </div>
+
+        ${t.description ? `<div style="font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.45;">${escapeHtml(t.description)}</div>` : ''}
+
+        ${t.rejectionReason ? `<div class="task-reject-banner">MOTIVO DE DEVOLUCIÓN: ${escapeHtml(t.rejectionReason)}</div>` : ''}
+
+        <div class="task-evidence-box">
+          <div style="font-family: var(--font-mono); font-size: 10px; color: var(--red);">EVIDENCIA DE ENTREGA ${t.requireEvidence ? '(OBLIGATORIA)' : '(OPCIONAL)'}</div>
+          ${t.evidenceNote || t.evidenceImage ? `
+            <div style="margin-top: 4px; font-size: 13px;">${escapeHtml(t.evidenceNote || 'Foto adjunta')}</div>
+            ${t.evidenceImage ? `<img src="${t.evidenceImage}" alt="Evidencia" style="width: 100%; max-height: 280px; object-fit: contain; border-radius: 10px; border: 1.5px solid var(--ink); margin-top: 8px; background: #FFF;">` : ''}
+          ` : `<div style="margin-top: 4px; color: var(--muted);">Aún no han subido evidencia.</div>`}
+        </div>
+
+        <div>
+          <div style="font-family: var(--font-mono); font-size: 10px; font-weight: 800; color: var(--muted); margin-bottom: 6px;">BITÁCORA DE TIMESTAMPS</div>
+          <div class="task-timeline">${histHtml || '<div class="task-timeline-item">Sin movimientos registrados.</div>'}</div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; border-top: 2px solid var(--ink); padding-top: 12px;">
+          ${t.status === 'review' ? `
+            <button type="button" class="btn btn-red" style="flex: 1;" onclick="approveTaskAdmin('${escapeHtml(t.id)}')">APROBAR ENTREGA ✓</button>
+            <button type="button" class="btn btn-ink" style="flex: 1;" onclick="rejectTaskAdmin('${escapeHtml(t.id)}')">DEVOLVER CON MOTIVO ↩</button>
+          ` : `
+            <button type="button" class="btn btn-red btn-sm" style="flex: 1;" onclick="openEvidenceModal('${escapeHtml(t.id)}')">CARGAR / ACTUALIZAR EVIDENCIA</button>
+            ${t.status !== 'done' ? `<button type="button" class="btn btn-ink btn-sm" onclick="approveTaskAdmin('${escapeHtml(t.id)}')">CERRAR APROBADA ✓</button>` : ''}
+          `}
+          <button type="button" class="btn btn-sm" onclick="deleteTaskAdmin('${escapeHtml(t.id)}')">ELIMINAR</button>
+        </div>
+      `;
+      document.getElementById('modal-task-detail').classList.add('open');
+    }
+
+    function loadDailyRoutineTasks() {
+      let added = 0;
+      DEFAULT_DAILY_ROUTINES.forEach(rt => {
+        const existsOpen = TASKS_LIST.some(t => t.routineKey === rt.routineKey && t.status !== 'done');
+        if (!existsOpen) {
+          const fallbackMember = TEAM_MEMBERS.find(m => m.id === rt.assigneeId) || TEAM_MEMBERS.find(m => m.scope === rt.scope) || TEAM_MEMBERS[0];
+          TASKS_LIST.unshift({
+            id: 'TSK-' + Math.floor(300 + Math.random() * 699),
+            routineKey: rt.routineKey,
+            title: rt.title,
+            description: rt.description,
+            assigneeId: fallbackMember.id,
+            scope: fallbackMember.scope,
+            area: rt.area,
+            priority: rt.priority,
+            dueTime: rt.dueTime,
+            status: 'todo',
+            requireEvidence: rt.requireEvidence,
+            evidenceNote: '',
+            evidenceImage: '',
+            rejectionReason: '',
+            isRoutine: true,
+            createdAt: getNowTimeLabel(),
+            startedAt: '',
+            submittedAt: '',
+            approvedAt: '',
+            history: [
+              { time: getNowTimeLabel(), actor: 'Admin HQ', text: `Cargó rutina diaria (límite ${formatDueTime12h(rt.dueTime)}).` }
+            ]
+          });
+          added++;
+        }
+      });
+      saveCustomAssets();
+      renderAll();
+      showToast(added > 0 ? `${added} tasks de rutina diaria cargadas y asignadas.` : 'Todas las rutinas de hoy ya están activas en el tablero.');
+    }
+
+    function sendDailyTasksWhatsApp() {
+      const openTasks = TASKS_LIST.filter(t => t.status !== 'done');
+      const lines = ['*SOHO MATCHA BAR · TASKS DEL DÍA* (Saltillo)', `Corte: ${getNowTimeLabel()}`, ''];
+      TEAM_MEMBERS.forEach(m => {
+        const mine = openTasks.filter(t => t.assigneeId === m.id);
+        if (mine.length === 0) return;
+        lines.push(`*${m.name}* (${m.scope === 'barista' ? 'Barra' : 'Admin'}):`);
+        mine.forEach(t => {
+          const ov = getTaskOverdueInfo(t);
+          const tag = ov.isOverdue ? `[ATRASADA ${ov.label}]` : (t.status === 'review' ? '[POR REVISAR]' : `[Límite ${formatDueTime12h(t.dueTime)}]`);
+          lines.push(`- ${t.title} ${tag}`);
+        });
+        lines.push('');
+      });
+      if (openTasks.length === 0) lines.push('Todo el equipo terminó al 100% hoy.');
+      lines.push('_Regla SOHO: Subir evidencia en SOHO OS para aprobar._');
+
+      const msg = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      showToast('Resumen de tasks listo para WhatsApp (y copiado al portapapeles).');
+    }
+
+    function openManageTeamModal() {
+      renderManageTeamList();
+      document.getElementById('modal-manage-team').classList.add('open');
+    }
+
+    function renderManageTeamList() {
+      const el = document.getElementById('manage-team-list');
+      if (!el) return;
+      el.innerHTML = TEAM_MEMBERS.map(m => {
+        const count = TASKS_LIST.filter(t => t.assigneeId === m.id && t.status !== 'done').length;
+        return `
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 11px; background: var(--bg); border: 1.5px solid var(--ink); border-radius: 10px;">
+            <div>
+              <div style="font-size: 13px; font-weight: 900;">${escapeHtml(m.name)} <span class="tag ${m.scope === 'barista' ? 'tag-ink' : 'tag-soft'}" style="margin-left: 4px; font-size: 9px;">${m.scope === 'barista' ? 'BARRA' : 'ADMIN'}</span></div>
+              <div style="font-size: 11px; color: var(--muted); font-weight: 700;">${escapeHtml(m.role)} · ${count} tasks abiertas</div>
+            </div>
+            ${TEAM_MEMBERS.length > 1 ? `<button type="button" class="btn btn-sm" onclick="removeTeamMember('${escapeHtml(m.id)}')">QUITAR</button>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function submitAddTeamMember(event) {
+      event.preventDefault();
+      const name = document.getElementById('tm-name').value.trim();
+      const role = document.getElementById('tm-role').value.trim();
+      const scope = document.getElementById('tm-scope').value;
+      if (!name || !role) return;
+      const id = 'mem_' + Date.now();
+      const initials = name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      TEAM_MEMBERS.push({ id, name, role, scope, initials });
+      document.getElementById('form-add-member').reset();
+      saveCustomAssets();
+      renderManageTeamList();
+      renderAll();
+      showToast(`${name} agregado al equipo (${scope === 'barista' ? 'Barra' : 'Admin'}).`);
+    }
+
+    function removeTeamMember(memberId) {
+      if (TEAM_MEMBERS.length <= 1) return;
+      const m = getTeamMember(memberId);
+      if (!confirm(`¿Quitar a ${m.name} del equipo?`)) return;
+      TEAM_MEMBERS = TEAM_MEMBERS.filter(x => x.id !== memberId);
+      if (state.activeBaristaMemberId === memberId) state.activeBaristaMemberId = TEAM_MEMBERS[0].id;
+      if (state.tasksAssigneeFilter === memberId) state.tasksAssigneeFilter = 'all';
+      saveCustomAssets();
+      renderManageTeamList();
+      renderAll();
+      showToast(`${m.name} removido del equipo.`);
     }
 
     function markOrderReady(orderId) {
@@ -5090,6 +7091,302 @@
     }
 
     window.addEventListener('hashchange', handlePrivateHashRoute);
+
+    // Light-dismiss de modales (clic fuera o tecla Escape)
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeModals();
+      });
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModals();
+    });
+
+    // Sincronización en vivo entre pestañas (/admin <-> /barista en el mismo dispositivo)
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'soho_tasks_v9' && e.newValue) {
+        try { TASKS_LIST = JSON.parse(e.newValue); renderAll(); } catch (_) {}
+      }
+      if (e.key === 'soho_team_v9' && e.newValue) {
+        try { TEAM_MEMBERS = JSON.parse(e.newValue); renderAll(); } catch (_) {}
+      }
+    });
+
+    // Refresco automático cada 60s para actualizar contadores de atraso en vivo
+    setInterval(() => {
+      if (document.querySelector('.modal-backdrop.open')) return;
+      renderAdminTasks();
+      renderBaristaTasks();
+    }, 60000);
+
+    // =========================================================================
+    // 10. SOHO BIG ASS CALENDAR (12 MESES × 31 DÍAS — EXCLUSIVO ADMIN HQ)
+    // =========================================================================
+    const BIGCAL_CAT_META = {
+      event:     { label: 'EVENTO / POP-UP',       cls: 'bigcal-cat-event' },
+      drop:      { label: 'DROP / MENÚ',           cls: 'bigcal-cat-drop' },
+      restock:   { label: 'IMPORTACIÓN / RESTOCK', cls: 'bigcal-cat-restock' },
+      finance:   { label: 'FINANZAS / RENTA / SAT', cls: 'bigcal-cat-finance' },
+      marketing: { label: 'MARKETING / SHOOT',     cls: 'bigcal-cat-marketing' }
+    };
+
+    function buildDefaultBigCalEvents(year) {
+      const y = String(year);
+      const list = [];
+      const pad = n => String(n).padStart(2, '0');
+      let seq = 1;
+
+      // Renta mensual (día 1) + Declaración SAT (día 17) todo el año
+      for (let m = 1; m <= 12; m++) {
+        list.push({ id: `bc_${y}_${seq++}`, date: `${y}-${pad(m)}-01`, cat: 'finance', title: 'RENTA LOCAL', notes: 'Pago renta local SOHO Saltillo', budget: 24000 });
+        list.push({ id: `bc_${y}_${seq++}`, date: `${y}-${pad(m)}-17`, cat: 'finance', title: 'SAT / CONTADOR', notes: 'Declaración mensual impuestos MXN', budget: 0 });
+      }
+
+      // Importaciones de Matcha Ceremonial Japón + Vasos con Logo (cada ~6-8 semanas)
+      [
+        ['01-12', 'MATCHA JAPÓN 10KG', 'Pedido ceremonial Uji con 3 semanas de anticipación', 28000],
+        ['02-22', 'VASOS LOGO 5K', 'Restock vasos Pocket / Med / Baggy + tapas', 18500],
+        ['03-15', 'MATCHA JAPÓN 10KG', 'Segundo lote ceremonial primavera', 28000],
+        ['05-10', 'MATCHA JAPÓN 12KG', 'Lote fuerte verano Saltillo', 33000],
+        ['06-20', 'VASOS LOGO 6K', 'Resurtido empaques verano', 21000],
+        ['07-18', 'MATCHA JAPÓN 12KG', 'Cosecha fresca First Harvest', 34000],
+        ['09-14', 'MATCHA JAPÓN 10KG', 'Lote otoño + bolsas merch', 28000],
+        ['10-25', 'VASOS HOLIDAY 6K', 'Vasos edición Navidad + sleeves rojos', 22000],
+        ['11-08', 'MATCHA JAPÓN 15KG', 'Pedido grande cierre de año', 41000]
+      ].forEach(([md, title, notes, budget]) => {
+        list.push({ id: `bc_${y}_${seq++}`, date: `${y}-${md}`, cat: 'restock', title, notes, budget });
+      });
+
+      // Drops de Menú Temporada + Eventos Comunidad Saltillo + Marketing
+      [
+        ['01-10', 'event',     'RUN CLUB 5K',       'Primer Run Club del año saliendo de SOHO', 2500],
+        ['01-24', 'marketing', 'SHOOT FOTOS REALES','Sesión fotos bebidas + lifestyle Saltillo', 6000],
+        ['02-05', 'drop',      'VALENTINE BERRY',   'Drop Strawberry Rose Foam + Cookie Red Velvet', 3500],
+        ['02-14', 'event',     'SAN VALENTÍN 2X1',  'Activación parejas + polaroids en barra', 4000],
+        ['03-07', 'event',     'VINYL SESSION',     'DJ Set en vinilo terraza 6:00 PM', 4500],
+        ['03-21', 'drop',      'SAKURA SPRING',     'Lanzamiento Sakura Matcha + Yuzu Flor', 3000],
+        ['04-12', 'event',     'CHASEN WORKSHOP',   'Taller de Matcha Ceremonial (12 lugares)', 2000],
+        ['04-26', 'marketing', 'SHOOT VERANO',      'Contenido Reels + fotos Iced Matcha / Yuzu', 5500],
+        ['05-01', 'drop',      'MANGO YUZU DROP',   'Menú refrescante calor de Saltillo', 3000],
+        ['05-10', 'marketing', 'DÍA DE LAS MADRES', 'Gift cards + cajas de 4 cookies + matcha', 3500],
+        ['06-06', 'event',     'SUMMER POP-UP',     'Pop-up barra móvil evento privado Saltillo', 8000],
+        ['06-21', 'drop',      'BANANA PUDDING',    'Limited Drop 30 vasos diarios estilo LA', 2500],
+        ['07-11', 'event',     'RUN CLUB + YUZU',   '5K matutino + barra de Yuzu Lemonade', 3000],
+        ['08-15', 'marketing', 'BACK TO SCHOOL',    'Promo estudiantes + Double Stamp Week', 2000],
+        ['09-05', 'event',     'VINYL & MATCHA',    'Tarde de vinilos + degustación Uji', 4500],
+        ['09-16', 'drop',      'HORCHATA MATCHA',   'Edición especial septiembre', 2500],
+        ['10-03', 'drop',      'PUMPKIN MATCHA',    'Lanzamiento Pumpkin Spice Cold Foam', 3500],
+        ['10-31', 'event',     'HALLOWEEN NIGHT',   'Black Sesame Matcha + disfraces barra', 5000],
+        ['11-02', 'drop',      'PAN DE MUERTO',     'Pastry especial Día de Muertos + Chai', 3000],
+        ['11-14', 'marketing', 'BUEN FIN MERCH',    'Promo Matcha Tins, vasos reusables y Pass', 4000],
+        ['12-01', 'drop',      'HOLIDAY MENU',      'Peppermint White Choco Matcha + Gingerbread', 4500],
+        ['12-12', 'event',     'ANIVERSARIO SOHO',  'Fiesta anual comunidad SOHO Saltillo', 12000],
+        ['12-20', 'marketing', 'GIFT BOXES NAVIDAD','Venta fuerte regalos y tarjetas Loyalty', 3000]
+      ].forEach(([md, cat, title, notes, budget]) => {
+        list.push({ id: `bc_${y}_${seq++}`, date: `${y}-${md}`, cat, title, notes, budget });
+      });
+
+      return list;
+    }
+
+    let BIGCAL_YEAR = 2027;
+    let BIGCAL_FILTER = 'all';
+    let BIGCAL_ITEMS = (() => {
+      try {
+        const raw = localStorage.getItem('soho_bigcal_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (_) {}
+      return buildDefaultBigCalEvents(2027);
+    })();
+
+    function saveBigCalData() {
+      try { localStorage.setItem('soho_bigcal_v1', JSON.stringify(BIGCAL_ITEMS)); } catch (_) {}
+    }
+
+    function setBigCalYear(year) {
+      BIGCAL_YEAR = year;
+      const hasForYear = BIGCAL_ITEMS.some(e => e.date && e.date.startsWith(String(year) + '-'));
+      if (!hasForYear) {
+        BIGCAL_ITEMS = BIGCAL_ITEMS.concat(buildDefaultBigCalEvents(year));
+        saveBigCalData();
+      }
+      renderBigAssCalendar();
+    }
+
+    function setBigCalFilter(flt) {
+      BIGCAL_FILTER = flt;
+      ['all', 'event', 'drop', 'restock', 'finance', 'marketing'].forEach(k => {
+        const btn = document.getElementById(`bigcal-flt-${k}`);
+        if (btn) btn.classList.toggle('btn-red', k === flt);
+      });
+      renderBigAssCalendar();
+    }
+
+    function renderBigAssCalendar() {
+      const tbody = document.getElementById('bigcal-grid-tbody');
+      if (!tbody) return;
+
+      const yearStr = String(BIGCAL_YEAR);
+      const headingEl = document.getElementById('bigcal-year-heading');
+      if (headingEl) headingEl.textContent = yearStr;
+      const selEl = document.getElementById('bigcal-year-select');
+      if (selEl) selEl.value = yearStr;
+
+      const yearItems = BIGCAL_ITEMS.filter(e => e.date && e.date.startsWith(yearStr + '-'));
+      const visibleItems = BIGCAL_FILTER === 'all' ? yearItems : yearItems.filter(e => e.cat === BIGCAL_FILTER);
+
+      // KPIs del año
+      const setTxt = (id, val) => { const n = document.getElementById(id); if (n) n.textContent = val; };
+      setTxt('bigcal-kpi-total', yearItems.length);
+      setTxt('bigcal-kpi-events', yearItems.filter(e => e.cat === 'event').length);
+      setTxt('bigcal-kpi-drops', yearItems.filter(e => e.cat === 'drop').length);
+      setTxt('bigcal-kpi-restock', yearItems.filter(e => e.cat === 'restock').length);
+
+      // Indexar eventos por fecha YYYY-MM-DD
+      const byDate = {};
+      visibleItems.forEach(ev => {
+        if (!byDate[ev.date]) byDate[ev.date] = [];
+        byDate[ev.date].push(ev);
+      });
+
+      const today = new Date();
+      const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+      const dowLetters = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+
+      let rowsHtml = '';
+      for (let day = 1; day <= 31; day++) {
+        rowsHtml += `<tr><td class="bigcal-row-num">${day}</td>`;
+        for (let month = 1; month <= 12; month++) {
+          const daysInMonth = new Date(BIGCAL_YEAR, month, 0).getDate();
+          if (day > daysInMonth) {
+            rowsHtml += `<td class="bigcal-invalid"></td>`;
+            continue;
+          }
+          const dObj = new Date(BIGCAL_YEAR, month - 1, day);
+          const dow = dObj.getDay();
+          const isWeekend = (dow === 0 || dow === 6);
+          const dateKey = `${yearStr}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const isToday = dateKey === todayKey;
+          const cellEvents = byDate[dateKey] || [];
+
+          const pillsHtml = cellEvents.map(ev => {
+            const meta = BIGCAL_CAT_META[ev.cat] || BIGCAL_CAT_META.event;
+            return `<span class="bigcal-pill ${meta.cls}" title="${ev.title}${ev.notes ? ' — ' + ev.notes : ''}">${ev.title}</span>`;
+          }).join('');
+
+          rowsHtml += `
+            <td class="${isWeekend ? 'bigcal-weekend' : ''} ${isToday ? 'bigcal-today' : ''}" onclick="openBigCalModal('${dateKey}')">
+              <div class="bigcal-cell-head">
+                <span>${dowLetters[dow]}</span>
+                ${isToday ? '<span style="color:var(--red);font-weight:900;">HOY</span>' : ''}
+              </div>
+              ${pillsHtml}
+            </td>
+          `;
+        }
+        rowsHtml += `</tr>`;
+      }
+      tbody.innerHTML = rowsHtml;
+    }
+
+    function openBigCalModal(dateKey) {
+      const targetDate = dateKey || `${BIGCAL_YEAR}-01-15`;
+      document.getElementById('bigcal-input-date').value = targetDate;
+      document.getElementById('bigcal-input-title').value = '';
+      document.getElementById('bigcal-input-notes').value = '';
+      document.getElementById('bigcal-input-budget').value = '';
+
+      const titleEl = document.getElementById('bigcal-modal-date-title');
+      if (titleEl) titleEl.textContent = dateKey ? `DÍA ${dateKey}` : `NUEVA FECHA (${BIGCAL_YEAR})`;
+
+      renderBigCalModalDayList(targetDate);
+      document.getElementById('modal-bigcal-day').classList.add('open');
+    }
+
+    function renderBigCalModalDayList(dateKey) {
+      const box = document.getElementById('bigcal-modal-existing');
+      if (!box) return;
+      const items = BIGCAL_ITEMS.filter(e => e.date === dateKey);
+      if (items.length === 0) {
+        box.innerHTML = `<div style="font-size: 12px; color: var(--muted); font-weight: 700;">Sin eventos programados aún para el ${dateKey}.</div>`;
+        return;
+      }
+      box.innerHTML = items.map(ev => {
+        const meta = BIGCAL_CAT_META[ev.cat] || BIGCAL_CAT_META.event;
+        return `
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--surface); border: 1.5px solid var(--ink); border-radius: 10px; padding: 9px 11px;">
+            <div>
+              <span class="bigcal-pill ${meta.cls}" style="display: inline-block; margin: 0 0 4px 0;">${meta.label}</span>
+              <div style="font-size: 13px; font-weight: 900; color: var(--ink);">${ev.title}</div>
+              ${ev.notes ? `<div style="font-size: 11px; color: var(--muted); font-weight: 600;">${ev.notes}</div>` : ''}
+              ${ev.budget > 0 ? `<div style="font-size: 10px; font-family: var(--font-mono); color: var(--red); margin-top: 2px;">Presupuesto: $${Number(ev.budget).toLocaleString()} MXN</div>` : ''}
+            </div>
+            <button type="button" class="btn btn-sm" onclick="deleteBigCalItem('${ev.id}', '${dateKey}')">BORRAR</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveBigCalItem() {
+      const date = document.getElementById('bigcal-input-date').value;
+      const cat = document.getElementById('bigcal-input-cat').value;
+      const title = document.getElementById('bigcal-input-title').value.trim().toUpperCase();
+      const notes = document.getElementById('bigcal-input-notes').value.trim();
+      const budget = parseFloat(document.getElementById('bigcal-input-budget').value) || 0;
+
+      if (!date || !title) {
+        showToast('Selecciona una fecha y escribe un título corto.');
+        return;
+      }
+      BIGCAL_ITEMS.push({ id: 'bc_' + Date.now(), date, cat, title, notes, budget });
+      const chosenYear = parseInt(date.slice(0, 4), 10);
+      if (chosenYear && chosenYear !== BIGCAL_YEAR) BIGCAL_YEAR = chosenYear;
+
+      saveBigCalData();
+      renderBigAssCalendar();
+      renderBigCalModalDayList(date);
+      document.getElementById('bigcal-input-title').value = '';
+      document.getElementById('bigcal-input-notes').value = '';
+      document.getElementById('bigcal-input-budget').value = '';
+      showToast(`Guardado en Big Ass Calendar: ${title} (${date})`);
+    }
+
+    function deleteBigCalItem(id, dateKey) {
+      BIGCAL_ITEMS = BIGCAL_ITEMS.filter(e => e.id !== id);
+      saveBigCalData();
+      renderBigAssCalendar();
+      renderBigCalModalDayList(dateKey);
+      showToast('Fecha eliminada del Big Ass Calendar.');
+    }
+
+    function exportBigCalCsv() {
+      const yearStr = String(BIGCAL_YEAR);
+      const list = BIGCAL_ITEMS.filter(e => e.date && e.date.startsWith(yearStr + '-')).sort((a, b) => a.date.localeCompare(b.date));
+      const rows = [
+        ['FECHA', 'CATEGORIA', 'TITULO', 'NOTAS', 'PRESUPUESTO_MXN'],
+        ...list.map(e => [
+          e.date,
+          (BIGCAL_CAT_META[e.cat] ? BIGCAL_CAT_META[e.cat].label : e.cat),
+          '"' + (e.title || '').replace(/"/g, '""') + '"',
+          '"' + (e.notes || '').replace(/"/g, '""') + '"',
+          e.budget || 0
+        ])
+      ];
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SOHO-Big-Ass-Calendar-${yearStr}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Big Ass Calendar ${yearStr} exportado a CSV.`);
+    }
 
     renderAll();
     handlePrivateHashRoute();
